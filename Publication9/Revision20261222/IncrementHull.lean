@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.IncrementSlice
 public import Publication9.Revision20261222.Splitting
 
-/-! Lemat 3.5, krok 2 (Main-2026-12-22.tex, wiersze 315–323). -/
+/-! Lemma 3.5, Step 2. -/
 
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ variable {S X E : Type} [Monoid S] [NormedAddCommGroup X] {C : Set X}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {T : NonexpansiveAction S C}
     {A : S → Set X} {L : S → Set (Ultrafilter C)} {s : S} {Q : C → E}
 
-/-- Suma obrazów przed wzięciem domkniętej otoczki wypukłej. -/
+/-- The union of the images before taking the closed convex hull. -/
 def incrementValues (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (A : S → Set X) (L : S → Set (Ultrafilter C)) : Set E :=
   {z | ∃ s, ∃ Q ∈ increments E L s, ∃ x : C, (x : X) ∈ A s ∧ Q x = z}
@@ -37,7 +37,7 @@ theorem incrementHull_subset (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ 
   rw [Metric.mem_closedBall, dist_zero_right]
   exact D.norm_le hL x
 
-/-- Rodzina G zapisana jako podzbiory X, na których można użyć minimalności A. -/
+/-- Express the family G as subsets of X to apply minimality of A. -/
 def lowFamily (A : S → Set X) (L : S → Set (Ultrafilter C)) (g : SliceScore E) (s : S) :
     Set X := Subtype.val '' {x : C | (x : X) ∈ A s ∧ ∀ Q ∈ increments E L s, g (Q x) ≤ 1/2}
 
@@ -105,7 +105,7 @@ theorem lowFamily.laws (hA : ClosedConvexFamily T A) (hL : ProfileFamily T A L)
     refine ⟨onDomain T t x, ⟨hA.maps s t hx, ?_⟩, rfl⟩
     exact fun Q hQ => hq (Q ∘ onDomain T t) (increments_action E hL s t (.inr ⟨Q, hQ, rfl⟩))
 
-/-- Sprzeczność z normalizacją, gdyby G miała wyłącznie niepuste składowe. -/
+/-- If every component of G were nonempty, we would contradict the normalization. -/
 theorem exists_empty_lowFamily (hC : IsClosed C) (hc : Convex ℝ C)
     (hA : Minimal (ClosedConvexFamily T) A) (hL : ProfileFamily T A L)
     (hg : IsLUB (g '' incrementHull E A L) 1) :
@@ -135,7 +135,7 @@ theorem exists_empty_lowFamily (hC : IsClosed C) (hc : Convex ℝ C)
     exact sub_le_iff_le_add.mpr (closure_minimal (convexHull_min hsub hcv) hcl hz)
   norm_num at hu
 
-/-- Wniosek kroku 2. Wszystkie przyrosty w kroku 3 dotyczą tej samej składowej. -/
+/-- Conclusion of Step 2. All increments in Step 3 use the same component. -/
 theorem HasStar.exists_high_increment (h : HasStar E)
     (hC : IsClosed C) (hc : Convex ℝ C) (hA : Minimal (ClosedConvexFamily T) A)
     (hL : ProfileFamily T A L) {d : S} (hne : (increments E L d).Nonempty)

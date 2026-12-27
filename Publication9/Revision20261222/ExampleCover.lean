@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.ExampleXUnits
 public import Publication9.Revision20261222.FactorCoordinates
 
-/-! Przykład 4.11 w Main-2026-12-22.tex, wiersze 572–586: z rozkładu włączenia
-H ⊆ X przez Bᵐ wynika (*) dla V(Kᵢ), i ∈ I. -/
+/-! Alternative construction for Example 4.11. Factoring the
+inclusion H ⊆ X through Bᵐ gives (*) for V(Kᵢ) whenever i ∈ I. -/
 
 @[expose] public section
 noncomputable section
@@ -12,7 +12,7 @@ open Set Filter Topology
 open scoped Classical
 namespace Publication9.Revision20261222
 
-/-- Numer wiersza, w którym leży współrzędna k. -/
+/-- The row containing coordinate k. -/
 def exampleRow (k : ℕ) : ℕ := (exampleEnum k).1
 
 theorem norm_exampleXCoord_le (k : ℕ) : ‖exampleXCoord k‖ ≤ 1 :=
@@ -26,7 +26,7 @@ theorem exampleHX_norm_le {x : ExampleX} (hx : x ∈ exampleHX) : ‖x‖ ≤ 1 
     · exact mem_closedBall_zero_iff.mpr (norm_exampleXUnit n).le
   exact mem_closedBall_zero_iff.mp (h hx)
 
-/-- Wiersz 579: ‖e_k − x‖ ≤ 1, gdy x znika na wierszu współrzędnej k. -/
+/-- The bound ‖e_k − x‖ ≤ 1 when x vanishes on the row containing coordinate k. -/
 theorem norm_exampleXUnit_sub_le {x : ExampleX} (hx : ‖x‖ ≤ 1) {k : ℕ}
     (h0 : x.1 (exampleRow k) = 0) : ‖exampleXUnit k - x‖ ≤ 1 := by
   rw [sub_eq_neg_add]
@@ -35,7 +35,7 @@ theorem norm_exampleXUnit_sub_le {x : ExampleX} (hx : ‖x‖ ≤ 1) {k : ℕ}
     rw [h0, neg_zero]
   · rw [norm_rowPut, norm_cZeroUnit]
 
-/-- Wiersz 581: e_k^*(e_k − x) = 1. -/
+/-- The identity e_k^*(e_k − x) = 1. -/
 theorem exampleXCoord_unit_sub {x : ExampleX} {k : ℕ} (h0 : x.1 (exampleRow k) = 0) :
     exampleXCoord k (exampleXUnit k - x) = 1 := by
   have h : exampleXCoord k x = 0 := by
@@ -44,14 +44,14 @@ theorem exampleXCoord_unit_sub {x : ExampleX} {k : ℕ} (h0 : x.1 (exampleRow k)
     rfl
   rw [map_sub, exampleXCoord_unit, ite_eq_left rfl, h, sub_zero]
 
-/-- Wiersz 579 w postaci równości. -/
+/-- The distance bound as an equality. -/
 theorem norm_exampleXUnit_sub {x : ExampleX} (hx : x ∈ exampleHX) {k : ℕ}
     (h0 : x.1 (exampleRow k) = 0) : ‖exampleXUnit k - x‖ = 1 := by
   refine le_antisymm (norm_exampleXUnit_sub_le (exampleHX_norm_le hx) h0) ?_
   rw [← exampleXCoord_unit_sub h0]
   exact (le_abs_self _).trans (exampleXCoord_le _ k)
 
-/-- Punkty H, które mają tylko skończenie wiele niezerowych wierszy, tworzą zbiór gęsty. -/
+/-- Points of H with only finitely many nonzero rows are dense in H. -/
 theorem dense_exampleHX_finite :
     Dense {x : exampleHX | {m | (x : ExampleX).1 m ≠ 0}.Finite} := by
   have hc : convexHull ℝ (insert 0 (range exampleXUnit)) ⊆
@@ -81,12 +81,12 @@ theorem dense_exampleHX_finite :
 
 variable {Y ι : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [Fintype ι] {B : Set Y}
 
-/-- Zbiór I z wiersza 578: takie i, że e_k^*Lᵢ ≠ 0 dla współrzędnych k
-z nieskończenie wielu wierszy. -/
+/-- The set I consists of indices i for which e_k^*Lᵢ
+≠ 0 for coordinates k in infinitely many rows. -/
 def activeCoordinates (A : (ι → differenceSpan B) →L[ℝ] ExampleX) : Set ι :=
   {i | (exampleRow '' {k | (exampleXCoord k).comp (powerComponent A i) ≠ 0}).Infinite}
 
-/-- Wiersze 578–586: V(Kᵢ) spełnia (*) dla każdego i ∈ I. -/
+/-- V(Kᵢ) satisfies (*) for every i ∈ I. -/
 theorem InclusionFactorization.hasStar_of_active [CompleteSpace Y] {W : exampleHX → ι → B}
     {A : (ι → differenceSpan B) →L[ℝ] ExampleX} (h : InclusionFactorization exampleHX B W A)
     (hw : WeaklyCompact B) (hc : Convex ℝ B) (hs : HasNormalStructureStar B)
@@ -105,8 +105,8 @@ theorem InclusionFactorization.hasStar_of_active [CompleteSpace Y] {W : exampleH
   have h0 : (x : ExampleX).1 (exampleRow (k n)) = 0 := not_not.mp hn
   exact ⟨norm_exampleXUnit_sub_le (exampleHX_norm_le x.2) h0, exampleXCoord_unit_sub h0⟩
 
-/-- Wiersze 572–586 w całości: z rozkładu LW = id na H przez Bᵐ jak w twierdzeniu 4.3
-wynika (*) dla V(Kᵢ), i ∈ I. -/
+/-- A factorization LW = id on H through Bᵐ as in
+Theorem 4.3 implies (*) for V(Kᵢ) whenever i ∈ I. -/
 theorem exampleHX_factorization [CompleteSpace Y] {W : ExampleX → ι → Y}
     {L : (ι → Y) → ExampleX} (hw : WeaklyCompact B) (hc : Convex ℝ B)
     (hs : HasNormalStructureStar B) (hW : LipschitzOnWith 1 W exampleHX)

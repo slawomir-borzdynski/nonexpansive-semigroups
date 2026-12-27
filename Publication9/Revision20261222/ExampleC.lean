@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.ExampleSpans
 public import Publication9.Revision20261222.PairSums
 
-/-! Przykład 4.10 w Main-2026-12-22.tex, wiersze 568–569: zbiór C = H × H
-w sumach Y ⊕₂ Z i Y ⊕_∞ Z. -/
+/-! The earlier version of Example 4.10. The set
+C = H × H in the sums Y ⊕₂ Z and Y ⊕_∞ Z. -/
 
 @[expose] public section
 noncomputable section
@@ -12,10 +12,10 @@ open Set Filter Topology
 open scoped Pointwise
 namespace Publication9.Revision20261222
 
-/-- C = H × H jako podzbiór Y ⊕₂ Z. -/
+/-- C = H × H as a subset of Y ⊕₂ Z. -/
 def exampleC : Set (WithLp 2 (ExampleY × ExampleZ)) := pairSet exampleHY exampleHZ
 
-/-- C = H × H jako podzbiór Y ⊕_∞ Z. -/
+/-- C = H × H as a subset of Y ⊕_∞ Z. -/
 def exampleCMax : Set (ExampleY × ExampleZ) := exampleHY ×ˢ exampleHZ
 
 theorem weaklyCompact_exampleC : WeaklyCompact exampleC :=
@@ -32,7 +32,7 @@ theorem weaklyCompact_exampleCMax : WeaklyCompact exampleCMax :=
 theorem convex_exampleCMax : Convex ℝ exampleCMax :=
   (convex_nullSimplex _).prod (convex_nullSimplex _)
 
-/-- C ma NS_* w Y ⊕₂ Z (wiersz 568). -/
+/-- C has NS_* in Y ⊕₂ Z. -/
 theorem hasNormalStructureStar_exampleC : HasNormalStructureStar exampleC :=
   normalStructureStar_pair weaklyCompact_exampleC convex_exampleC (.inl hasStar_exampleY)
     (.inr hasWeakNormalStructure_exampleZ)
@@ -41,7 +41,7 @@ theorem rf0InvLR_exampleC : HasRF0InvLR exampleC :=
   rf0InvLR_of_normalStructureStar ⟨0, zero_mem_exampleC⟩ weaklyCompact_exampleC convex_exampleC
     hasNormalStructureStar_exampleC
 
-/-- Diametralność przenosi się przez izometryczne włożenie. -/
+/-- Isometric embeddings preserve diametral points. -/
 theorem IsDiametral.image {E F : Type} [NormedAddCommGroup E] [NormedAddCommGroup F]
     [NormedSpace ℝ E] [NormedSpace ℝ F] {J : E → F} (hJ : Isometry J) {A : Set E} {x : E}
     (h : IsDiametral A x) : IsDiametral (J '' A) (J x) := by
@@ -49,7 +49,7 @@ theorem IsDiametral.image {E F : Type} [NormedAddCommGroup E] [NormedAddCommGrou
   rw [hJ.diam_image, image_image]
   simpa only [hJ.dist_eq] using h.2
 
-/-- Zbiór H × {0} jest diametralny, więc C nie ma normalnej struktury (wiersz 568). -/
+/-- Every point of H × {0} is diametral in this subset, so C lacks normal structure. -/
 theorem not_hasNormalStructure_exampleC : ¬ HasNormalStructure exampleC := by
   intro h
   have hJ : Isometry (pairInl ExampleY ExampleZ) :=
@@ -63,7 +63,7 @@ theorem not_hasNormalStructure_exampleC : ¬ HasNormalStructure exampleC := by
     (by rw [hJ.diam_image, diam_exampleHY]; exact zero_lt_one)
   exact hn ((isDiametral_exampleHY hy).image hJ)
 
-/-- V(C) = Y ⊕₂ Z (wiersz 568). -/
+/-- The equality V(C) = Y ⊕₂ Z. -/
 theorem differenceSpan_exampleC : differenceSpan exampleC = ⊤ := by
   have hcl := isClosed_differenceSpan exampleC
   have hY : (differenceSpan exampleC).comap (pairInl ExampleY ExampleZ).toLinearMap = ⊤ := by
@@ -83,7 +83,7 @@ theorem differenceSpan_exampleC : differenceSpan exampleC = ⊤ := by
   exact Submodule.add_mem _ (Submodule.eq_top_iff'.mp hY x.fst)
     (Submodule.eq_top_iff'.mp hZ x.snd)
 
-/-- V(C) nie spełnia (*) (wiersz 568). -/
+/-- V(C) fails (*). -/
 theorem not_hasStar_differenceSpan_exampleC : ¬ HasStar (differenceSpan exampleC) := by
   intro h
   let J : ExampleZ →L[ℝ] differenceSpan exampleC :=
@@ -94,7 +94,7 @@ theorem not_hasStar_differenceSpan_exampleC : ¬ HasStar (differenceSpan example
   rw [one_mul]
   exact (norm_pairInr z).ge
 
-/-- Zbiór H × ⅓H z wiersza 569. -/
+/-- The scaled product H × ⅓H. -/
 def exampleThird : Set (ExampleY × ExampleZ) := exampleHY ×ˢ ((1 / 3 : ℝ) • exampleHZ)
 
 theorem exampleThird_subset : exampleThird ⊆ exampleCMax := by
@@ -141,7 +141,7 @@ theorem diam_exampleThird : Metric.diam exampleThird = 1 := by
   exact Metric.dist_le_diam_of_mem (weaklyCompact_exampleCMax.isBounded.subset exampleThird_subset)
     zero_mem_exampleThird hx
 
-/-- Każdy punkt H × ⅓H jest diametralny w Y ⊕_∞ Z (wiersz 569). -/
+/-- Every point of H × ⅓H is diametral in Y ⊕_∞ Z. -/
 theorem isDiametral_exampleThird {x : ExampleY × ExampleZ} (hx : x ∈ exampleThird) :
     IsDiametral exampleThird x :=
   ⟨hx, diam_exampleThird ▸ isLUB_dist_exampleThird hx⟩
@@ -165,13 +165,13 @@ theorem not_hasStar_differenceSpan_exampleThird : ¬ HasStar (differenceSpan exa
   rw [one_mul]
   exact le_max_right ‖(0 : ExampleY)‖ ‖z‖
 
-/-- C traci NS_* w Y ⊕_∞ Z (wiersz 569). -/
+/-- C loses NS_* in Y ⊕_∞ Z. -/
 theorem not_hasNormalStructureStar_exampleCMax : ¬ HasNormalStructureStar exampleCMax :=
   fun h => not_hasStar_differenceSpan_exampleThird
     (h _ exampleThird_subset ⟨0, zero_mem_exampleThird⟩ isClosed_exampleThird convex_exampleThird
       fun _ => isDiametral_exampleThird)
 
-/-- C zachowuje RF₀ z niezmienniczością dla LR w Y ⊕_∞ Z (wiersz 569). -/
+/-- C retains RF₀ with preservation of invariant sets for LR in Y ⊕_∞ Z. -/
 theorem rf0InvLR_exampleCMax : HasRF0InvLR exampleCMax :=
   rf0InvLR_prod ⟨0, exampleThird_subset zero_mem_exampleThird⟩ weaklyCompact_exampleCMax
     convex_exampleCMax (.inl hasStar_exampleY) (.inr hasWeakNormalStructure_exampleZ)

@@ -4,8 +4,8 @@ public import Publication9.Revision20261222.Trees
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Mathlib.Analysis.Normed.Lp.PiLp
 
-/-! Drzewo wysokości n z wektorów eₖ/n w kolejnych kopiach c₀ w ℓ₁ⁿ(c₀).
-Wiersz 548 w Main-2026-12-22.tex. -/
+/-! A tree of height n built from vectors eₖ/n
+in successive copies of c₀ in ℓ₁ⁿ(c₀). -/
 
 @[expose] public section
 noncomputable section
@@ -21,7 +21,7 @@ theorem weakTendsto_of_dual {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X
     exact (SeparatingDual.eq_iff_forall_dual_eq (R := ℝ)).mpr fun f => DFunLike.congr_fun hab f
   exact (WeakBilin.tendsto_iff_forall_eval_tendsto (topDualPairing ℝ X).flip hi).mpr h
 
-/-- Wektor jednostkowy eₖ w c₀. -/
+/-- The unit vector eₖ in c₀. -/
 def cZeroUnit (k : ℕ) : C₀(ℕ, ℝ) where
   toFun := Pi.single k (1 : ℝ)
   continuous_toFun := continuous_of_discreteTopology
@@ -62,7 +62,7 @@ theorem norm_sum_cZeroUnit_le (s : Finset ℕ) {c : ℕ → ℝ} (hc : ∀ k, �
   · exact hc i
   · simp
 
-/-- Wartości funkcjonału na wektorach jednostkowych są bezwzględnie sumowalne. -/
+/-- The values of a continuous linear functional on the unit vectors are absolutely summable. -/
 theorem tendsto_dual_cZeroUnit (f : StrongDual ℝ C₀(ℕ, ℝ)) :
     Tendsto (fun k => f (cZeroUnit k)) atTop (𝓝 0) := by
   have hs : Summable fun k => ‖f (cZeroUnit k)‖ := by
@@ -92,7 +92,7 @@ section Row
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
 
-/-- Włożenie w kopię o numerze i w ℓ₁ⁿ(E). -/
+/-- The injection into the i-th copy of E in ℓ₁ⁿ(E). -/
 def rowPut (i : Fin n) : E →L[ℝ] PiLp 1 fun _ : Fin n => E :=
   LinearMap.mkContinuous
     { toFun := fun a => PiLp.single 1 i a
@@ -130,7 +130,7 @@ theorem norm_add_rowPut {i : Fin n} {w : PiLp 1 fun _ : Fin n => E} (hw : w i = 
 
 end Row
 
-/-- Suma ℓ₁ skończenie wielu kopii c₀. -/
+/-- The ℓ₁-sum of finitely many copies of c₀. -/
 abbrev LoneRow (n : ℕ) := PiLp 1 fun _ : Fin n => C₀(ℕ, ℝ)
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -146,8 +146,8 @@ theorem weakTendsto_add_cZeroUnit (J : C₀(ℕ, ℝ) →L[ℝ] X) (x : X) (δ :
   rw [map_add, map_smul, map_smul, smul_eq_mul]
   rfl
 
-/-- Izometryczna kopia ℓ₁ⁿ(c₀), której kula przesunięta o x leży w D, daje
-drzewo wysokości n o korzeniu x. Każdy liść leży w odległości jeden od korzenia. -/
+/-- If D contains the translate by x of the unit ball of an isometric copy of ℓ₁ⁿ(c₀),
+it contains a tree of height n rooted at x with every leaf at distance one from x. -/
 theorem hasTree_of_row {n : ℕ} (hn : 0 < n) (R : LoneRow n →L[ℝ] X)
     (hR : ∀ w, ‖R w‖ = ‖w‖) {D : Set X} {x : X} (hD : ∀ w, ‖w‖ ≤ 1 → x + R w ∈ D) :
     HasTree D {y | ‖y - x‖ = 1} (1 / (n : ℝ)) n x := by

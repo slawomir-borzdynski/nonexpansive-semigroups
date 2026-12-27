@@ -2,7 +2,7 @@ module
 
 public import Publication9.Revision20261222.AdaptiveProfile
 
-/-! Lemat 4.2, wiersze 400–403 w Main-2026-12-22.tex. -/
+/-! The limit in the adaptive construction of Lemma 4.2. -/
 
 @[expose] public section
 noncomputable section
@@ -53,8 +53,8 @@ theorem x_mem (n : ℕ) : p.x n ∈ iSup p.Y := by
   rw [p.succ]
   exact Submodule.mem_sup_right (Submodule.subset_span (mem_singleton _))
 
-/-- Na każdym podciągu, na którym q zbiega w normie, granica tq należy
-do domknięcia sumy podprzestrzeni. -/
+/-- Along any subsequence on which q converges in norm, the limit
+of tq belongs to the closure of the union of the subspaces. -/
 theorem smul_mem {t : ℝ} (ht : Tendsto p.t atTop (𝓝 t))
     {b : ℕ → ℕ} (hb : StrictMono b) {q : X} (hq : Tendsto (p.q ∘ b) atTop (𝓝 q)) :
     t • q ∈ (iSup p.Y).topologicalClosure := by

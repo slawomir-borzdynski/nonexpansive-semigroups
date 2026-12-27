@@ -4,7 +4,7 @@ public import Publication9.Revision20261222.SumCoordinates
 public import Publication9.Revision20261222.CZeroStar
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 
-/-! Lemat 4.8 dla sumy ℓ₁ oraz wiersz 513 w Main-2026-12-22.tex. -/
+/-! Lemma 4.8 for ℓ₁-sums and its application to ℓ₁(c₀). -/
 
 @[expose] public section
 noncomputable section
@@ -34,7 +34,7 @@ theorem lone_additive (s : Finset ι) (x : lp E 1) :
 theorem hasStar_lone (hs : ∀ i, HasStar (E i)) : HasStar (lp E 1) := by
   exact (loneCoordinates E).hasStar_of_additive hs lone_additive
 
-/-- Suma przeliczalna przestrzeni c₀ z normą ℓ₁. -/
+/-- The countable ℓ₁-sum of copies of c₀. -/
 abbrev LoneCZero := lp (fun _ : ℕ => C₀(ℕ, ℝ)) 1
 
 theorem hasStar_lone_cZero : HasStar LoneCZero := by

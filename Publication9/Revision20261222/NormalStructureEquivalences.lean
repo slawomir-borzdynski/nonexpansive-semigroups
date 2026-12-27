@@ -4,7 +4,7 @@ public import Publication9.Revision20261222.AdaptiveProfileLimit
 public import Publication9.ActionReduction
 public import Publication9.WeakCurveLimits
 
-/-! Lemat 4.2 w Main-2026-12-22.tex, wiersze 364–404. -/
+/-! The equivalent criteria in Lemma 4.2. -/
 
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
     {A B : Set X} {ω : Ultrafilter B} {r : ℝ}
     {P : Submodule ℝ X → Prop}
 
-/-- Świadek zawodności kryterium ciągowego dla ogólnej własności podprzestrzeni. -/
+/-- A witness to failure of the sequential criterion for a general subspace property. -/
 theorem FlatDistanceProfile.exists_weak_diametral_sequence_rel (hP : IsSubspaceProperty P)
     (hp : FlatDistanceProfile B ω r) (hn : B.Nonempty) (hw : WeaklyCompact B)
     (hc : Convex ℝ B) (hf : ¬ P (differenceSpan B)) :
@@ -49,7 +49,7 @@ theorem normalStructureRel_iff_diametralSequence (hP : IsSubspaceProperty P)
   ⟨fun h => h.sequenceCriterion hP hw.isClosed hc,
     fun h => (normalStructureRel_iff_weakDiametralSequence hP hw hc).mpr h.weak⟩
 
-/-- Lemat 4.2 dla każdej własności spełniającej warunki `IsSubspaceProperty`. -/
+/-- Lemma 4.2 for any property satisfying the conditions in IsSubspaceProperty. -/
 theorem flat_profile_equivalences (hP : IsSubspaceProperty P) (hb : Bornology.IsBounded A)
     (hc : Convex ℝ A) :
     (HasNormalStructureRel P A ↔ FlatProfileCriterionRel P A) ∧
@@ -60,9 +60,9 @@ theorem flat_profile_equivalences (hP : IsSubspaceProperty P) (hb : Bornology.Is
     ⟨normalStructureRel_iff_diametralSequence hP hw hc,
       normalStructureRel_iff_weakDiametralSequence hP hw hc⟩⟩
 
-/-! ### Własność (*) -/
+/-! ### Property (*) -/
 
-/-- Świadek zawodności kryterium ciągowego z ostatniego zdania lematu. -/
+/-- A witness to failure of the sequential criterion in the last sentence of the lemma. -/
 theorem FlatDistanceProfile.exists_weak_diametral_sequence (hp : FlatDistanceProfile B ω r)
     (hn : B.Nonempty) (hw : WeaklyCompact B) (hc : Convex ℝ B)
     (hf : ¬ HasStar (differenceSpan B)) :
@@ -82,7 +82,7 @@ theorem normalStructureStar_iff_diametralSequence (hw : WeaklyCompact A) (hc : C
     HasNormalStructureStar A ↔ DiametralSequenceCriterion A :=
   normalStructureRel_iff_diametralSequence isSubspaceProperty_star hw hc
 
-/-- Lemat 4.2. Dla kryterium płaskiego profilu wystarcza ograniczoność. -/
+/-- Lemma 4.2. Boundedness suffices for the flat profile criterion. -/
 theorem flat_rnp (hb : Bornology.IsBounded A) (hc : Convex ℝ A) :
     (HasNormalStructureStar A ↔ FlatProfileCriterion A) ∧
     (WeaklyCompact A →

@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.ExampleRows
 public import Publication9.Revision20261222.NullSimplex
 
-/-! Współrzędne i wektory jednostkowe w przestrzeni X z przykładu 4.10
-(Main-2026-12-22.tex, wiersze 552 i 558–559, część dla X). Wektory jednostkowe
-są słabo zerowe w X, więc zbiór H jest w X słabo zwarty. -/
+/-! Coordinates and unit vectors in the space X from the
+earlier version of Example 4.10. The unit vectors
+are weakly null in X, so H is weakly compact in X. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ open Set Filter Topology
 open scoped Classical ZeroAtInfty
 namespace Publication9.Revision20261222
 
-/-- Zbiór H opisany przez współrzędne względem ciągu słabo zerowego (wiersz 558). -/
+/-- Coordinate description of H with respect to a weakly null sequence. -/
 theorem mem_nullSimplex_iff {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {u : ℕ → E} (hu : WeakTendsto u atTop 0) (c : ℕ → E →L[ℝ] ℝ)
     (hc : ∀ n k, c k (u n) = if k = n then 1 else 0)
@@ -33,10 +33,10 @@ theorem mem_nullSimplex_iff {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E
   · intro h
     exact ⟨_, h, hi _ _ (ht h)⟩
 
-/-- Numery współrzędnych w X: wiersz, kopia c₀ w wierszu i miejsce w tej kopii. -/
+/-- A coordinate in X specifies a row, a copy of c₀ in that row and a position in that copy. -/
 abbrev ExampleIndex := (m : ℕ) × (Fin (m + 1) × ℕ)
 
-/-- Ustalone ponumerowanie współrzędnych X liczbami naturalnymi (wiersz 552). -/
+/-- A fixed enumeration of the coordinates of X by natural numbers. -/
 def exampleEnum : ℕ ≃ ExampleIndex :=
   have : Infinite ExampleIndex := Infinite.of_injective (fun n : ℕ => ⟨0, 0, n⟩) fun a b h => by
     simpa using h
@@ -47,7 +47,7 @@ theorem cZero_norm_apply_le (x : C₀(ℕ, ℝ)) (i : ℕ) : ‖x i‖ ≤ ‖x�
 theorem exampleX_index_le (x : ExampleX) (p : ExampleIndex) : ‖x.1 p.1 p.2.1 p.2.2‖ ≤ ‖x‖ :=
   (cZero_norm_apply_le _ _).trans ((PiLp.norm_apply_le _ _).trans (cZeroSum_norm_coord_le x p.1))
 
-/-- Współrzędna o numerze k jako ciągły funkcjonał na X. -/
+/-- The k-th coordinate as a continuous linear functional on X. -/
 def exampleXCoord (k : ℕ) : ExampleX →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun x => x.1 (exampleEnum k).1 (exampleEnum k).2.1 (exampleEnum k).2.2
@@ -66,7 +66,7 @@ theorem exampleX_ext {x y : ExampleX} (h : ∀ k, exampleXCoord k x = exampleXCo
     y.1 (exampleEnum _).1 (exampleEnum _).2.1 (exampleEnum _).2.2 at hk
   rwa [Equiv.apply_symm_apply] at hk
 
-/-- Wektor jednostkowy w X o podanym położeniu. -/
+/-- The unit vector at a given position in X. -/
 def exampleXPlace (p : ExampleIndex) : ExampleX :=
   cZeroPut (E := fun m => LoneRow (m + 1)) p.1 (rowPut p.2.1 (cZeroUnit p.2.2))
 
@@ -87,7 +87,7 @@ theorem exampleXPlace_apply (p q : ExampleIndex) :
   · rw [cZeroPut_other hm, ite_eq_right (by simp [hm])]
     rfl
 
-/-- Suma wektorów o normie co najwyżej jeden z różnych wierszy ma normę co najwyżej jeden. -/
+/-- A sum of vectors of norm at most one supported on distinct rows has norm at most one. -/
 theorem norm_sum_cZeroPut_le {ι : Type} {E : ι → Type} [∀ i, NormedAddCommGroup (E i)]
     [∀ i, NormedSpace ℝ (E i)] (s : Finset ι) {w : ∀ i, E i} (hw : ∀ i, ‖w i‖ ≤ 1) :
     ‖∑ i ∈ s, cZeroPut i (w i)‖ ≤ 1 := by
@@ -105,7 +105,7 @@ theorem norm_sum_cZeroPut_le {ι : Type} {E : ι → Type} [∀ i, NormedAddComm
     rw [h, norm_zero]
     exact zero_le_one
 
-/-- Funkcjonał na X ma tylko skończenie wiele dużych wartości na wektorach jednostkowych. -/
+/-- A functional on X takes large values on only finitely many unit vectors. -/
 theorem finite_exampleXPlace_large (f : StrongDual ℝ ExampleX) {ε : ℝ} (hε : 0 < ε) :
     {p : ExampleIndex | ε ≤ ‖f (exampleXPlace p)‖}.Finite := by
   let S := {p : ExampleIndex | ε ≤ ‖f (exampleXPlace p)‖}
@@ -150,7 +150,7 @@ theorem finite_exampleXPlace_large (f : StrongDual ℝ ExampleX) {ε : ℝ} (hε
   rintro ⟨m, q⟩ h
   exact mem_biUnion (mem_image_of_mem Sigma.fst h) ⟨q, h, rfl⟩
 
-/-- Wektory jednostkowe w X w ustalonej kolejności. -/
+/-- The unit vectors of X in the chosen order. -/
 def exampleXUnit (n : ℕ) : ExampleX := exampleXPlace (exampleEnum n)
 
 theorem exampleXCoord_unit (n k : ℕ) :
@@ -161,7 +161,7 @@ theorem exampleXCoord_unit (n k : ℕ) :
 theorem norm_exampleXUnit (n : ℕ) : ‖exampleXUnit n‖ = 1 := by
   rw [exampleXUnit, exampleXPlace, norm_cZeroPut, norm_rowPut, norm_cZeroUnit]
 
-/-- Wektory jednostkowe są słabo zerowe w X (wiersze 558–559). -/
+/-- The unit vectors in X are weakly null. -/
 theorem weakTendsto_exampleXUnit : WeakTendsto exampleXUnit atTop 0 := by
   refine weakTendsto_of_dual fun f => ?_
   rw [map_zero, ← Nat.cofinite_eq_atTop, Metric.tendsto_nhds]
@@ -170,14 +170,14 @@ theorem weakTendsto_exampleXUnit : WeakTendsto exampleXUnit atTop 0 := by
     fun n hn => ?_
   simpa [exampleXUnit] using hn
 
-/-- Zbiór H z wiersza 558 jako podzbiór X. -/
+/-- The set H as a subset of X. -/
 def exampleHX : Set ExampleX := nullSimplex exampleXUnit
 
-/-- H jest słabo zwarty w X. -/
+/-- H is weakly compact in X. -/
 theorem weaklyCompact_exampleHX : WeaklyCompact exampleHX :=
   weaklyCompact_nullSimplex weakTendsto_exampleXUnit
 
-/-- H w X składa się z nieujemnych ciągów o sumie co najwyżej jeden (wiersz 558). -/
+/-- In X the set H consists of nonnegative sequences with sum at most one. -/
 theorem mem_exampleHX_iff {x : ExampleX} :
     x ∈ exampleHX ↔ (fun k => exampleXCoord k x) ∈ subWeights :=
   mem_nullSimplex_iff weakTendsto_exampleXUnit exampleXCoord exampleXCoord_unit

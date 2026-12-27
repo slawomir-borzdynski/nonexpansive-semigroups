@@ -4,9 +4,9 @@ public import Publication9.Revision20261222.FactorRetraction
 public import Publication9.RetractionActions
 public import Publication9.RightMeanBarycenter
 
-/-! Uwagi 4.5–4.6 w Main-2026-12-22.tex, wiersze 456–469.
-Podniesienie działania według Publikacji 4. W uwadze 4.6 korzystamy
-z uśredniania z RightMeanBarycenter i składamy retrakcję z Uₘ. -/
+/-! Remarks 4.5 and 4.6. We lift the action as in Publication
+4. For Remark 4.6 we use the averaging construction from
+RightMeanBarycenter and compose the retraction with Uₘ. -/
 
 @[expose] public section
 noncomputable section
@@ -28,7 +28,7 @@ theorem FactorsThroughPower.retractLift (h : FactorsThroughPower T A B)
     simpa only [dist_eq_norm] using hR.2.2.2 x hx.1 y hy.1
   exact (hW.dist_le_mul (R x) hx.2 (R y) hy.2).trans (mul_le_mul_of_nonneg_left hr (by simp))
 
-/-- Ta sama funkcja P działa na C i na retrakcie D. -/
+/-- The same function P works on C and on its retract D. -/
 structure RetractConclusion (T : NonexpansiveAction S D) (hR : IsRetraction C D R)
     (P : X → X) : Prop where
   ambient : IsRetraction C (CommonFixed T) P
@@ -55,7 +55,7 @@ theorem retractConclusion_of_lift (hR : IsRetraction C D R) {P : X → X}
 
 variable [CompleteSpace X] [CompleteSpace Y] {ι : Type} [Countable ι]
 
-/-- Uwaga 4.5. Zbiór D nie musi być wypukły ani słabo zwarty. -/
+/-- Remark 4.5. D need not be convex or weakly compact. -/
 theorem factor_retraction_on_retract (T : NonexpansiveAction S D) (hR : IsRetraction C D R)
     (hLR : LeftReversible S) (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (hb : WeaklyCompact B) (hcv : Convex ℝ B) (hs : HasNormalStructureStar B)
@@ -72,7 +72,7 @@ theorem factor_retraction_on_retract (T : NonexpansiveAction S D) (hR : IsRetrac
   rw [T.commonFixed_retractLift hR] at hf
   exact ⟨hf, P, retractConclusion_of_lift hR hp hv⟩
 
-/-- Uwaga 4.6. Obie tożsamości obowiązują na całym C. -/
+/-- Remark 4.6. Both identities hold on all of C. -/
 theorem rightAmenable_factor_retraction (T : NonexpansiveAction S D) (hR : IsRetraction C D R)
     (hLR : LeftReversible S) (hr : RightAmenable S)
     (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)

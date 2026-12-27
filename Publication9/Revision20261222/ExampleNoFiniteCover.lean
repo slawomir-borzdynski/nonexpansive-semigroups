@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.ExampleCoverMap
 public import Publication9.Revision20261222.ExampleNoFactorization
 
-/-! Brak skończonego pokrycia w przykładzie 4.11 (Main-2026-12-22.tex, wiersze 606–610).
-Punkt e_{N+1} z tekstu to `cZeroUnit N`, a składowa w_{2N} ma tu numer 2N − 1. -/
+/-! Failure of finite covers in Example 4.11. The point e_{N+1} in the
+paper is cZeroUnit N here, and the coordinate w_{2N} has index 2N − 1. -/
 
 @[expose] public section
 noncomputable section
@@ -36,7 +36,7 @@ theorem IsDiametral.smul {K : Set Y} {x : Y} (h : IsDiametral K x) {c : ℝ} (hc
   rw [h1, diam_smul₀, Real.norm_of_nonneg hc.le]
   exact h.2.mul_left hc.le
 
-/-- NS_* zachowuje się przy skalowaniu zbioru. -/
+/-- Scaling a set preserves NS_*. -/
 theorem HasNormalStructureStar.smul (h : HasNormalStructureStar B) {c : ℝ} (hc : 0 < c) :
     HasNormalStructureStar (c • B) := by
   intro K hK hn hcl hcv hd
@@ -48,7 +48,7 @@ theorem HasNormalStructureStar.smul (h : HasNormalStructureStar B) {c : ℝ} (hc
 
 end Scaling
 
-/-- Potęgi Tᵏ z k ≤ N zachowują składową w_{2N} nad punktem e_{N+1} (wiersz 607). -/
+/-- For k ≤ N the powers Tᵏ preserve the coordinate w_{2N} over the point e_{N+1}. -/
 theorem coverMap_iterate_snd {N k : ℕ} (hk : k ≤ N) {x : CoverSpace}
     (hx : x.fst = cZeroUnit N) :
     (coverMap^[k] x).snd.1 (2 * N - 1) = x.snd.1 (2 * N - 1) := by
@@ -71,7 +71,7 @@ theorem coverMap_iterate_snd {N k : ℕ} (hk : k ≤ N) {x : CoverSpace}
       exact pow_le_pow_right₀ (by norm_num) hk
     rw [h2, one_smul]
 
-/-- Włókno {e_{N+1}} × 2^{-2N}H w C, sparametryzowane przez H. -/
+/-- The fiber {e_{N+1}} × 2^{-2N}H in C, parametrized by H. -/
 def coverFibre (N : ℕ) (x : ExampleX) : CoverSpace :=
   WithLp.toLp 1 (cZeroUnit N, cZeroPut (2 * N - 1) ((1 / 2 : ℝ) ^ (2 * N - 1 + 1) • x))
 
@@ -98,7 +98,7 @@ theorem continuous_coverFibre (N : ℕ) : Continuous (coverFibre N) :=
   (LipschitzWith.of_dist_le_mul (K := (1 / 2) ^ (2 * N - 1 + 1)) fun x y => by
     rw [dist_coverFibre]; simp).continuous
 
-/-- Rzut na składową w_j. -/
+/-- Projection onto the component w_j. -/
 def coverCoord (j : ℕ) : CoverSpace → ExampleX := fun x => x.snd.1 j
 
 theorem dist_coverCoord_le (j : ℕ) (x y : CoverSpace) :
@@ -106,8 +106,8 @@ theorem dist_coverCoord_le (j : ℕ) (x y : CoverSpace) :
   rw [dist_eq_norm, dist_eq_norm, WithLp.prod_norm_eq_of_L1]
   exact (cZeroSum_norm_coord_le (x.snd - y.snd) j).trans (le_add_of_nonneg_left (norm_nonneg _))
 
-/-- Żadna część z potęgą Tᵏ, k ≤ N, nie zawiera kopii zbioru H we włóknie
-nad e_{N+1} (wiersze 608–610). -/
+/-- No piece using a power Tᵏ with k ≤ N contains
+a copy of H in the fiber over e_{N+1}. -/
 theorem not_mapsTo_coverFibre {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [CompleteSpace Y] {B : Set Y} (hw : WeaklyCompact B) (hc : Convex ℝ B)
     (hs : HasNormalStructureStar B) {A : Set CoverSpace} {N m : ℕ} {d : ℕ+} (hd : (d : ℕ) ≤ N)
@@ -170,8 +170,8 @@ theorem not_mapsTo_coverFibre {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ
     have h1 : L (W (q x)) = coverMap^[d] (q x) := (he (hm hx)).symm
     rw [h1, h, hqb, add_sub_cancel_left, inv_smul_smul₀ hρ.ne']
 
-/-- Zbiór C nie ma skończonego pokrycia częściami z rozkładem jak w twierdzeniu 4.3
-(wiersze 606–610). Zbiór B może zależeć od części. -/
+/-- No finite cover of C admits factorizations as in
+Theorem 4.3, even if B may vary with the piece. -/
 theorem not_exists_finite_cover {ι : Type} [Finite ι] {Y : ι → Type}
     [∀ i, NormedAddCommGroup (Y i)] [∀ i, NormedSpace ℝ (Y i)] [∀ i, CompleteSpace (Y i)]
     {B : ∀ i, Set (Y i)} (hw : ∀ i, WeaklyCompact (B i)) (hc : ∀ i, Convex ℝ (B i))

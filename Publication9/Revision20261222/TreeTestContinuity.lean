@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.TreePairTests
 
-/-! Lemat 3.5, wiersz 310 w Main-2026-12-22.tex.
-Potrzebną małą oscylację uzyskujemy bezpośrednio ze zwartości. -/
+/-! Lemma 3.5. Compactness directly gives
+the required small oscillation. -/
 
 @[expose] public section
 noncomputable section
@@ -29,8 +29,8 @@ namespace Oscillation
 
 variable {Y : Type} [TopologicalSpace Y] {u : Y → E} {δ : ℝ} {U : Set Y}
 
-/-- Jeśli na żadnym otwartym fragmencie U oscylacja nie jest mała,
-można ominąć dowolny normowo zwarty zbiór z ustalonym marginesem. -/
+/-- If the oscillation is large on every open part of U,
+we can avoid any norm compact set by a fixed margin. -/
 theorem avoid [RegularSpace Y] (hu : Continuous (fun y => toWeakSpace ℝ E (u y)))
     (hδ : 0 < δ) (hlarge : ∀ V ⊆ U, IsOpen V → V.Nonempty →
       ∃ x ∈ V, ∃ y ∈ V, δ < dist (u x) (u y))
@@ -82,8 +82,8 @@ theorem avoid [RegularSpace Y] (hu : Continuous (fun y => toWeakSpace ℝ E (u y
   have ht' := Metric.mem_ball.mp hzb
   linarith
 
-/-- Słaby punkt skupienia ciągu należy do normowego domknięcia
-sumy rosnących zbiorów wypukłych zawierających kolejne wyrazy. -/
+/-- A weak cluster point belongs to the norm closure of the union
+of increasing convex sets containing the successive terms. -/
 theorem cluster_mem {D : ℕ → Set E} (hm : Monotone D) (hc : ∀ n, Convex ℝ (D n))
     {b : ℕ → Y} {y : Y} (hy : MapClusterPt y atTop b)
     (hu : Continuous (fun y => toWeakSpace ℝ E (u y))) (hb : ∀ n, u (b n) ∈ D (n+1)) :

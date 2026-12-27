@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.StarProducts
 public import Publication9.Vendor.OpenAI.Basic
 
-/-! Przestrzeń różnic i domknięta otoczka liniowa, Main-2026-12-22.tex, wiersze 147–148. -/
+/-! The difference space and the closed linear span. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ namespace Publication9.Revision20261222
 variable {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {B C : Set X} {b : X}
 
-/-- V(B) z artykułu. Używamy istniejącej definicji domkniętej otoczki liniowej różnic. -/
+/-- The space V(B) in the paper, defined as the closed linear span of differences. -/
 abbrev differenceSpan (B : Set X) : Submodule ℝ X :=
   OAI.ReflexiveFixedPoints.differenceSpan B
 
@@ -45,7 +45,7 @@ theorem closedSpan_eq_differenceSpan_sup (hb : b ∈ B) :
     · exact (Submodule.span_mono (singleton_subset_iff.mpr hb)).trans
         (Submodule.le_topologicalClosure _)
 
-/-- Włączenie podprzestrzeni w dowolną większą przestrzeń z (*). -/
+/-- Embed the subspace in any larger space satisfying (*). -/
 theorem HasStar.of_submodule_le {E F : Submodule ℝ X} (h : HasStar F) (hle : E ≤ F) :
     HasStar E := by
   let J := E.subtypeL.codRestrict F (fun y => hle y.property)
@@ -68,7 +68,7 @@ theorem hasStar_real : HasStar ℝ := by
     (x := x) (by positivity : 0 ≤ ε / 3) ?_) (by linarith)⟩
   exact fun _ hy => Metric.ball_subset_closedBall hy.2
 
-/-- Dodanie jednego kierunku do domkniętej podprzestrzeni zachowuje (*). -/
+/-- Adjoining one direction to a closed subspace preserves (*). -/
 theorem HasStar.sup_singleton {E : Submodule ℝ X} (h : HasStar E)
     (hc : IsClosed (E : Set X)) (b : X) : HasStar (E ⊔ Submodule.span ℝ {b} : Submodule ℝ X) := by
   by_cases hb : b ∈ E

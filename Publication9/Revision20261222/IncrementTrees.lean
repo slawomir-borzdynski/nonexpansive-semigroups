@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.IncrementHull
 public import Publication9.Revision20261222.TreesAlong
 
-/-! Lemat 3.5, początek kroku 3 (Main-2026-12-22.tex, wiersze 326–331). -/
+/-! Lemma 3.5, beginning of Step 3. -/
 
 @[expose] public section
 noncomputable section
@@ -16,7 +16,7 @@ variable {S X E : Type} [Monoid S] [NormedAddCommGroup X] {C : Set X}
 
 namespace IncrementRepresentation
 
-/-- Test nQ z tą samą reprezentacją Q dla całej dziedziny. -/
+/-- The test nQ with the same representation of Q throughout the domain. -/
 def treeTest (D : IncrementRepresentation L Q) (n : ℕ) : TreeTest C E n where
   f x := (n : ℝ) • Q x
   lip x y := by
@@ -89,7 +89,7 @@ theorem root_nonpos (he : Escapes L s Q) (hr : 0 < relativeChebyshevRadius C)
 
 end IncrementRepresentation
 
-/-- Zwartość przeprowadza równoczesny wybór dla list w wybór dla wszystkich indeksów. -/
+/-- Compactness extends a simultaneous choice for finite lists to all indices. -/
 theorem exists_nonpos_of_lists {I Y : Type} [TopologicalSpace Y] {K : Set Y}
     (hk : IsCompact K) (f : I → Y → ℝ) (hc : ∀ i, Continuous (f i))
     (hl : ∀ l : List I, ∃ y ∈ K, ∀ i ∈ l, f i y ≤ 0) :

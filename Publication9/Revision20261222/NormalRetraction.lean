@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.FactorRetraction
 public import Publication9.ManuscriptClasses
 
-/-! Wniosek 4.4 w Main-2026-12-22.tex, wiersze 440–452.
-Własność RF₀ według Publikacji 4, tutaj z zachowaniem zbiorów niezmienniczych. -/
+/-! Corollary 4.4. We use property RF₀ from Publication 4 with
+the additional requirement of preserving invariant sets. -/
 
 @[expose] public section
 noncomputable section
@@ -14,12 +14,12 @@ namespace Publication9.Revision20261222
 variable {X S : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [Semigroup S]
     {C B : Set X}
 
-/-- Zwykła normalna struktura. Domkniętość, ograniczoność i wypukłość C
-występują w zastosowaniu jako osobne założenia. -/
+/-- Ordinary normal structure. We assume closedness,
+boundedness and convexity of C separately in applications. -/
 def HasNormalStructure (C : Set X) : Prop :=
   ∀ D ⊆ C, IsClosed D → Convex ℝ D → 0 < Metric.diam D → ∃ x ∈ D, ¬ IsDiametral D x
 
-/-- RF₀ z zachowaniem zbiorów niezmienniczych dla całej klasy LR. -/
+/-- RF₀ with preservation of invariant sets for the entire class LR. -/
 def HasRF0InvLR (C : Set X) : Prop :=
   ∀ (S : Type) [Semigroup S] [Nonempty S], LeftReversible S → InAC C S
 
@@ -62,7 +62,7 @@ theorem retraction_of_image_subset (T : NonexpansiveAction S C) (hLR : LeftRever
       (iUnion_subset fun _ => Subset.rfl))
     (fun _ => factorsThroughPower_one T d hm)
 
-/-- Wniosek 4.4. -/
+/-- Corollary 4.4. -/
 theorem rf0InvLR_of_normalStructureStar (hn : C.Nonempty) (hw : WeaklyCompact C)
     (hc : Convex ℝ C) (hs : HasNormalStructureStar C) : HasRF0InvLR C := by
   intro S _ hne hLR T
@@ -77,7 +77,7 @@ theorem rf0InvLR_of_hasStar (hn : C.Nonempty) (hw : WeaklyCompact C)
     (hc : Convex ℝ C) (hs : HasStar X) : HasRF0InvLR C := by
   exact rf0InvLR_of_normalStructureStar hn hw hc (hs.normalStructureStar C)
 
-/-- Uogólnienie z wiersza 452. Wystarczy jeden obraz działania. -/
+/-- The generalization following the corollary. One image of the action suffices. -/
 theorem retraction_of_action_imageHull (T : NonexpansiveAction S C) (hLR : LeftReversible S)
     (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C) (d : S)
     (hs : HasNormalStructureStar (closure (convexHull ℝ (T.map d '' C)))) :

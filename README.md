@@ -32,6 +32,6 @@ The verified build passed the audit for 3,646 project declarations. No proof use
 
 ## Sources
 
-Some module comments are in Polish and refer to earlier drafts. The index follows the numbering of the 27 December revision.
+The [index](RESULTS.md) follows the numbering of the 27 December revision. Some modules also document alternative proofs and examples from earlier drafts.
 
 Four supporting modules adapted from [openai/math](https://github.com/openai/math) are included under [Publication9/Vendor/OpenAI](Publication9/Vendor/OpenAI). Their [Apache 2.0 license](Publication9/Vendor/OpenAI/LICENSE) and [source records](Publication9/Vendor/OpenAI/provenance.json) are included with the files.

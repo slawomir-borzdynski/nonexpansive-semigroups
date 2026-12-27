@@ -3,13 +3,13 @@ module
 public import Publication9.Revision20261222.FlatSegment
 public import Publication9.Revision20261222.ExampleSum
 
-/-! Punkty zbioru A z kierunku odwrotnego propozycji 4.12 (Main-2026-12-27.tex, wiersze
-628–640) i ich odległości (wiersze 653–659).
-
-Wszystkie składniki to jedna przestrzeń F = ℓ_∞ ⊕₁ L. Zawiera ona c ⊕ 0 dla b_i ≤ 0 oraz
-c₀ ⊕₁ L dla b_i > 0. Z oznaczeniami b⁺ = max{b, 0} i b⁻ = max{−b, 0} oba przypadki z tekstu
-zapisuje jeden wzór: x = (b⁻t·1 + (a − 2b⁻t)y, b⁺w), t = τ(w).
-W miejsce L₁[0,1] wchodzi dowolna para (L, τ) ze zbiorem K jak w `ConeBase`. -/
+/-! Points of the set A in the converse of Proposition 4.12
+and their mutual distances. All summands use the same
+space F = ℓ_∞ ⊕₁ L. It contains c ⊕ 0 for b_i ≤ 0 and
+c₀ ⊕₁ L for b_i > 0. Put b⁺ = max{b, 0} and b⁻ = max{−b,
+0}. A single formula covers both cases in the paper,
+namely x = (b⁻t·1 + (a − 2b⁻t)y, b⁺w) with t = τ(w).
+Any pair (L, τ) with K satisfying ConeBase works. -/
 
 @[expose] public section
 noncomputable section
@@ -17,8 +17,8 @@ open Set Filter Topology
 open scoped ZeroAtInfty BoundedContinuousFunction Pointwise
 namespace Publication9.Revision20261222
 
-/-- Zbiór K ⊆ L i funkcjonał τ z wierszy 628–629: K jest zwarty w normie i wypukły, zawiera
-zero, rozpina gęstą podprzestrzeń, a norma na K jest równa τ i nie przekracza 1/2. -/
+/-- The set K ⊆ L is norm compact and convex, contains zero and spans a dense subspace.
+The functional τ agrees with the norm on K and is bounded above there by 1/2. -/
 structure ConeBase {L : Type} [NormedAddCommGroup L] [NormedSpace ℝ L] (τ : L →L[ℝ] ℝ)
     (K : Set L) : Prop where
   compact : IsCompact K
@@ -32,7 +32,7 @@ namespace AbsoluteConverse
 
 variable {L : Type} [NormedAddCommGroup L] [NormedSpace ℝ L]
 
-/-- Wspólna przestrzeń składników F = ℓ_∞ ⊕₁ L. -/
+/-- The common space F = ℓ_∞ ⊕₁ L for the summands. -/
 def Factor (L : Type) : Type := WithLp 1 ((ℕ →ᵇ ℝ) × L)
 
 instance : NormedAddCommGroup (Factor L) :=
@@ -42,7 +42,7 @@ instance : NormedSpace ℝ (Factor L) :=
 instance [CompleteSpace L] : CompleteSpace (Factor L) :=
   inferInstanceAs (CompleteSpace (WithLp 1 ((ℕ →ᵇ ℝ) × L)))
 
-/-- Włożenie izometryczne c₀ ⊆ ℓ_∞. -/
+/-- The isometric embedding c₀ ⊆ ℓ_∞. -/
 def cZeroIncl : C₀(ℕ, ℝ) →ₗᵢ[ℝ] (ℕ →ᵇ ℝ) where
   toFun y := y.toBCF
   map_add' _ _ := rfl
@@ -51,7 +51,7 @@ def cZeroIncl : C₀(ℕ, ℝ) →ₗᵢ[ℝ] (ℕ →ᵇ ℝ) where
 
 theorem cZeroIncl_apply (y : C₀(ℕ, ℝ)) (n : ℕ) : cZeroIncl y n = y n := rfl
 
-/-- Para (u, v) w F. -/
+/-- The pair (u, v) in F. -/
 def pair (u : ℕ →ᵇ ℝ) (v : L) : Factor L := WithLp.toLp 1 (u, v)
 
 omit [NormedSpace ℝ L] in
@@ -73,7 +73,7 @@ theorem norm_pair_sub (u u' : ℕ →ᵇ ℝ) (v v' : L) :
     ‖pair u v - pair u' v'‖ = ‖u - u'‖ + ‖v - v'‖ := by
   rw [pair_sub, norm_pair]
 
-/-- Współrzędne punktu F. -/
+/-- The coordinates of a point in F. -/
 def fst (x : Factor L) : ℕ →ᵇ ℝ := (WithLp.ofLp x).1
 
 def snd (x : Factor L) : L := (WithLp.ofLp x).2
@@ -84,7 +84,7 @@ theorem pair_fst_snd (x : Factor L) : pair (fst x) (snd x) = x := rfl
 omit [NormedSpace ℝ L] in
 theorem norm_eq (x : Factor L) : ‖x‖ = ‖fst x‖ + ‖snd x‖ := norm_pair _ _
 
-/-- Włożenia u ↦ (u, 0) i v ↦ (0, v) oraz rzuty. -/
+/-- The injections u ↦ (u, 0) and v ↦ (0, v) and their projections. -/
 def inl (L : Type) [NormedAddCommGroup L] [NormedSpace ℝ L] : (ℕ →ᵇ ℝ) →L[ℝ] Factor L :=
   LinearMap.mkContinuous
     { toFun := fun u => pair u 0
@@ -127,7 +127,7 @@ theorem norm_inl (u : ℕ →ᵇ ℝ) : ‖inl L u‖ = ‖u‖ := by
 theorem pair_eq (u : ℕ →ᵇ ℝ) (v : L) : pair u v = inl L u + inr L v := by
   rw [inl_apply, inr_apply, pair_add, add_zero, zero_add]
 
-/-- Pierwsza składowa βt·1 + (a − 2βt)y. -/
+/-- The first component βt·1 + (a − 2βt)y. -/
 def level (a β t : ℝ) (y : C₀(ℕ, ℝ)) : ℕ →ᵇ ℝ :=
   (β * t) • (1 : ℕ →ᵇ ℝ) + (a - 2 * (β * t)) • cZeroIncl y
 
@@ -136,7 +136,7 @@ theorem level_apply (a β t : ℝ) (y : C₀(ℕ, ℝ)) (n : ℕ) :
   change (β * t) * 1 + (a - 2 * (β * t)) * y n = _
   rw [mul_one]
 
-/-- Współrzędna punktu zbioru A (wiersze 633–638). -/
+/-- One coordinate of a point in A. -/
 def point (τ : L →L[ℝ] ℝ) (a b : ℝ) (w : L) (y : C₀(ℕ, ℝ)) : Factor L :=
   pair (level a b⁻ (τ w) y) (b⁺ • w)
 
@@ -150,7 +150,7 @@ theorem coeff_nonneg (h0 : 0 ≤ a) (h1 : 0 ≤ a + b) {t : ℝ} (ht : t ≤ 1 /
     0 ≤ a - 2 * (b⁻ * t) := by
   nlinarith [negPart_nonneg b, negPart_le h0 h1]
 
-/-- ‖x − x'‖ ≤ a + b(t + t') (wiersze 653–654). -/
+/-- The bound ‖x − x'‖ ≤ a + b(t + t'). -/
 theorem norm_point_sub_le (hK : ConeBase τ K) (h0 : 0 ≤ a) (h1 : 0 ≤ a + b) {w w' : L}
     (hw : w ∈ K) (hw' : w' ∈ K) {y y' : C₀(ℕ, ℝ)} (hy : y ∈ exampleHZero)
     (hy' : y' ∈ exampleHZero) :
@@ -178,7 +178,7 @@ theorem norm_point_sub_le (hK : ConeBase τ K) (h0 : 0 ≤ a) (h1 : 0 ≤ a + b)
     _ = a + (b⁺ - b⁻) * (τ w + τ w') := by ring
     _ = _ := by rw [e3]
 
-/-- Oszacowanie z dołu na n-tej współrzędnej (wiersze 657–658). -/
+/-- Lower bound from the n-th coordinate. -/
 theorem le_norm_point_sub (hK : ConeBase τ K) {w : L} (hw : w ∈ K) {y : C₀(ℕ, ℝ)}
     (hy : y ∈ exampleHZero) (n : ℕ) :
     a + τ w * b ≤ ‖point τ a b w y - point τ a b 0 (cZeroUnit n)‖ + a * y n := by
@@ -200,7 +200,7 @@ theorem le_norm_point_sub (hK : ConeBase τ K) {w : L} (hw : w ∈ K) {y : C₀(
   rw [h6]
   linarith
 
-/-- Kombinacja wypukła dwóch punktów: rH + sH = (r + s)H i liniowość τ (wiersz 642). -/
+/-- For convex combinations of two points use rH + sH = (r + s)H and linearity of τ. -/
 theorem exists_point_combo (hK : ConeBase τ K) (h0 : 0 ≤ a) (h1 : 0 ≤ a + b) {w w' : L}
     (hw : w ∈ K) (hw' : w' ∈ K) {y y' : C₀(ℕ, ℝ)} (hy : y ∈ exampleHZero)
     (hy' : y' ∈ exampleHZero) {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) (hst : s + t = 1) :

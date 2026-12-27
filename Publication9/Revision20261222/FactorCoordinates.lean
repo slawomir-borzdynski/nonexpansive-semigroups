@@ -4,8 +4,8 @@ public import Publication9.Revision20261222.AffineLinearPart
 public import Publication9.Revision20261222.NormalStructureEquivalences
 public import Publication9.Revision20261222.DiametralFlat
 
-/-! Rozkład włączenia H ⊆ X przez Bᵐ i normowanie współrzędnych
-(Main-2026-12-22.tex, wiersze 573–586 w przykładzie 4.11, część ogólna). -/
+/-! Factor the inclusion H ⊆ X through Bᵐ and find norming functionals for the
+coordinates. This is the general part of the alternative proof of Example 4.11. -/
 
 @[expose] public section
 noncomputable section
@@ -17,7 +17,7 @@ variable {X Y E ι : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [Fintype ι] {H : Set X} {B : Set Y}
 
-/-- Składowa Aᵢ odwzorowania liniowego A na skończonej potędze (wiersz 577). -/
+/-- The component Aᵢ of a linear map A on a finite power. -/
 def powerComponent (A : (ι → E) →L[ℝ] X) (i : ι) : E →L[ℝ] X :=
   A.comp (ContinuousLinearMap.single ℝ (fun _ => E) i)
 
@@ -26,7 +26,7 @@ theorem sum_powerComponent (A : (ι → E) →L[ℝ] X) (z : ι → E) :
   change ∑ i, A (Pi.single i (z i)) = A z
   rw [← map_sum, Finset.univ_sum_single]
 
-/-- Suma norm składowych funkcjonału na potędze z normą maksimum (wiersz 582). -/
+/-- The sum of the norms of the components of a functional on a power with the maximum norm. -/
 theorem sum_norm_powerComponent_le (φ : (ι → E) →L[ℝ] ℝ) :
     ∑ i, ‖powerComponent φ i‖ ≤ ‖φ‖ := by
   refine le_of_forall_pos_le_add fun ε hε => ?_
@@ -58,8 +58,8 @@ theorem sum_norm_powerComponent_le (φ : (ι → E) →L[ℝ] ℝ) :
     nlinarith
   linarith
 
-/-- Równość w oszacowaniu z wierszy 581–582: każda składowa funkcjonału
-osiąga swoją normę na odpowiedniej współrzędnej. -/
+/-- Equality in the estimate forces each component of the
+functional to attain its norm at the corresponding coordinate. -/
 theorem powerComponent_eq_norm {φ : (ι → E) →L[ℝ] ℝ} (hφ : ‖φ‖ ≤ 1) {z : ι → E}
     (hz : ∀ i, ‖z i‖ ≤ 1) (h : φ z = 1) (i : ι) :
     powerComponent φ i (z i) = ‖powerComponent φ i‖ := by
@@ -72,16 +72,16 @@ theorem powerComponent_eq_norm {φ : (ι → E) →L[ℝ] ℝ} (hφ : ‖φ‖ �
         (h.symm.trans (sum_powerComponent φ z).symm))
   exact (Finset.sum_eq_sum_iff_of_le fun j _ => hle j).mp hs i (Finset.mem_univ i)
 
-/-- Rozkład włączenia H ⊆ X przez potęgę B po przejściu do części liniowej L:
-W jest nierozszerzające, A = lin L ma normę co najwyżej jeden, a A(Wx − Wy) = x − y. -/
+/-- Pass from L to its linear part in a factorization of H ⊆ X through a power of B.
+Then W is nonexpansive, A = lin L has norm at most one and A(Wx − Wy) = x − y. -/
 structure InclusionFactorization (H : Set X) (B : Set Y) (W : H → ι → B)
     (A : (ι → differenceSpan B) →L[ℝ] X) : Prop where
   norm_le : ‖A‖ ≤ 1
   lipschitz : ∀ x y i, ‖(W x i : Y) - W y i‖ ≤ ‖(x : X) - y‖
   map_sub : ∀ x y, A (powerSub (W x) (W y)) = x - y
 
-/-- Założenia z wierszy 573–575: LW = id na H, oba odwzorowania są nierozszerzające,
-a L jest afiniczne na Bᵐ. -/
+/-- Assume LW = id on H, both maps are
+nonexpansive and L is affine on Bᵐ. -/
 theorem exists_inclusionFactorization [CompleteSpace X] [CompleteSpace Y]
     {W : X → ι → Y} {L : (ι → Y) → X} (hc : Convex ℝ B) (hn : B.Nonempty)
     (hW : LipschitzOnWith 1 W H) (hm : MapsTo W H (univ.pi fun _ => B))
@@ -97,7 +97,7 @@ theorem exists_inclusionFactorization [CompleteSpace X] [CompleteSpace Y]
   · rw [hs]
     exact congrArg₂ _ (he x x.2) (he y y.2)
 
-/-- Zbiór Kᵢ, domknięta otoczka wypukła Wᵢ(H) (wiersz 585). -/
+/-- The set Kᵢ is the closed convex hull of Wᵢ(H). -/
 def factorHull (W : H → ι → B) (i : ι) : Set Y := closedConvexHull ℝ (range fun x => (W x i : Y))
 
 omit [NormedAddCommGroup X] [NormedSpace ℝ X] [Fintype ι] in
@@ -109,9 +109,9 @@ theorem factorHull_subset (W : H → ι → B) (i : ι) (hc : Convex ℝ B) (hcl
     factorHull W i ⊆ B :=
   closedConvexHull_min (range_subset_iff.mpr fun x => (W x i).2) hc hcl
 
-/-- Funkcjonał φ, który ma wartość 1 na e − x, normuje współrzędne:
-po unormowaniu φAᵢ daje jeden funkcjonał ψ na Y wspólny dla wszystkich takich x
-(wiersze 578–584). -/
+/-- A functional φ taking the value one on e − x
+norms the coordinates. Normalizing φAᵢ yields
+a single functional ψ on Y for all such x. -/
 theorem InclusionFactorization.exists_norming {W : H → ι → B}
     {A : (ι → differenceSpan B) →L[ℝ] X} (h : InclusionFactorization H B W A)
     {φ : StrongDual ℝ X} (hφ : ‖φ‖ ≤ 1) {i : ι} (hi : φ.comp (powerComponent A i) ≠ 0) (e : H) :
@@ -134,7 +134,7 @@ theorem InclusionFactorization.exists_norming {W : H → ι → B}
     have h4 : ψ ((W e i : Y) - W x i) = ‖φ.comp (powerComponent A i)‖ := h3.trans h2
     rw [h4, inv_mul_cancel₀ hpos.ne']
 
-/-- Lemat 4.2 dla ciągu, którego odległości od punktów K mają wspólną granicę. -/
+/-- Lemma 4.2 for a sequence whose distances to all points of K have a common limit. -/
 theorem HasNormalStructureStar.hasStar_of_tendsto_dist [CompleteSpace Y]
     (hs : HasNormalStructureStar B) (hb : Bornology.IsBounded B) {K : Set Y} (hK : K ⊆ B)
     (hcl : IsClosed K) (hc : Convex ℝ K) (a : ℕ → K) {r : ℝ}
@@ -146,8 +146,8 @@ theorem HasNormalStructureStar.hasStar_of_tendsto_dist [CompleteSpace Y]
   · rw [Ultrafilter.coe_map, tendsto_map'_iff]
     exact (ha y hy).mono_left hω
 
-/-- Wiersze 582–586: jeżeli dla każdego x z gęstej części H₀ zbioru H prawie wszystkie
-funkcjonały φₙ mają wartość 1 na eₙ − x, a φₙAᵢ ≠ 0, to V(Kᵢ) spełnia (*). -/
+/-- Suppose φₙAᵢ ≠ 0 and that for each x in a dense subset H₀ of H, all
+sufficiently large n satisfy φₙ(eₙ − x) = 1. Then V(Kᵢ) satisfies (*). -/
 theorem InclusionFactorization.hasStar_factorHull [CompleteSpace Y] {W : H → ι → B}
     {A : (ι → differenceSpan B) →L[ℝ] X} (h : InclusionFactorization H B W A)
     (hw : WeaklyCompact B) (hc : Convex ℝ B) (hs : HasNormalStructureStar B)

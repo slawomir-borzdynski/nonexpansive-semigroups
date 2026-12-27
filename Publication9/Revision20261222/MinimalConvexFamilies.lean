@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.Profiles
 import Publication9.ActionReduction
 
-/-! Rodzina wypukła i suma rodzin ultrafiltrów po lemacie 3.1
-(Main-2026-12-22.tex, wiersze 191–193). -/
+/-! The convex family and the union of
+ultrafilter families following Lemma 3.1. -/
 
 @[expose] public section
 noncomputable section
@@ -13,8 +13,8 @@ namespace Publication9.Revision20261222
 
 variable {S X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {C : Set X}
 
-/-- Składowe zapisujemy w X, aby wypukłość i domkniętość dotyczyły
-przestrzeni otaczającej. -/
+/-- We take the components in X so that convexity
+and closedness refer to the ambient space. -/
 structure ClosedConvexFamily [Semigroup S] (T : NonexpansiveAction S C)
     (A : S → Set X) : Prop extends FamilyLaws T.map A where
   inside : ∀ s, A s ⊆ C
@@ -22,7 +22,7 @@ structure ClosedConvexFamily [Semigroup S] (T : NonexpansiveAction S C)
   closed : ∀ s, IsClosed (A s)
   convex : ∀ s, Convex ℝ (A s)
 
-/-- Wybór A nie wymaga lewej odwracalności ani słabej ciągłości działania. -/
+/-- The choice of A requires neither left reversibility nor weak continuity of the action. -/
 theorem exists_minimal_convex_family [Semigroup S] (T : NonexpansiveAction S C)
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C) :
     ∃ A, Minimal (ClosedConvexFamily T) A := by
@@ -45,7 +45,7 @@ theorem exists_minimal_convex_family [Semigroup S] (T : NonexpansiveAction S C)
     exact mem_iInter.mpr fun P => (hp P).maps s t (hsub P _ hx)
   · exact fun s => (hsub ⟨M, hM⟩ s).trans ((hp ⟨M, hM⟩).inside s)
   · intro s
-    -- Tylko przy niepustości przechodzimy do topologii słabej.
+    -- We use the weak topology only to establish nonemptiness.
     obtain ⟨z, hz⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
       (t := fun P : D => toWeakSpace ℝ X '' P.val s) (by
         intro P Q
@@ -66,14 +66,14 @@ theorem exists_minimal_convex_family [Semigroup S] (T : NonexpansiveAction S C)
 
 variable [Monoid S] {T : NonexpansiveAction S C} {A : S → Set X}
 
-/-- Świadkiem przynależności do sumy w składowej s jest cała rodzina M
-spełniająca ograniczenia we wszystkich składowych. -/
+/-- Membership in the union at component s requires a whole
+family M satisfying the constraints in every component. -/
 def minimalProfileUnion (T : NonexpansiveAction S C) (A : S → Set X)
     (s : S) : Set (Ultrafilter C) :=
   {w | ∃ M ≤ (fun t => beta (Subtype.val ⁻¹' A t)),
     MinimalFamily (liftAction (onDomain T)) M ∧ w ∈ M s}
 
-/-- Własności sumy potrzebne w §3. Nie wymagamy zwartości składowych L. -/
+/-- The properties of the union used in Section 3 do not require compactness of the components of L. -/
 structure ProfileFamily (T : NonexpansiveAction S C) (A : S → Set X)
     (L : S → Set (Ultrafilter C)) : Prop extends FamilyLaws (liftAction (onDomain T)) L where
   nonempty : ∀ s, (L s).Nonempty
@@ -82,8 +82,8 @@ structure ProfileFamily (T : NonexpansiveAction S C) (A : S → Set X)
   profile : ∀ s, ∀ w ∈ L s, ∀ p ∈ C,
     Tendsto (fun x : C => ‖(x : X) - p‖) (w : Filter C) (𝓝 (relativeChebyshevRadius C))
 
-/-- Dla ustalonej rodziny A przechodzimy do sumy w lemacie 3.1.
-Inkluzja M s ⊆ M 1 daje od razu profil na każdej składowej. -/
+/-- For a fixed family A, take the union in Lemma 3.1. The inclusion
+M s ⊆ M 1 immediately yields the profile on every component. -/
 theorem minimalProfileUnion_profiles (hLR : LeftReversible S)
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (hmin : MinimalInvariant T) (h1 : ∀ x ∈ C, T.map 1 x = x)

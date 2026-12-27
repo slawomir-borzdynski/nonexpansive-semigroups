@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.StarHalfSpaces
 public import Publication9.Revision20261222.StarEmbeddings
 
-/-! Produkty skończone w lemacie 2.3 z Main-2026-12-22.tex, wiersze 140–144. -/
+/-! Finite products in Lemma 2.3. -/
 
 @[expose] public section
 noncomputable section
@@ -13,8 +13,8 @@ namespace Publication9.Revision20261222
 variable {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Wybór jednego koloru liści zachowuje korzeń, wysokość i ograniczenie kroku.
-Zbiory kolorów mogą się przecinać. -/
+/-- Selecting a single leaf color preserves the root,
+height and step bound. The color classes may overlap. -/
 theorem HasTree.leaf_dichotomy {D A B : Set X} {δ : ℝ} {n : ℕ} {x : X}
     (ht : HasTree D (A ∪ B) δ n x) : HasTree D A δ n x ∨ HasTree D B δ n x := by
   induction ht with
@@ -29,8 +29,8 @@ theorem HasTree.leaf_dichotomy {D A B : Set X} {δ : ℝ} {n : ℕ} {x : X}
       (Eventually.of_forall ih).frequently
     exact (frequently_or_distrib.mp h).imp (select A) (select B)
 
-/-- Dla operatora liniowego J o normie ≤ 1 przekrój wybrany w obrazie wyklucza
-wysokie drzewa, w których obrazy wszystkich liści są odległe od obrazu korzenia. -/
+/-- For a linear contraction J, a slice of the image rules out tall
+trees whose leaves all map far from the image of the root. -/
 theorem HasStar.exists_slice_on_image (hY : HasStar Y) (J : X →L[ℝ] Y) (hJ : ‖J‖ ≤ 1)
     {D : Set X} (hn : D.Nonempty) (hb : Bornology.IsBounded D) {ε : ℝ} (hε : 0 < ε) :
     ∃ (f : StrongDual ℝ X) (a : ℝ), (D ∩ {y | a < f y}).Nonempty ∧
@@ -52,7 +52,7 @@ theorem HasStar.exists_slice_on_image (hY : HasStar Y) (J : X →L[ℝ] Y) (hJ :
   · rintro _ ⟨y, hy, rfl⟩
     exact hy
 
-/-- W normie maksimum każdy daleki liść ma co najmniej jedną daleką współrzędną. -/
+/-- In the maximum norm, every distant leaf has at least one distant coordinate. -/
 theorem HasStar.prod (hX : HasStar X) (hY : HasStar Y) : HasStar (X × Y) := by
   apply hasStar_of_closed_convex_test
   intro D hn hb hd hc ε hε
@@ -77,7 +77,7 @@ theorem HasStar.prod (hX : HasStar X) (hY : HasStar Y) : HasStar (X × Y) := by
   · exact avoid₂ n ((le_max_right N M).trans hn') x
       (h₂.mono (fun _ hy => ⟨⟨hy.1, hy.2.1⟩, hy.2.2⟩) Subset.rfl le_rfl)
 
-/-- W szczególności obejmuje produkt pusty. -/
+/-- This includes the empty product. -/
 theorem hasStar_subsingleton [Subsingleton X] : HasStar X := by
   intro D hn _ ε hε
   refine ⟨D, ⟨hn, 0, -1, ?_⟩, 1, le_rfl, ?_⟩
@@ -88,7 +88,7 @@ theorem hasStar_subsingleton [Subsingleton X] : HasStar X := by
     rw [Subsingleton.elim (v (List.replicate n 0)) (v []), sub_self, norm_zero]
     exact hε
 
-/-- Wyodrębnienie jednej współrzędnej w produkcie zależnym. -/
+/-- Isolate one coordinate in a dependent product. -/
 theorem hasStar_pi_option {ι : Type} [Fintype ι] (E : Option ι → Type)
     [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
     (h₀ : HasStar (E none)) (hs : HasStar (∀ i : ι, E (some i))) :
@@ -104,7 +104,7 @@ theorem hasStar_pi_option {ι : Type} [Fintype ι] (E : Option ι → Type)
   · exact norm_fst_le (head u, tail u)
   · exact (norm_le_pi_norm (tail u) j).trans (norm_snd_le (head u, tail u))
 
-/-- Stabilność względem dowolnej skończonej rodziny przestrzeni. -/
+/-- Stability under products of arbitrary finite families of spaces. -/
 theorem hasStar_pi {ι : Type} [Fintype ι] (E : ι → Type)
     [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
     (h : ∀ i, HasStar (E i)) : HasStar (∀ i, E i) := by

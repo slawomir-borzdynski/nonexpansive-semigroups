@@ -4,8 +4,8 @@ public import Publication9.Revision20261222.Convex
 public import Publication9.Revision20261222.SubspaceProperty
 public import Publication9.UltrafilterDistanceProfiles
 
-/-! Definicja 4.1 i początek lematu 4.2 (Main-2026-12-22.tex, wiersze 350–371).
-Ograniczoność i wypukłość A podajemy osobno od warunków na jego podzbiory. -/
+/-! Definition 4.1 and the start of Lemma 4.2. We state boundedness
+and convexity of A separately from the conditions on its subsets. -/
 
 @[expose] public section
 noncomputable section
@@ -15,20 +15,20 @@ namespace Publication9.Revision20261222
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {A B : Set X}
     {P : Submodule ℝ X → Prop}
 
-/-- Supremum odległości od punktu x nie musi być osiągane w B. -/
+/-- The supremum of distances from x need not be attained in B. -/
 def IsDiametral (B : Set X) (x : X) : Prop :=
   x ∈ B ∧ IsLUB (dist x '' B) (Metric.diam B)
 
-/-- Normalna struktura względem własności P podprzestrzeni. -/
+/-- Normal structure relative to a property P of subspaces. -/
 def HasNormalStructureRel (P : Submodule ℝ X → Prop) (A : Set X) : Prop :=
   ∀ B ⊆ A, B.Nonempty → IsClosed B → Convex ℝ B →
     (∀ x ∈ B, IsDiametral B x) → P (differenceSpan B)
 
-/-- Normalna struktura względem (*) z definicji 4.1. -/
+/-- Normal structure relative to (*) as in Definition 4.1. -/
 def HasNormalStructureStar (A : Set X) : Prop :=
   HasNormalStructureRel starProperty A
 
-/-- Płaski profil odległości. Wartość r może być mniejsza od średnicy. -/
+/-- A flat distance profile. Its value r can be smaller than the diameter. -/
 def FlatDistanceProfile (B : Set X) (ω : Ultrafilter B) (r : ℝ) : Prop :=
   0 ≤ r ∧ ∀ y ∈ B, Tendsto (fun b : B => dist y (b : X)) (ω : Filter B) (𝓝 r)
 
@@ -36,7 +36,7 @@ def FlatProfileCriterionRel (P : Submodule ℝ X → Prop) (A : Set X) : Prop :=
   ∀ B ⊆ A, B.Nonempty → IsClosed B → Convex ℝ B →
     ∀ (ω : Ultrafilter B) (r : ℝ), FlatDistanceProfile B ω r → P (differenceSpan B)
 
-/-- Warunek z pierwszego zdania lematu 4.2. -/
+/-- The condition in the first sentence of Lemma 4.2. -/
 def FlatProfileCriterion (A : Set X) : Prop :=
   FlatProfileCriterionRel starProperty A
 
@@ -57,7 +57,7 @@ theorem IsDiametral.exists_max_profile {x : X} (hx : IsDiametral B x)
   rw [← he]
   exact hmax (mem_univ _)
 
-/-- Jeden ultrafiltr osiąga średnicę jednocześnie we wszystkich punktach. -/
+/-- One ultrafilter attains the diameter simultaneously at all points. -/
 theorem exists_flat_profile_of_diametral (hne : B.Nonempty) (hb : Bornology.IsBounded B)
     (hc : Convex ℝ B) (hd : ∀ x ∈ B, IsDiametral B x) :
     ∃ ω : Ultrafilter B, FlatDistanceProfile B ω (Metric.diam B) := by

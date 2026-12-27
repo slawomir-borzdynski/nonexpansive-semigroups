@@ -2,9 +2,9 @@ module
 
 public import Publication9.Basic
 
-/-! Drzewa skończonej wysokości i definicja 2.2 z Main-2026-12-22.tex.
-Wierzchołek indeksuje lista kolejnych wyborów. Numerujemy dzieci od zera.
-Wartości funkcji indeksującej poniżej ostatniego poziomu nie mają znaczenia. -/
+/-! Finite-height trees and Definition 2.2. A list of successive
+choices indexes each node. Children are numbered from zero. Values
+of the indexing function beyond the last level are immaterial. -/
 
 @[expose] public section
 noncomputable section
@@ -14,14 +14,14 @@ namespace Publication9.Revision20261222
 variable {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Warunki na konkretnym drzewie. Ten sam limit kroku δ obowiązuje na każdym poziomie. -/
+/-- Conditions on a given tree. The step bound δ is the same at every level. -/
 structure IsTree (D : Set X) (δ : ℝ) (n : ℕ) (v : List ℕ → X) : Prop where
   mem : ∀ τ, τ.length ≤ n → v τ ∈ D
   weak : ∀ τ, τ.length < n → WeakTendsto (fun k => v (τ ++ [k])) atTop (v τ)
   step : ∀ τ, τ.length < n → ∀ k, ‖v (τ ++ [k]) - v τ‖ ≤ δ
 
-/-- Rekurencyjny warunek istnienia drzewa o korzeniu x.
-D ogranicza wszystkie wierzchołki, L nakłada dodatkowy warunek tylko na liście. -/
+/-- Recursive criterion for a tree rooted at x. All nodes
+must lie in D, and the leaves must also lie in L. -/
 inductive HasTree (D L : Set X) (δ : ℝ) : ℕ → X → Prop where
   | leaf {x : X} (hx : x ∈ D) (hl : x ∈ L) : HasTree D L δ 0 x
   | node {n : ℕ} {x : X} (hx : x ∈ D) (u : ℕ → X)
@@ -30,7 +30,7 @@ inductive HasTree (D L : Set X) (δ : ℝ) : ℕ → X → Prop where
 
 variable {D L V : Set X} {δ : ℝ} {n : ℕ} {x : X} {v : List ℕ → X}
 
-/-- Zgodność opisu rekurencyjnego z indeksowaniem przez ciągi skończone. -/
+/-- The recursive description agrees with indexing by finite sequences. -/
 theorem hasTree_iff :
     HasTree D L δ n x ↔ ∃ v : List ℕ → X, v [] = x ∧ IsTree D δ n v ∧
       ∀ τ, τ.length = n → v τ ∈ L := by
@@ -89,7 +89,7 @@ theorem HasTree.mono {D' L' : Set X} {δ' : ℝ} (h : HasTree D L δ n x)
   | leaf hx hl => exact .leaf (hD hx) (hL hl)
   | node hx u hw hs _ ih => exact .node (hD hx) u hw (fun k => (hs k).trans hδ) ih
 
-/-- Słabe domknięcie przenosi warunek z ostatniego poziomu na całe dane drzewo. -/
+/-- Weak closedness propagates the condition on the last level to the entire tree. -/
 theorem IsTree.inter_of_leaves (h : IsTree D δ n v)
     (hc : IsClosed (toWeakSpace ℝ X '' V)) (hl : ∀ τ, τ.length = n → v τ ∈ V) :
     IsTree (D ∩ V) δ n v := by
@@ -115,7 +115,7 @@ theorem HasTree.inter_of_leaves (h : HasTree D L δ n x)
   obtain ⟨w, hw, ht, hleaf⟩ := hasTree_iff.mp h
   exact hasTree_iff.mpr ⟨w, hw, ht.inter_of_leaves hc (fun τ hτ => hl (hleaf τ hτ)), hleaf⟩
 
-/-- W wierzchołku σ pierwotnego drzewa wybieramy dzieci o numerach φ σ k. -/
+/-- At node σ of the original tree, retain the children numbered φ σ k. -/
 def selectPath (φ : List ℕ → ℕ → ℕ) (τ : List ℕ) : List ℕ :=
   List.reverseRecOn (motive := fun _ => List ℕ) τ [] fun _ k σ => σ ++ [φ σ k]
 
@@ -134,7 +134,7 @@ theorem selectPath_snoc (φ : List ℕ → ℕ → ℕ) (τ : List ℕ) (k : ℕ
   | nil => rw [selectPath_nil]
   | append_singleton τ k ih => simp only [selectPath_snoc, List.length_append, List.length_singleton, ih]
 
-/-- Podciągi następców zachowują wysokość, słabe granice i ograniczenie kroku. -/
+/-- Passing to subsequences of successors preserves height, weak limits and the step bound. -/
 theorem IsTree.subtree (h : IsTree D δ n v) (hφ : ∀ τ, StrictMono (φ τ)) :
     IsTree D δ n (v ∘ selectPath φ) := by
   refine ⟨fun τ ht => h.mem _ (by rwa [length_selectPath]), ?_, ?_⟩
@@ -176,7 +176,7 @@ theorem IsTree.prune (h : IsTree D δ n v) (ho : IsOpen (toWeakSpace ℝ X '' V)
     rw [selectPath_snoc]
     exact hN _ (by rw [length_selectPath]; omega) (ih (by omega)) _ (Nat.le_add_right _ _)
 
-/-- Przycinanie zachowuje korzeń oraz każdy warunek na liście. -/
+/-- Pruning preserves the root and every condition on the leaves. -/
 theorem HasTree.prune (h : HasTree D L δ n x) (ho : IsOpen (toWeakSpace ℝ X '' V))
     (hx : x ∈ V) : HasTree (D ∩ V) L δ n x := by
   obtain ⟨w, rfl, ht, hl⟩ := hasTree_iff.mp h
@@ -198,12 +198,12 @@ theorem HasTree.map (h : HasTree D L δ n x) (f : X →L[ℝ] Y) :
   obtain ⟨w, rfl, ht, hl⟩ := hasTree_iff.mp h
   exact hasTree_iff.mpr ⟨f ∘ w, rfl, ht.map f, fun τ hτ => mem_image_of_mem f (hl τ hτ)⟩
 
-/-- Przekrój jest niepusty i wycięty przez otwartą półprzestrzeń. -/
+/-- A slice is a nonempty intersection with an open half-space. -/
 def IsSlice (D A : Set X) : Prop :=
   A.Nonempty ∧ ∃ (f : StrongDual ℝ X) (a : ℝ), A = {x ∈ D | a < f x}
 
-/-- Definicja 2.2 dla ustalonego zbioru i tolerancji. Przekrój oraz próg
-wysokości są wspólne dla wszystkich późniejszych n. -/
+/-- Definition 2.2 for a fixed set and tolerance. The same
+slice and height threshold work for all subsequent n. -/
 def HasStarOn (D : Set X) (ε : ℝ) : Prop :=
   ∃ A, IsSlice D A ∧ ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →
     ∀ v : List ℕ → X, IsTree A (1 / (n : ℝ)) n v →
@@ -212,7 +212,7 @@ def HasStarOn (D : Set X) (ε : ℝ) : Prop :=
 def HasStar (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] : Prop :=
   ∀ D : Set X, D.Nonempty → Bornology.IsBounded D → ∀ ε : ℝ, 0 < ε → HasStarOn D ε
 
-/-- Równoważny zapis przydatny przy konstruowaniu drzew o odległych liściach. -/
+/-- An equivalent formulation for constructing trees with distant leaves. -/
 theorem hasStarOn_iff_no_far_tree {ε : ℝ} :
     HasStarOn D ε ↔ ∃ A, IsSlice D A ∧ ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →
       ∀ x : X, ¬ HasTree A {y | ε ≤ ‖y - x‖} (1 / (n : ℝ)) n x := by
@@ -231,7 +231,7 @@ theorem hasStarOn_iff_no_far_tree {ε : ℝ} :
     exact hasTree_iff.mpr ⟨w, rfl, ht, fun τ hτ =>
       le_of_not_gt (fun hlt => hnone ⟨τ, hτ, hlt⟩)⟩
 
-/-- W małym przekroju wystarczy dowolny liść. -/
+/-- In a small slice any leaf will do. -/
 theorem hasStarOn_of_small_slice {A : Set X} {ε : ℝ} (hs : IsSlice D A)
     (hsmall : ∀ x ∈ A, ∀ y ∈ A, ‖y - x‖ < ε) : HasStarOn D ε := by
   refine ⟨A, hs, 1, le_rfl, ?_⟩

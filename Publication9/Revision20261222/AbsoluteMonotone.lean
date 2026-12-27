@@ -2,7 +2,7 @@ module
 
 public import Publication9.Revision20261222.AbsoluteSum
 
-/-! Propozycja 4.9, porównanie norm z wiersza 524 w Main-2026-12-22.tex. -/
+/-! Comparison of absolute norms in Proposition 4.9. -/
 
 @[expose] public section
 noncomputable section

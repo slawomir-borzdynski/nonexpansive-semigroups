@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.ConvexCurvesRNP
 public import Publication9.Revision20261222.DampedLoops
 
-/-! Propozycja 5.2 (Main-2026-12-27.tex, wiersze 714–803): cztery równoważne warunki dla
-niepustego domkniętego wypukłego C, także nieograniczonego, oraz pętle z dowolnym punktem
-bazowym p ∈ C, gdy V(C) nie ma RNP. -/
+/-! Proposition 5.2. Four equivalent conditions for a nonempty
+closed convex set C, possibly unbounded, and loops based
+at an arbitrary point p ∈ C when V(C) lacks the RNP. -/
 
 @[expose] public section
 noncomputable section
@@ -15,18 +15,18 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Pętla 1-lipschitzowska w C oparta w p. -/
+/-- A 1-Lipschitz loop in C based at p. -/
 structure UnitLoop (C : Set X) (p : X) (γ : C(I, X)) : Prop where
   lipschitz : LipschitzWith 1 γ
   mem : ∀ t, γ t ∈ C
   left : γ 0 = p
   right : γ 1 = p
 
-/-- Brak pochodnej w każdym punkcie [0,1], z pochodnymi jednostronnymi na końcach. -/
+/-- Nowhere differentiability on [0,1], with one-sided derivatives at the endpoints. -/
 def NowhereDifferentiable (γ : C(I, X)) : Prop :=
   ∀ t ∈ Icc (0 : ℝ) 1, ¬ DifferentiableWithinAt ℝ (extendUnitCurve γ) (Icc 0 1) t
 
-/-- Krzywa kawałkami afiniczna, o skończonej liczbie kawałków. -/
+/-- A piecewise affine curve with finitely many pieces. -/
 def PiecewiseAffine (γ : C(I, X)) : Prop := AffinePieces univ 0 1 (extendUnitCurve γ)
 
 omit [NormedSpace ℝ X] in
@@ -36,7 +36,7 @@ theorem lipschitzWith_unitCurve {η : ℝ → X} {M : ℝ≥0} (h : LipschitzOnW
 
 variable {K D C : Set X} {ε : ℝ} {p b : X}
 
-/-- W zbiorze K jest punkt różny od p. -/
+/-- The set K contains a point distinct from p. -/
 theorem SlopeData.exists_ne (h : SlopeData K D ε) (hK : K.Nonempty) (p : X) :
     ∃ b ∈ K, b ≠ p := by
   obtain ⟨y, hy⟩ := hK
@@ -52,7 +52,7 @@ theorem SlopeData.exists_ne (h : SlopeData K D ε) (hK : K.Nonempty) (p : X) :
       exact hq.not_gt h.pos
   · exact ⟨y, hy, hyp⟩
 
-/-- Krok 5: nigdzie nieróżniczkowalna pętla oparta w dowolnym p ∈ C. -/
+/-- Step 5. A nowhere differentiable loop based at any given p ∈ C. -/
 theorem SlopeData.exists_nowhere_differentiable_loop [CompleteSpace X] (h : SlopeData K D ε)
     (hcl : IsClosed C) (hC : Convex ℝ C) (hKC : K ⊆ C) (hK : K.Nonempty) (hp : p ∈ C) :
     ∃ γ : C(I, X), UnitLoop C p γ ∧ NowhereDifferentiable γ := by
@@ -86,9 +86,9 @@ theorem SlopeData.exists_nowhere_differentiable_loop [CompleteSpace X] (h : Slop
       (hd.congr (fun u hu => (extendUnitCurve_unitCurve _ hu).symm)
         (extendUnitCurve_unitCurve _ ht).symm)
 
-/-! ### Niestabilna rodzina pętli opartych w p -/
+/-! ### An unstable family of loops based at p -/
 
-/-- Rodzina 𝓛 z wiersza 763: pętle kawałkami afiniczne w K oparte w b, o nachyleniach z D. -/
+/-- The family 𝓛 of piecewise affine loops in K based at b with slopes in D. -/
 def loopFamily (K D : Set X) (b : X) : Set C(I, X) :=
   {γ | AffinePieces D 0 1 (extendUnitCurve γ) ∧ γ 0 = b ∧ γ 1 = b ∧ ∀ t, γ t ∈ K}
 
@@ -97,7 +97,7 @@ theorem SlopeData.const_mem_loopFamily (h : SlopeData K D ε) (hb : b ∈ K) :
   ⟨(affinePieces_line h.zero_mem b 0).congr fun t _ => by simp [extendUnitCurve], rfl, rfl,
     fun _ => hb⟩
 
-/-- Rodzina 𝓛 zawiera dowolnie blisko γ pętlę η z Var(η − γ) ≥ ε (wiersze 766–777). -/
+/-- The family 𝓛 contains loops η arbitrarily close to γ with Var(η − γ) ≥ ε. -/
 theorem SlopeData.exists_oscillating_loop (h : SlopeData K D ε) {γ : C(I, X)}
     (hγ : γ ∈ loopFamily K D b) {δ : ℝ} (hδ : 0 < δ) :
     ∃ η ∈ loopFamily K D b, dist η γ ≤ δ ∧ ENNReal.ofReal ε ≤ curveVariation (η - γ) := by
@@ -128,8 +128,8 @@ omit [NormedSpace ℝ X] in
 theorem continuous_extendUnitCurve (γ : C(I, X)) : Continuous (extendUnitCurve γ) :=
   γ.continuous.comp continuous_projIcc
 
-/-- Odcinek od p do b na [0,1/3], pętla γ na [1/3,2/3] i powrót na [2/3,1], po jednokładności
-o środku p i skali c (wiersze 790–793). -/
+/-- Travel from p to b on [0,1/3], follow γ on [1/3,2/3] and
+return on [2/3,1]. Apply a homothety of center p and ratio c. -/
 def basedLoop (p b : X) (c : ℝ) (γ : C(I, X)) : C(I, X) where
   toFun t := p + c • (extendUnitCurve γ (3 * t - 1) - p +
     (max (1 - 3 * (t : ℝ)) 0 + max (3 * (t : ℝ) - 2) 0) • (p - b))
@@ -186,7 +186,7 @@ theorem AffinePieces.smul_add {Q : Set X} {γ : ℝ → X} {a b : ℝ} (h : Affi
   rw [hl r hr]
   module
 
-/-- Pętle `basedLoop` są 1-lipschitzowskie, leżą w C i są kawałkami afiniczne. -/
+/-- The loops constructed by basedLoop are 1-Lipschitz, lie in C and are piecewise affine. -/
 theorem unitLoop_basedLoop (hC : Convex ℝ C) (hp : p ∈ C) (hb : b ∈ C) (hc : 0 ≤ c)
     (hsmall : c * (3 + 6 * ‖p - b‖) ≤ 1) (hγ : LipschitzWith 1 γ) (hγC : ∀ t, γ t ∈ C)
     (h0 : γ 0 = b) (h1 : γ 1 = b) : UnitLoop C p (basedLoop p b c γ) := by
@@ -290,7 +290,7 @@ theorem curveVariation_basedLoop_sub (p b : X) (c : ℝ) (γ η : C(I, X)) :
   rw [curveVariation, h1, eVariationOn_const_smul,
     eVariationOn.comp_eq_of_monotoneOn _ φ (hφ.monotoneOn _), hsurj, curveVariation]
 
-/-- Krok 5: niestabilna rodzina kawałkami afinicznych pętli opartych w dowolnym p ∈ C. -/
+/-- Step 5. An unstable family of piecewise affine loops based at an arbitrary p ∈ C. -/
 theorem SlopeData.exists_unstable_loops (h : SlopeData K D ε) (hC : Convex ℝ C) (hKC : K ⊆ C)
     (hK : K.Nonempty) (hp : p ∈ C) : ∃ R : Set C(I, X), R.Nonempty ∧
       (∀ γ ∈ R, UnitLoop C p γ ∧ PiecewiseAffine γ) ∧ ¬ StableInVariation R := by
@@ -330,9 +330,9 @@ theorem SlopeData.exists_unstable_loops (h : SlopeData K D ε) (hC : Convex ℝ 
     rw [h2]
     exact mul_le_mul_right hv _
 
-/-- Propozycja 5.2, druga część: gdy V(C) nie ma RNP, dla każdego p ∈ C istnieją nigdzie
-nieróżniczkowalna pętla 1-lipschitzowska w C oparta w p oraz niestabilna w wahaniu rodzina
-kawałkami afinicznych pętli 1-lipschitzowskich w C opartych w p. -/
+/-- Second part of Proposition 5.2. If V(C) lacks the RNP, every p ∈ C is the
+base of a nowhere differentiable 1-Lipschitz loop in C and of a family of
+piecewise affine 1-Lipschitz loops in C that is unstable in variation. -/
 theorem exists_loops_of_not_rnp [CompleteSpace X] (hcl : IsClosed C) (hC : Convex ℝ C)
     (h : ¬ HasRNP (differenceSpan C)) (hp : p ∈ C) :
     (∃ γ : C(I, X), UnitLoop C p γ ∧ NowhereDifferentiable γ) ∧
@@ -342,7 +342,7 @@ theorem exists_loops_of_not_rnp [CompleteSpace X] (hcl : IsClosed C) (hC : Conve
   exact ⟨hS.exists_nowhere_differentiable_loop hcl hC hKC hK hp,
     hS.exists_unstable_loops hC hKC hK hp⟩
 
-/-- Propozycja 5.2, równoważność warunków (i)–(iv) dla niepustego domkniętego wypukłego C. -/
+/-- Proposition 5.2. Conditions (i)–(iv) are equivalent for every nonempty closed convex set C. -/
 theorem curves_in_convex_set_tfae [CompleteSpace X] (hn : C.Nonempty) (hcl : IsClosed C)
     (hC : Convex ℝ C) : List.TFAE [
       HasRNP (differenceSpan C),

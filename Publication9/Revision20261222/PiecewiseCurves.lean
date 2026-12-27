@@ -3,10 +3,10 @@ module
 public import Publication9.UnitIntervalVariation
 public import Mathlib.Analysis.Convex.Topology
 
-/-! Krzywe kawałkami afiniczne o nachyleniach w zadanym zbiorze, używane w §5
-(Main-2026-12-27.tex, wiersze 671–788). Dowody o takich krzywych prowadzą dwie zasady:
-relacja przechodnia na przedziałach, zachodząca między sąsiednimi punktami podziału
-(`chain_finset`) albo na krótkich przedziałach (`chain_small`), zachodzi na każdym przedziale. -/
+/-! Piecewise affine curves with prescribed slopes in Section 5. Two chaining
+principles reduce proofs on an arbitrary interval to proofs between
+consecutive partition points (chain_finset) or on sufficiently short
+intervals (chain_small). Both principles apply to transitive relations. -/
 
 @[expose] public section
 noncomputable section
@@ -76,9 +76,9 @@ theorem chain_small {r : ℝ → ℝ → Prop} {a b θ : ℝ} (hθ : 0 < θ)
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Krzywa γ jest na [a, b] kawałkami afiniczna, a jej nachylenia leżą w D: poza skończonym
-zbiorem S punktów podziału, to znaczy na każdym przedziale [s, t] ⊆ [a, b] o wnętrzu
-rozłącznym z S, krzywa jest afiniczna z jednym nachyleniem z D. -/
+/-- A piecewise affine curve γ on [a, b] with slopes in D. There is a finite
+set S of breakpoints such that on each interval [s, t] ⊆ [a, b] whose
+interior misses S, the curve is affine with a single slope in D. -/
 def AffinePieces (D : Set X) (a b : ℝ) (γ : ℝ → X) : Prop :=
   ∃ S : Finset ℝ, ∀ s t, a ≤ s → s < t → t ≤ b → (∀ u ∈ S, u ∉ Ioo s t) →
     ∃ v ∈ D, ∀ r ∈ Icc s t, γ r = γ s + (r - s) • v
@@ -117,7 +117,7 @@ theorem affinePieces_line {v : X} (hv : v ∈ D) (x : X) (c : ℝ) :
   module
 
 omit [NormedAddCommGroup X] [NormedSpace ℝ X] in
-/-- Sklejenie dwóch krzywych o wspólnej wartości w punkcie b. -/
+/-- Join two curves that agree at b. -/
 theorem exists_glue {γ₁ γ₂ : ℝ → X} (h : γ₁ b = γ₂ b) (a c : ℝ) :
     ∃ γ : ℝ → X, EqOn γ γ₁ (Icc a b) ∧ EqOn γ γ₂ (Icc b c) := by
   classical
@@ -129,7 +129,7 @@ theorem exists_glue {γ₁ γ₂ : ℝ → X} (h : γ₁ b = γ₂ b) (a c : ℝ
       exact (ite_eq_left le_rfl).trans h
     · exact ite_eq_right hb
 
-/-- Krzywa o nachyleniach z Q, której średnie nachylenie jest równe q ∈ co Q. -/
+/-- A curve with slopes in Q and prescribed average slope q ∈ co Q. -/
 theorem exists_affinePieces_of_mem_convexHull {Q : Set X} {q : X} (hq : q ∈ convexHull ℝ Q) :
     ∀ a b : ℝ, a < b → ∀ x : X,
       ∃ η : ℝ → X, AffinePieces Q a b η ∧ η a = x ∧ η b = x + (b - a) • q := by
@@ -168,7 +168,7 @@ theorem exists_affinePieces_of_mem_convexHull {Q : Set X} {q : X} (hq : q ∈ co
       rw [h5, h6]
       module
 
-/-- Nachylenia o normie ≤ M dają stałą Lipschitza M. -/
+/-- Slopes of norm at most M give Lipschitz constant M. -/
 theorem AffinePieces.norm_sub_le (h : AffinePieces D a b γ) {M : ℝ} (hD : ∀ v ∈ D, ‖v‖ ≤ M)
     {s t : ℝ} (hs : a ≤ s) (hst : s ≤ t) (ht : t ≤ b) : ‖γ t - γ s‖ ≤ M * (t - s) := by
   rcases hst.eq_or_lt with rfl | hst
@@ -195,7 +195,7 @@ theorem AffinePieces.lipschitzOnWith (h : AffinePieces D a b γ) {M : ℝ≥0}
     exact h.norm_sub_le hD ht.1 hst hs.2
 
 omit [NormedSpace ℝ X] in
-/-- Oszacowanie wahania z dołu przez przyrosty na kawałkach. -/
+/-- Lower bound for the variation from increments on the pieces. -/
 theorem le_eVariationOn_of_pieces {g : ℝ → X} {ε : ℝ} (hε : 0 ≤ ε) (S : Finset ℝ)
     (h : ∀ s t, a ≤ s → s < t → t ≤ b → (∀ u ∈ S, u ∉ Ioo s t) → ε * (t - s) ≤ ‖g t - g s‖)
     (hab : a < b) : ENNReal.ofReal (ε * (b - a)) ≤ eVariationOn g (Icc a b) := by
@@ -216,7 +216,7 @@ theorem le_eVariationOn_of_pieces {g : ℝ → X} {ε : ℝ} (hε : 0 ≤ ε) (S
     exact eVariationOn.edist_le g ⟨hst.le, le_rfl⟩ ⟨le_rfl, hst.le⟩
 
 omit [NormedSpace ℝ X] in
-/-- Oszacowanie wahania z góry przez funkcję kontrolującą przyrosty. -/
+/-- Upper bound for the variation from a function controlling the increments. -/
 theorem eVariationOn_le_of_control {g : ℝ → X} {Φ : ℝ → ℝ} (hab : a ≤ b)
     (h : ∀ s t, a ≤ s → s ≤ t → t ≤ b → ‖g t - g s‖ ≤ Φ t - Φ s) :
     eVariationOn g (Icc a b) ≤ ENNReal.ofReal (Φ b - Φ a) := by

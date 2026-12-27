@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.WeakProducts
 public import Publication9.Revision20261222.FlatProfileChain
 
-/-! Twierdzenie 4.3, wiersze 433–434 w Main-2026-12-22.tex. -/
+/-! Coordinate profiles in Theorem 4.3. -/
 
 @[expose] public section
 noncomputable section
@@ -25,7 +25,7 @@ theorem exists_eventually_norm_coordinate [Nonempty ι] (ν : Ultrafilter I) (v 
 
 variable [NormedSpace ℝ Y] {U : I → ι → Y} {K : Set (ι → Y)} {ν : Ultrafilter I} {r : ℝ}
 
-/-- Przy ustalonym ν jedna współrzędna działa równocześnie dla wszystkich y. -/
+/-- For fixed ν a single coordinate works simultaneously for every y. -/
 theorem exists_constant_coordinate [Nonempty ι] (hw : WeaklyCompact K) (hc : Convex ℝ K)
     (hu : range U ⊆ K)
     (hp : ∀ y ∈ K, Tendsto (fun b => ‖U b - y‖) (ν : Filter I) (𝓝 r)) :
@@ -71,7 +71,7 @@ theorem coordinate_flat_profile (hu : range U ⊆ K) {i : ι}
   exact (hi y hy).congr' (Eventually.of_forall fun b =>
     (dist_eq_norm (U b i) (y i)).symm.trans (dist_comm _ _))
 
-/-- Każdy ultrafiltr ma przynajmniej jedną współrzędną zachowaną przez P. -/
+/-- For each ultrafilter, P retains at least one suitable coordinate. -/
 theorem exists_star_coordinate [Nonempty ι] [CompleteSpace Y] {D : ι → Set Y}
     (hd : ∀ i, WeaklyCompact (D i)) (hs : ∀ i, HasNormalStructureStar (D i))
     (hw : WeaklyCompact K) (hc : Convex ℝ K) (hk : K ⊆ univ.pi D) (hu : range U ⊆ K)

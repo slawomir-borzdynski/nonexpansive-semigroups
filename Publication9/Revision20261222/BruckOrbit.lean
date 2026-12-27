@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.BruckIdeal
 
-/-! Twierdzenie 4.3, wiersze 424–425 i 437 w Main-2026-12-22.tex.
-Orbity minimalnego ideału w metodzie Brucka. -/
+/-! Orbits of a minimal ideal in
+Bruck's method for Theorem 4.3. -/
 
 @[expose] public section
 noncomputable section
@@ -49,7 +49,7 @@ theorem MinimalIdeal.orbit_properties (h : MinimalIdeal T J) (hw : WeaklyCompact
   rintro _ ⟨R, hR, rfl⟩
   exact hR.2.2.2 V (hv.trans (h.orbit_subset x)) hcl hcv hiv v hwV
 
-/-- Każdy element J daje żądaną retrakcję, gdy wszystkie Jx są jednopunktowe. -/
+/-- Every element of J gives the desired retraction when all Jx are singletons. -/
 theorem MinimalIdeal.retraction (h : MinimalIdeal T J) (hi : ∀ x : C, Invariant T (idealOrbit J x))
     (hs : ∀ x : C, (idealOrbit J x).Subsingleton) {P : Map C} (hp : P ∈ J) :
     ∃ R : X → X, (∀ x : C, R x = value P x) ∧ IsRetraction C (CommonFixed T) R ∧
@@ -74,7 +74,7 @@ theorem MinimalIdeal.retraction (h : MinimalIdeal T J) (hi : ∀ x : C, Invarian
     rw [hR ⟨x, hVC hx⟩]
     exact hP.2.2.2 V hVC hv hvc hiv _ hx
 
-/-- Redukcja twierdzenia 4.3 do przypadku działania minimalnego. -/
+/-- Reduction of Theorem 4.3 to minimal actions. -/
 theorem retraction_of_minimal_subsingleton (T : NonexpansiveAction S C)
     (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (hmin : ∀ D (hs : D ⊆ C), D.Nonempty → WeaklyCompact D → Convex ℝ D →

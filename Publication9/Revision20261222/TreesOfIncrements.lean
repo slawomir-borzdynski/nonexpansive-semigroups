@@ -2,7 +2,7 @@ module
 
 public import Publication9.Revision20261222.IncrementSelection
 
-/-! Lemat 3.5 z Main-2026-12-22.tex, wiersze 285–343. -/
+/-! Lemma 3.5. Trees of increments. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ variable {S X Y : Type} [Monoid S] [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {C : Set X}
     {T : NonexpansiveAction S C} {A : S → Set X} {L : S → Set (Ultrafilter C)}
 
-/-- Granica ν z wiersza 333 należy do tej samej składowej co punkty nośnika. -/
+/-- The limit ν belongs to the same component as the points of the support. -/
 theorem ClosedConvexFamily.exists_limit (hA : ClosedConvexFamily T A) (hw : WeaklyCompact C)
     {s : S} {ν : Ultrafilter C} (ha : (Subtype.val ⁻¹' A s : Set C) ∈ ν) :
     ∃ x : C, (x : X) ∈ A s ∧ WeakTendsto (fun y : C => (y : X)) (ν : Filter C) (x : X) := by
@@ -38,8 +38,8 @@ theorem ProfileFamily.radius_le_diam (hL : ProfileFamily T A L)
     rw [← dist_eq_norm]
     exact Metric.dist_le_diam_of_mem hb y.property hx
 
-/-- Sprzeczność z (*) w dowolnej przestrzeni, w której istnieje przyrost.
-Rodzina profili ma zawierać wszystkie rodziny minimalne z nośnikiem w βA. -/
+/-- A contradiction to (*) in any space admitting an increment. The
+profile family must contain all minimal families supported in βA. -/
 theorem not_hasStar_of_increment {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (hA : Minimal (ClosedConvexFamily T) A) (hL : ProfileFamily T A L)
@@ -55,8 +55,8 @@ theorem not_hasStar_of_increment {E : Type} [NormedAddCommGroup E] [NormedSpace 
   obtain ⟨Q, ⟨⟨D⟩, he⟩, hgt⟩ := hhigh x hx
   exact hgt.not_ge (D.score_le_at_limit hc hw hL he hall hwx)
 
-/-- Lemat 3.5. Dla B będącego domkniętą otoczką wypukłą obrazu U
-dodatni promień minimalnego C wyklucza (*) w V(B). -/
+/-- Lemma 3.5. Let B be the closed convex hull of the image of U.
+A positive radius of the minimal set C rules out (*) in V(B). -/
 theorem trees_of_increments (hLR : LeftReversible S)
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (hmin : MinimalInvariant T) (h1 : ∀ x ∈ C, T.map 1 x = x)

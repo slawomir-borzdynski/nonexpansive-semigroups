@@ -2,7 +2,7 @@ module
 
 public import Publication9.Basic
 
-/-! Propozycja 4.7, wiersz 484 w Main-2026-12-22.tex. -/
+/-! Finite-codimensional approximation for the alternative proof of Proposition 4.7. -/
 
 @[expose] public section
 noncomputable section
@@ -20,8 +20,8 @@ theorem tendsto_of_weakTendsto_finite [FiniteDimensional ℝ X] {x : X}
 
 def submoduleBall (Y : Submodule ℝ X) : Set X := {y | y ∈ Y ∧ ‖y‖ ≤ 1}
 
-/-- Ściągnięcie przybliżenia y do kuli kosztuje najwyżej drugi raz
-tyle, ile wynosi odległość od y. -/
+/-- Scaling the approximation back into
+the ball at most doubles the error. -/
 theorem exists_near_submoduleBall (Y : Submodule ℝ X) {x y : X} (hx : ‖x‖ ≤ 1)
     (hy : y ∈ Y) : ∃ v ∈ submoduleBall Y, dist x v ≤ 2 * dist x y := by
   let a := 1 + dist x y

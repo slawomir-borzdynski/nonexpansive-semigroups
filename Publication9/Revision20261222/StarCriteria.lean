@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.Trees
 
-/-! Dwa kryteria po definicji 2.2 z Main-2026-12-22.tex.
-W części o Slice PCP przesłanką jest dokładnie warunek lokalny użyty w artykule. -/
+/-! Two criteria following Definition 2.2. For the slice
+PCP we use precisely the local condition in the paper. -/
 
 @[expose] public section
 noncomputable section
@@ -12,7 +12,7 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {D A : Set X} {ε : ℝ}
 
-/-- Przecięcie z D zachowuje funkcjonał i próg przekroju jego domkniętej otoczki wypukłej. -/
+/-- Intersecting a slice of the closed convex hull with D preserves its defining functional and threshold. -/
 theorem IsSlice.inter_of_closure_convexHull (hs : IsSlice (closure (convexHull ℝ D)) A) :
     IsSlice D (D ∩ A) := by
   obtain ⟨hne, f, a, rfl⟩ := hs
@@ -36,7 +36,7 @@ theorem HasStarOn.of_closure_convexHull (h : HasStarOn (closure (convexHull ℝ 
   intro n hn x ht
   exact hfar n hn x (ht.mono inter_subset_right Subset.rfl le_rfl)
 
-/-- W definicji 2.2 wystarczy testować zbiory domknięte wypukłe. -/
+/-- In Definition 2.2 it suffices to test closed convex sets. -/
 theorem hasStar_of_closed_convex_test
     (test : ∀ D : Set X, D.Nonempty → Bornology.IsBounded D → IsClosed D → Convex ℝ D →
       ∀ ε : ℝ, 0 < ε → HasStarOn D ε) : HasStar X := by
@@ -50,8 +50,8 @@ theorem hasStar_iff_closed_convex_test :
       ∀ ε : ℝ, 0 < ε → HasStarOn D ε := by
   exact ⟨fun h B hn hb _ _ => h B hn hb, hasStar_of_closed_convex_test⟩
 
-/-- Otoczenie korzenia może zależeć od drzewa. Przycinanie wskazuje liść
-pierwotnego drzewa bez żadnego dodatkowego ograniczenia na wysokość lub krok. -/
+/-- The neighborhood of the root may depend on the tree. Pruning selects a leaf
+of the original tree without further restrictions on height or step size. -/
 theorem IsTree.exists_leaf_of_small_weak_nhd {δ : ℝ} {n : ℕ} {v : List ℕ → X}
     (ht : IsTree A δ n v) (hAD : A ⊆ D)
     {V : Set (WeakSpace ℝ X)} (hV : V ∈ 𝓝 (toWeakSpace ℝ X (v [])))
@@ -73,7 +73,7 @@ theorem IsTree.exists_leaf_of_small_weak_nhd {δ : ℝ} {n : ℕ} {v : List ℕ 
   rw [← dist_eq_norm]
   exact lt_of_le_of_lt (Metric.dist_le_diam_of_mem (hb.subset inter_subset_left) h₁ h₂) hsmall
 
-/-- Warunek małych słabych otoczeń w jednym przekroju dla danej tolerancji. -/
+/-- A slice with small weak neighborhoods for the prescribed tolerance. -/
 theorem hasStarOn_of_small_weak_neighborhoods (hb : Bornology.IsBounded D)
     (hs : IsSlice D A)
     (hlocal : ∀ x ∈ A, ∃ V ∈ 𝓝 (toWeakSpace ℝ X x),
@@ -86,8 +86,8 @@ theorem hasStarOn_of_small_weak_neighborhoods (hb : Bornology.IsBounded D)
   obtain ⟨V, hV, hsmall⟩ := hlocal _ (ht.mem [] (Nat.zero_le _))
   exact ht.exists_leaf_of_small_weak_nhd hAD hV hsmall hb
 
-/-- Implikacja z warunku podanego przy Slice PCP.
-Wystarczy uzyskać takie przekroje dla zbiorów domkniętych wypukłych. -/
+/-- The condition used for the slice PCP implies (*). It
+suffices to obtain such slices for closed convex sets. -/
 theorem hasStar_of_small_weak_neighborhoods
     (h : ∀ D : Set X, D.Nonempty → Bornology.IsBounded D → IsClosed D → Convex ℝ D →
       ∀ ε : ℝ, 0 < ε → ∃ A, IsSlice D A ∧ ∀ x ∈ A, ∃ V ∈ 𝓝 (toWeakSpace ℝ X x),

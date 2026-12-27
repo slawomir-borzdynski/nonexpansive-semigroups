@@ -5,10 +5,10 @@ public import Publication9.Revision20261222.ExampleY
 public import Publication9.Revision20261222.SumNormalStructure
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 
-/-! Przykład 4.10 w Main-2026-12-22.tex, wiersze 552–566, część dla X.
-Przestrzeń Z to X z równoważną normą ‖z‖_Z² = ‖z‖_X² + ∑ 2^{-j} z_j².
-Ma słabą normalną strukturę, ale nie spełnia (*). Współrzędne numerujemy
-od zera, więc współrzędna k ma wagę 2^{-(k+1)}. -/
+/-! The space Z in the earlier version of Example 4.10 is
+X with the equivalent norm ‖z‖_Z² = ‖z‖_X² + ∑ 2^{-j}
+z_j². It has weak normal structure but fails (*). We
+start at zero, so coordinate k has weight 2^{-(k+1)}. -/
 
 @[expose] public section
 noncomputable section
@@ -16,7 +16,7 @@ open Set Filter Topology
 open scoped ENNReal
 namespace Publication9.Revision20261222
 
-/-- Waga 2^{-j} współrzędnej o numerze j = k + 1 w tekście. -/
+/-- The weight 2^{-j} of the coordinate indexed by j = k + 1 in the paper. -/
 def exampleZWeight (k : ℕ) : ℝ := (1 / 2) ^ (k + 1)
 
 theorem exampleZWeight_pos (k : ℕ) : 0 < exampleZWeight k := by
@@ -50,7 +50,7 @@ theorem exampleZ_sq (x : ExampleX) (k : ℕ) :
     ‖√(exampleZWeight k) * exampleXCoord k x‖ ^ 2 = exampleZWeight k * exampleXCoord k x ^ 2 := by
   rw [Real.norm_eq_abs, sq_abs, mul_pow, Real.sq_sqrt (exampleZWeight_pos k).le]
 
-/-- Przekształcenie X w ℓ₂ mnożące współrzędne przez pierwiastki wag. -/
+/-- The map from X to ℓ₂ multiplying coordinates by the square roots of their weights. -/
 def exampleZWeighted : ExampleX →ₗ[ℝ] RealL2 where
   toFun x := ⟨fun k => √(exampleZWeight k) * exampleXCoord k x, memℓp_gen (by
     simp only [ENNReal.toReal_ofNat, Real.rpow_two, exampleZ_sq]
@@ -70,16 +70,16 @@ theorem exampleZWeighted_norm_sq (x : ExampleX) :
   simp only [ENNReal.toReal_ofNat, Real.rpow_two] at h
   exact h.trans (tsum_congr fun k => exampleZ_sq x k)
 
-/-- Wektory X, na których poniżej wprowadzamy normę Z. -/
+/-- The underlying vectors of X on which we define the norm of Z. -/
 def ExampleZ : Type := ExampleX
 
 instance : AddCommGroup ExampleZ := inferInstanceAs (AddCommGroup ExampleX)
 instance : Module ℝ ExampleZ := inferInstanceAs (Module ℝ ExampleX)
 
-/-- Tożsamość z Z do X jako przekształcenie liniowe. -/
+/-- The identity from Z to X as a linear map. -/
 def exampleZVal : ExampleZ ≃ₗ[ℝ] ExampleX := LinearEquiv.refl ℝ ExampleX
 
-/-- Izometryczne włożenie Z w sumę X ⊕₂ ℓ₂. -/
+/-- An isometric embedding of Z into X ⊕₂ ℓ₂. -/
 def exampleZEmbed : ExampleZ →ₗ[ℝ] WithLp 2 (ExampleX × RealL2) :=
   (WithLp.linearEquiv 2 ℝ (ExampleX × RealL2)).symm.toLinearMap.comp
     ((LinearMap.id.prod exampleZWeighted).comp exampleZVal.toLinearMap)
@@ -96,7 +96,7 @@ theorem exampleZ_norm_sq_eq (z : ExampleZ) :
     ‖z‖ ^ 2 = ‖exampleZVal z‖ ^ 2 + ‖exampleZWeighted (exampleZVal z)‖ ^ 2 :=
   WithLp.prod_norm_sq_eq_of_L2 (exampleZEmbed z)
 
-/-- Norma Z z wiersza 555. -/
+/-- The norm of Z. -/
 theorem exampleZ_norm_sq (z : ExampleZ) :
     ‖z‖ ^ 2 = ‖exampleZVal z‖ ^ 2 +
       ∑' k, exampleZWeight k * exampleXCoord k (exampleZVal z) ^ 2 := by
@@ -112,7 +112,7 @@ theorem exampleZ_norm_le (z : ExampleZ) : ‖z‖ ≤ √2 * ‖exampleZVal z‖
   rw [exampleZ_norm_sq, mul_pow, Real.sq_sqrt zero_le_two]
   linarith [tsum_exampleZ_le (exampleZVal z)]
 
-/-- Norma Z jest równoważna normie X. -/
+/-- The norms of Z and X are equivalent. -/
 def exampleZEquiv : ExampleZ ≃L[ℝ] ExampleX :=
   exampleZVal.toContinuousLinearEquivOfBounds 1 (√2)
     (fun z => (exampleZ_val_norm_le z).trans_eq (one_mul _).symm)
@@ -122,7 +122,7 @@ instance : CompleteSpace ExampleZ :=
   (completeSpace_congr (e := exampleZEquiv.toEquiv) exampleZEquiv.isUniformEmbedding).mpr
     inferInstance
 
-/-- Wektory jednostkowe w Z. -/
+/-- Unit vectors in Z. -/
 def exampleZUnit (n : ℕ) : ExampleZ := exampleZEquiv.symm (exampleXUnit n)
 
 theorem weakTendsto_exampleZUnit : WeakTendsto exampleZUnit atTop 0 :=
@@ -132,14 +132,14 @@ theorem weakTendsto_exampleZUnit : WeakTendsto exampleZUnit atTop 0 :=
     rw [map_zero] at h ⊢
     exact h
 
-/-- Zbiór H z wiersza 558 jako podzbiór Z. -/
+/-- The set H as a subset of Z. -/
 def exampleHZ : Set ExampleZ := nullSimplex exampleZUnit
 
-/-- H jest słabo zwarty w Z (wiersz 558). -/
+/-- H is weakly compact in Z. -/
 theorem weaklyCompact_exampleHZ : WeaklyCompact exampleHZ :=
   weaklyCompact_nullSimplex weakTendsto_exampleZUnit
 
-/-- H w Z składa się z nieujemnych ciągów o sumie co najwyżej jeden (wiersz 558). -/
+/-- In Z the set H consists of nonnegative sequences with sum at most one. -/
 theorem mem_exampleHZ_iff {z : ExampleZ} :
     z ∈ exampleHZ ↔ (fun k => exampleXCoord k (exampleZVal z)) ∈ subWeights :=
   mem_nullSimplex_iff weakTendsto_exampleZUnit
@@ -147,12 +147,12 @@ theorem mem_exampleHZ_iff {z : ExampleZ} :
     (fun n k => exampleXCoord_unit n k)
     fun _ _ h => exampleZVal.injective (exampleX_ext h)
 
-/-- Zbiór H w Z i w X składa się z tych samych wektorów. -/
+/-- H contains the same vectors in Z and in X. -/
 theorem mem_exampleHZ_iff_val {z : ExampleZ} : z ∈ exampleHZ ↔ exampleZVal z ∈ exampleHX :=
   mem_exampleHZ_iff.trans mem_exampleHX_iff.symm
 
-/-- Wypukłość kwadratu normy na pierwszej współrzędnej i tożsamość
-równoległoboku na drugiej. -/
+/-- Use convexity of the squared norm in the first
+component and the parallelogram identity in the second. -/
 theorem half_sum_norm_sq_le {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [InnerProductSpace ℝ F] (a b : E) (p q : F) :
     ‖(1 / 2 : ℝ) • (a + b)‖ ^ 2 + ‖(1 / 2 : ℝ) • (p + q)‖ ^ 2 ≤
@@ -162,7 +162,7 @@ theorem half_sum_norm_sq_le {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ
   rw [norm_smul, norm_smul, mul_pow, mul_pow, Real.norm_of_nonneg (by norm_num)]
   nlinarith [sq_nonneg (‖a‖ - ‖b‖)]
 
-/-- Nierówność środka odcinka w normie Z. -/
+/-- The midpoint inequality for the norm of Z. -/
 theorem exampleZ_midpoint_sq (u z z' : ExampleZ) :
     ‖u - (1 / 2 : ℝ) • (z + z')‖ ^ 2 ≤ (‖u - z‖ ^ 2 + ‖u - z'‖ ^ 2) / 2 -
       1 / 4 * ∑' k, exampleZWeight k *
@@ -177,7 +177,7 @@ theorem exampleZ_midpoint_sq (u z z' : ExampleZ) :
     map_smul, map_smul, map_add, map_add, add_comm (‖exampleZVal (u - z)‖ ^ 2 + _)]
   exact half_sum_norm_sq_le _ _ _ _
 
-/-- Nierówność z wierszy 563–564 dla każdego u ∈ A. -/
+/-- The midpoint estimate for each u ∈ A. -/
 theorem exampleZ_midpoint_diam {A : Set ExampleZ} (hb : Bornology.IsBounded A)
     {u z z' : ExampleZ} (hu : u ∈ A) (hz : z ∈ A) (hz' : z' ∈ A) :
     ‖u - (1 / 2 : ℝ) • (z + z')‖ ^ 2 ≤ Metric.diam A ^ 2 -
@@ -188,7 +188,7 @@ theorem exampleZ_midpoint_diam {A : Set ExampleZ} (hb : Bornology.IsBounded A)
     exact pow_le_pow_left₀ dist_nonneg (Metric.dist_le_diam_of_mem hb hu hw) 2
   linarith [exampleZ_midpoint_sq u z z', h z hz, h z' hz']
 
-/-- Nierówność z wierszy 563–564 z supremum po u ∈ A. -/
+/-- Take the supremum of the estimate over u ∈ A. -/
 theorem exampleZ_iSup_midpoint {A : Set ExampleZ} (hb : Bornology.IsBounded A)
     {z z' : ExampleZ} (hz : z ∈ A) (hz' : z' ∈ A) :
     ⨆ u : A, ‖(u : ExampleZ) - (1 / 2 : ℝ) • (z + z')‖ ^ 2 ≤ Metric.diam A ^ 2 -
@@ -208,8 +208,8 @@ theorem exampleZ_gap_pos {z z' : ExampleZ} (h : z ≠ z') :
   exact hs.tsum_pos (fun j => mul_nonneg (exampleZWeight_pos j).le (sq_nonneg _)) k
     (mul_pos (exampleZWeight_pos k) (sq_pos_of_ne_zero (sub_ne_zero.mpr hk)))
 
-/-- Każdy ograniczony podzbiór Z ma normalną strukturę: środek odcinka o różnych
-końcach nie jest punktem diametralnym. -/
+/-- Every bounded subset of Z has normal structure because
+the midpoint of two distinct points is nondiametral. -/
 theorem hasNormalStructure_exampleZ {A : Set ExampleZ} (hb : Bornology.IsBounded A) :
     HasNormalStructure A := by
   intro D hD _ hc hpos
@@ -231,11 +231,11 @@ theorem hasNormalStructure_exampleZ {A : Set ExampleZ} (hb : Bornology.IsBounded
     have h2 := (Real.le_sqrt' hpos).mp hle
     linarith
 
-/-- Z ma słabą normalną strukturę (wiersz 566). -/
+/-- Z has weak normal structure. -/
 theorem hasWeakNormalStructure_exampleZ : HasWeakNormalStructure ExampleZ :=
   fun _ hw _ => hasNormalStructure_exampleZ hw.isBounded
 
-/-- Z nie spełnia (*) (wiersz 566). -/
+/-- Z fails (*). -/
 theorem not_hasStar_exampleZ : ¬ HasStar ExampleZ :=
   fun h => not_hasStar_exampleX ((hasStar_iff_of_equiv exampleZEquiv).mp h)
 

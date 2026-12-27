@@ -5,9 +5,9 @@ public import Publication9.Revision20261222.ExampleC
 public import Publication9.Revision20261222.ExampleSimplex
 public import Publication9.Revision20261222.PowerAction
 
-/-! Przykład 4.10 w Main-2026-12-27.tex, wiersze 576–587, z parametrem E zamiast L₁[0,1].
-Zbiór C = H × K w sumach c₀ ⊕₂ E i c₀ ⊕_∞ E, gdzie K jest domkniętą otoczką wypukłą zera
-i ciągu u zbieżnego do zera w normie, o gęstym rozpięciu w E. Założenie o E to brak (*). -/
+/-! Example 4.10 for a space E failing (*) such as L₁[0,1]. We consider C =
+H × K in the sums c₀ ⊕₂ E and c₀ ⊕_∞ E. The set K is the closed convex
+hull of zero and a norm null sequence u with dense linear span in E. -/
 
 @[expose] public section
 noncomputable section
@@ -15,8 +15,8 @@ open Set Filter Topology TopologicalSpace
 open scoped ZeroAtInfty
 namespace Publication9.Revision20261222
 
-/-- Ostatnie zdanie propozycji 4.9 dla dwóch składników, z warunkiem NS_* tylko dla
-rzutów zbioru. -/
+/-- The last assertion of Proposition 4.9 for two summands,
+assuming NS_* only for the projections of the set. -/
 theorem rf0InvLR_prod_of_projections {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace E] [CompleteSpace F]
     {K : Set (E × F)} (hn : K.Nonempty) (hw : WeaklyCompact K) (hc : Convex ℝ K)
@@ -55,11 +55,11 @@ theorem rf0InvLR_prod_of_projections {E F : Type} [NormedAddCommGroup E] [Normed
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {u : ℕ → E}
 
-/-- C = H × K jako podzbiór c₀ ⊕₂ E. -/
+/-- C = H × K as a subset of c₀ ⊕₂ E. -/
 def exampleSum (u : ℕ → E) : Set (WithLp 2 (C₀(ℕ, ℝ) × E)) :=
   pairSet exampleHZero (nullSimplex u)
 
-/-- C = H × K jako podzbiór c₀ ⊕_∞ E. -/
+/-- C = H × K as a subset of c₀ ⊕_∞ E. -/
 def exampleSumMax (u : ℕ → E) : Set (C₀(ℕ, ℝ) × E) := exampleHZero ×ˢ nullSimplex u
 
 theorem zero_mem_exampleSum (u : ℕ → E) : 0 ∈ exampleSum u :=
@@ -78,7 +78,7 @@ theorem weakTendsto_of_tendsto {u : ℕ → E} {x : E} (hu : Tendsto u atTop (�
     WeakTendsto u atTop x :=
   weakTendsto_of_dual fun f => (f.continuous.tendsto x).comp hu
 
-/-- Zbiór H × {0} jest diametralny, więc C nie ma normalnej struktury (wiersz 586). -/
+/-- Every point of H × {0} is diametral in this subset, so C lacks normal structure. -/
 theorem not_hasNormalStructure_exampleSum (u : ℕ → E) :
     ¬ HasNormalStructure (exampleSum u) := by
   intro h
@@ -92,7 +92,7 @@ theorem not_hasNormalStructure_exampleSum (u : ℕ → E) :
     (by rw [hJ.diam_image, diam_exampleHZero]; exact zero_lt_one)
   exact hn ((isDiametral_exampleHZero hy).image hJ)
 
-/-- V(C) = c₀ ⊕₂ E (wiersz 586). -/
+/-- The equality V(C) = c₀ ⊕₂ E. -/
 theorem differenceSpan_exampleSum (hd : (Submodule.span ℝ (range u)).topologicalClosure = ⊤) :
     differenceSpan (exampleSum u) = ⊤ := by
   have hcl := isClosed_differenceSpan (exampleSum u)
@@ -114,14 +114,14 @@ theorem differenceSpan_exampleSum (hd : (Submodule.span ℝ (range u)).topologic
   exact Submodule.add_mem _ (Submodule.eq_top_iff'.mp hY x.fst)
     (Submodule.eq_top_iff'.mp hZ x.snd)
 
-/-- Składnik E bez (*) wyklucza (*) dla c₀ ⊕₂ E. -/
+/-- Failure of (*) in the summand E rules out (*) in c₀ ⊕₂ E. -/
 theorem not_hasStar_cZero_pair (hE : ¬ HasStar E) : ¬ HasStar (WithLp 2 (C₀(ℕ, ℝ) × E)) := by
   intro h
   refine hE (hasStar_of_bounded_below h (pairInr C₀(ℕ, ℝ) E) (c := 1) one_pos fun z => ?_)
   rw [one_mul]
   exact (norm_pairInr z).ge
 
-/-- V(C) nie spełnia (*) (wiersz 586). -/
+/-- V(C) fails (*). -/
 theorem not_hasStar_differenceSpan_exampleSum (hE : ¬ HasStar E)
     (hd : (Submodule.span ℝ (range u)).topologicalClosure = ⊤) :
     ¬ HasStar (differenceSpan (exampleSum u)) := by
@@ -134,7 +134,7 @@ theorem not_hasStar_differenceSpan_exampleSum (hE : ¬ HasStar E)
   rw [one_mul]
   exact (norm_pairInr z).ge
 
-/-! ### Norma maksimum -/
+/-! ### The maximum norm -/
 
 theorem exampleSumMax_dist_le (hu : ∀ n, ‖u n‖ ≤ 1 / 2) {x y : C₀(ℕ, ℝ) × E}
     (hx : x ∈ exampleSumMax u) (hy : y ∈ exampleSumMax u) : dist x y ≤ 1 :=
@@ -158,7 +158,7 @@ theorem diam_exampleSumMax (hu : ∀ n, ‖u n‖ ≤ 1 / 2) : Metric.diam (exam
   exact Metric.dist_le_diam_of_mem (Metric.isBounded_iff.mpr ⟨1, fun x hx y hy =>
     exampleSumMax_dist_le hu hx hy⟩) (zero_mem_exampleSumMax u) hx
 
-/-- Każdy punkt C jest diametralny w c₀ ⊕_∞ E (wiersz 587). -/
+/-- Every point of C is diametral in c₀ ⊕_∞ E. -/
 theorem isDiametral_exampleSumMax (hu : ∀ n, ‖u n‖ ≤ 1 / 2) {x : C₀(ℕ, ℝ) × E}
     (hx : x ∈ exampleSumMax u) : IsDiametral (exampleSumMax u) x :=
   ⟨hx, diam_exampleSumMax hu ▸ isLUB_dist_exampleSumMax hu hx⟩
@@ -174,7 +174,7 @@ theorem weaklyCompact_exampleSumMax (h0 : Tendsto u atTop (𝓝 0)) :
   weaklyCompact_prod weaklyCompact_exampleHZero
     (weaklyCompact_nullSimplex (weakTendsto_of_tendsto h0))
 
-/-- C ma NS_* w c₀ ⊕₂ E (wiersz 586). -/
+/-- C has NS_* in c₀ ⊕₂ E. -/
 theorem hasNormalStructureStar_exampleSum (h0 : Tendsto u atTop (𝓝 0)) :
     HasNormalStructureStar (exampleSum u) := by
   refine pair_absoluteSum.normalStructureStar (weaklyCompact_exampleSum h0)
@@ -185,7 +185,7 @@ theorem hasNormalStructureStar_exampleSum (h0 : Tendsto u atTop (𝓝 0)) :
     rintro _ ⟨x, hx, rfl⟩
     exact hx.2
 
-/-- C traci NS_* w c₀ ⊕_∞ E (wiersz 587). -/
+/-- C loses NS_* in c₀ ⊕_∞ E. -/
 theorem not_hasNormalStructureStar_exampleSumMax (hE : ¬ HasStar E) (h0 : Tendsto u atTop (𝓝 0))
     (hu : ∀ n, ‖u n‖ ≤ 1 / 2) (hd : (Submodule.span ℝ (range u)).topologicalClosure = ⊤) :
     ¬ HasNormalStructureStar (exampleSumMax u) := by
@@ -207,7 +207,7 @@ theorem not_hasNormalStructureStar_exampleSumMax (hE : ¬ HasStar E) (h0 : Tends
   rw [one_mul]
   exact le_max_right ‖(0 : C₀(ℕ, ℝ))‖ ‖z‖
 
-/-- C zachowuje RF₀ z niezmienniczością dla LR w c₀ ⊕_∞ E (wiersz 587). -/
+/-- C retains RF₀ with preservation of invariant sets for LR in c₀ ⊕_∞ E. -/
 theorem rf0InvLR_exampleSumMax (h0 : Tendsto u atTop (𝓝 0)) : HasRF0InvLR (exampleSumMax u) := by
   refine rf0InvLR_prod_of_projections ⟨0, zero_mem_exampleSumMax u⟩
     (weaklyCompact_exampleSumMax h0) (convex_exampleSumMax u)
@@ -216,8 +216,8 @@ theorem rf0InvLR_exampleSumMax (h0 : Tendsto u atTop (𝓝 0)) : HasRF0InvLR (ex
   rintro _ ⟨x, hx, rfl⟩
   exact hx.2
 
-/-- Przykład 4.10 w całości, dla dowolnej ośrodkowej przestrzeni Banacha E zawierającej
-niepusty słabo zwarty zbiór wypukły K₀ z nieoddalającym odwzorowaniem bez punktu stałego. -/
+/-- Example 4.10 for any separable Banach space E containing a nonempty weakly
+compact convex set K₀ with a fixed point free nonexpansive self-map. -/
 theorem example_sum_of_fixedPointFree [SeparableSpace E] {K₀ : Set E} {f : E → E}
     (h : FixedPointFree K₀ f) :
     ¬ HasStar E ∧ ∃ u : ℕ → E, Tendsto u atTop (𝓝 0) ∧

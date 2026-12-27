@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.AbsoluteSum
 public import Publication9.Revision20261222.StarProjection
 
-/-! Propozycja 4.9, wiersz 527 w Main-2026-12-22.tex. -/
+/-! Sums of subspaces in Proposition 4.9. -/
 
 @[expose] public section
 noncomputable section

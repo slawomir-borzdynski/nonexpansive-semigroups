@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.StarRoots
 public import Publication9.Revision20261222.StarEmbeddings
 
-/-! Redukcja (*) do domkniętych podprzestrzeni ośrodkowych w lemacie 2.3. -/
+/-! Reduction of (*) to closed separable subspaces in Lemma 2.3. -/
 
 @[expose] public section
 noncomputable section
@@ -13,8 +13,8 @@ namespace Publication9.Revision20261222
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {E : Submodule ℝ X} {D L : Set X} {ε δ : ℝ} {n : ℕ} {x : X}
 
-/-- Przejście do podprzestrzeni zawierającej drzewo zachowuje jego krok
-i warunek na liście. Słabą zbieżność sprawdzamy przez przedłużanie funkcjonałów. -/
+/-- Passing to a subspace containing the tree preserves the step bound
+and the leaf condition. Extend functionals to check weak convergence. -/
 theorem HasTree.toSubmodule (ht : HasTree D L δ n x) (hD : D ⊆ (E : Set X)) (hx : x ∈ E) :
     HasTree (E.subtype ⁻¹' D) (E.subtype ⁻¹' L) δ n (⟨x, hx⟩ : E) := by
   induction ht with
@@ -50,7 +50,7 @@ theorem hasStarOn_of_submodule (hD : D ⊆ (E : Set X))
   rw [← hext w]
   exact hw.2
 
-/-- Świadectwo w domkniętej podprzestrzeni ośrodkowej z tą samą tolerancją. -/
+/-- A witness in a closed separable subspace with the same tolerance. -/
 theorem exists_separable_not_hasStarOn (hne : D.Nonempty) (hb : Bornology.IsBounded D)
     (hd : IsClosed D) (hc : Convex ℝ D) (h : ¬ HasStarOn D ε) :
     ∃ E : Submodule ℝ X, IsClosed (E : Set X) ∧ SeparableSpace E ∧

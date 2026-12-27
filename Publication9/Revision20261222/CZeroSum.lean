@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.SumCoordinates
 public import Mathlib.Analysis.Normed.Lp.lpSpace
 
-/-! Suma c₀ rodziny przestrzeni unormowanych i jej ogony.
-Potrzebna w przykładach 4.10 i 4.11 z Main-2026-12-22.tex. -/
+/-! The c₀-sum of a family of normed spaces and its tails,
+used in the constructions for Examples 4.10 and 4.11. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ namespace Publication9.Revision20261222
 
 variable {ι : Type} (E : ι → Type) [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
 
-/-- Rodziny ograniczone, których normy współrzędnych dążą do zera. -/
+/-- Bounded families whose coordinate norms tend to zero. -/
 def cZeroSubmodule : Submodule ℝ (lp E ∞) where
   carrier := {x | Tendsto (fun i => ‖x i‖) cofinite (𝓝 0)}
   zero_mem' := by
@@ -30,7 +30,7 @@ def cZeroSubmodule : Submodule ℝ (lp E ∞) where
     rw [mul_zero] at h
     exact squeeze_zero (fun _ => norm_nonneg _) (fun i => (norm_smul a (x i)).le) h
 
-/-- Suma c₀ z normą supremum norm współrzędnych. -/
+/-- The c₀-sum with the supremum of the coordinate norms. -/
 abbrev CZeroSum := ↥(cZeroSubmodule E)
 
 variable {E}
@@ -100,7 +100,7 @@ theorem cZeroSum_expansion (x : CZeroSum E) : HasSum (fun i => cZeroPut i (x.1 i
     by_contra h
     exact hi (hs (hf.mem_toFinset.mpr fun hlt => h hlt.le))
 
-/-- Współrzędne, włożenia i rozwinięcie wektora z sumy c₀. -/
+/-- Coordinates, injections and expansion of a vector in the c₀-sum. -/
 def cZeroCoordinates (E : ι → Type) [∀ i, NormedAddCommGroup (E i)]
     [∀ i, NormedSpace ℝ (E i)] : SumCoordinates (CZeroSum E) E where
   coord i := (lp.evalCLM (𝕜 := ℝ) (E := E) (p := ∞) i).comp (cZeroSubmodule E).subtypeL
@@ -124,7 +124,7 @@ theorem norm_cZero_cut_le (s : Finset ι) (x : CZeroSum E) :
   · rw [(cZeroCoordinates E).coord_cut_notMem hi, norm_zero]
     exact norm_nonneg x
 
-/-- Wektory znikające na współrzędnych z J. -/
+/-- Vectors vanishing on the coordinates in J. -/
 def cZeroVanish (E : ι → Type) [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
     (J : Set ι) : Submodule ℝ (CZeroSum E) where
   carrier := {x | ∀ i ∈ J, x.1 i = 0}
@@ -159,7 +159,7 @@ theorem cZeroPut_mem_cZeroVanish {J : Set ι} {i : ι} (hi : i ∉ J) (x : E i) 
     cZeroPut i x ∈ cZeroVanish E J :=
   fun j hj => cZeroPut_other (fun h : j = i => hi (h ▸ hj)) x
 
-/-- Wektor zerowy na współrzędnej i oraz wektor z tej współrzędnej mają rozłączne nośniki. -/
+/-- A vector vanishing at i and a vector supported at i have disjoint supports. -/
 theorem cZeroSum_norm_add_put_le {x : CZeroSum E} {i : ι} (hx : x.1 i = 0) (w : E i)
     {r : ℝ} (hxr : ‖x‖ ≤ r) (hw : ‖w‖ ≤ r) : ‖x + cZeroPut i w‖ ≤ r := by
   apply (cZeroSum_norm_le_iff ((norm_nonneg x).trans hxr)).mpr

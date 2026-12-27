@@ -4,8 +4,8 @@ public import Publication9.GoebelKarlovitz
 import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Analysis.Normed.Affine.AddTorsor
 
-/-! Twierdzenie 4.3, wiersz 427 w Main-2026-12-22.tex.
-Krok Baire’a w topologii normowej zbioru minimalnego. -/
+/-! The Baire category argument in Theorem 4.3
+uses the norm topology of the minimal set. -/
 
 @[expose] public section
 noncomputable section
@@ -32,7 +32,7 @@ theorem exists_homothety_in_ball (hb : Bornology.IsBounded C) (hc : Convex ℝ C
       (Metric.dist_le_diam_of_mem hb c.property hx).trans_lt (lt_add_of_pos_right _ hε)
     exact (mul_lt_mul_of_pos_left hlt hk).trans_eq (div_mul_cancel₀ ε hd.ne')
 
-/-- Ani domkniętość, ani wypukłość części przeliczalnego pokrycia nie są potrzebne. -/
+/-- The pieces of the countable cover may be arbitrary subsets. -/
 theorem baire_homothety [CompleteSpace X] {ι : Type} [Countable ι]
     (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (A : ι → Set X) (hA : C ⊆ ⋃ i, A i) :

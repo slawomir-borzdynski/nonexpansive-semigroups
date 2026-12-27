@@ -3,14 +3,14 @@ module
 public import Publication9.Revision20261222.Increments
 import Publication9.UltrafilterDistanceProfiles
 
-/-! Lemat 3.3, rozkład (3.7) z Main-2026-12-22.tex, wiersze 230–265. -/
+/-! Lemma 3.3. Splitting an increment as in (3.7). -/
 
 @[expose] public section
 noncomputable section
 open Set Filter Topology
 namespace Publication9.Revision20261222.IncrementRepresentation
 
-/-- Sympleks z topologią podprzestrzeni funkcji na Fin n. -/
+/-- The simplex with the subspace topology inherited from functions on Fin n. -/
 abbrev Weights (n : ℕ) := {w : Fin n → ℝ // (∀ j, 0 ≤ w j) ∧ ∑ j, w j = 1}
 
 variable {S X E : Type} [Monoid S] [NormedAddCommGroup X] [NormedSpace ℝ X]
@@ -41,7 +41,7 @@ theorem partial_mem (J : Finset (Fin n)) (a : C) :
   rw [Finset.sum_insertNone] at h
   exact h
 
-/-- Niewykorzystana masa pozostaje w punkcie a. -/
+/-- Unused mass stays at a. -/
 def partialPoint (J : Finset (Fin n)) (a : C) : C :=
   ⟨_, partial_mem hc w x J a⟩
 
@@ -71,7 +71,7 @@ theorem after_eq (a y : C) :
 section
 omit [NormedSpace ℝ X]
 
-/-- Granica zależy tylko od funkcji argumentu, także dla różnych długości listy. -/
+/-- The limit depends only on the argument function, even for lists of different lengths. -/
 def value (u : C → C) : E :=
   (D.compact.exists_weak_ultrafilter_limit (fun a => D.F a (u a))
     (fun a => D.values a (u a)) D.ω).choose
@@ -93,8 +93,8 @@ theorem value_id : D.value id = 0 := by
 
 end
 
-/-- Waga zero pozostawia pierwotny przyrost. Przy dodatniej wadze
-dzielimy różnicę dwóch słabych granic. -/
+/-- A zero weight leaves the original increment unchanged. For positive
+weight we divide the difference of two weak limits by the weight. -/
 def piece (y : C) : E :=
   if w.val i = 0 then Q y else
     (w.val i)⁻¹ • (D.value (fun a => after hc w x i a y) - D.value (before hc w x i))
@@ -136,8 +136,8 @@ theorem before_congr {m : ℕ} (v : Weights m) (p : Fin m → C) (k : Fin m)
     have hji := Finset.mem_Iio.mp hj
     rw [hw j (f j hj) rfl hji.le, hx j (f j hj) rfl hji]
 
-/-- Zgodność wag do i włącznie i punktów ściśle przed i wystarcza
-nawet przy zmianie liczby składników. -/
+/-- Agreement of the weights through i and of the points strictly
+before i suffices even if the number of terms changes. -/
 theorem piece_congr {m : ℕ} (v : Weights m) (p : Fin m → C) (k : Fin m)
     (hik : i.val = k.val)
     (hw : ∀ (j : Fin n) (l : Fin m), j.val = l.val → j ≤ i → w.val j = v.val l)
@@ -210,7 +210,7 @@ theorem after_dist (a b : C) :
   · refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun j _ => ?_)
     rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (w.property.1 j)]
 
-/-- Oszacowanie po przejściu do granicy po a wzdłuż ω. -/
+/-- The estimate after taking the limit in a along ω. -/
 theorem comparison (hL : ProfileFamily T A L) (b : C) :
     ‖Q b - D.value (fun a => after hc w x i a b)‖ ≤
       (1 - (w.val i + ∑ j ∈ Finset.Iio i, w.val j)) * relativeChebyshevRadius C +
@@ -225,7 +225,7 @@ theorem comparison (hL : ProfileFamily T A L) (b : C) :
   filter_upwards [ht.eventually (gt_mem_nhds hr)] with a ha
   exact (D.nonexpansive _ _ _).trans ((after_dist hc w x i a b).trans (le_of_lt ha))
 
-/-- Drugą granicę bierzemy po b wzdłuż dowolnego ν ∈ L_s. -/
+/-- Take the second limit in b along any ν ∈ L_s. -/
 theorem piece_mem (hL : ProfileFamily T A L) (he : Escapes L s Q) :
     D.piece hc w x i ∈ increments E L s := by
   obtain ⟨P⟩ := D.piece_rep hc w x i
@@ -309,7 +309,7 @@ theorem continuous_piece (hb : Bornology.IsBounded C) :
     (D.value_bound hc w (Function.update x i y) hb v (insert i J))
     (D.value_bound hc w x hb v J))) hv
 
-/-- Qᵢ jako ograniczone odwzorowanie ciągłe na C. -/
+/-- Qᵢ as a bounded continuous map on C. -/
 def boundedPiece (hb : Bornology.IsBounded C) : BoundedContinuousFunction C E := by
   let P := (D.piece_rep hc w x i).some
   have h (y z : C) : dist (D.piece hc w x i y) (D.piece hc w x i z) ≤ dist y z := by
@@ -320,7 +320,7 @@ def boundedPiece (hb : Bornology.IsBounded C) : BoundedContinuousFunction C E :=
   exact BoundedContinuousFunction.mkOfBound ⟨_, hl.continuous⟩ (Metric.diam C)
     fun y z => (h y z).trans (Metric.dist_le_diam_of_mem hb y.property z.property)
 
-/-- Ciągłość w normie supremum, również na ścianie wᵢ = 0. -/
+/-- Continuity in the supremum norm, including on the face wᵢ = 0. -/
 theorem continuous_weighted (hb : Bornology.IsBounded C) :
     Continuous (fun v : Weights n => v.val i • D.boundedPiece hc v x i hb) := by
   rw [continuous_iff_continuousAt]
@@ -354,8 +354,8 @@ theorem partial_sum (J : Finset (Fin n)) (hJ : ∀ j ∈ J, ∀ k < j, k ∈ J) 
     unfold after before
     rw [Function.update_eq_self, sub_add_cancel]
 
-/-- (3.7). Przynależność składników, zależność od danych i ciągłość
-ważonych odwzorowań dają odpowiednio piece_mem, piece_congr i continuous_weighted. -/
+/-- For (3.7), piece_mem gives membership of the terms, piece_congr describes their
+dependence on the data, and continuous_weighted gives continuity of the weighted maps. -/
 theorem splitting :
     Q (barycenter hc w x) = ∑ j, w.val j • D.piece hc w x j (x j) := by
   have h : partialPoint hc w x Finset.univ = fun _ => barycenter hc w x := by

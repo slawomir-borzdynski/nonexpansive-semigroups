@@ -2,11 +2,11 @@ module
 
 public import Publication9.Revision20261222.ConverseProjections
 
-/-! Propozycja 4.12 (Main-2026-12-27.tex, wiersze 614–617) w całości.
-W kierunku odwrotnym tekst bierze L₁[0,1] z przykładu Alspacha. Tutaj wystarcza
-L = X ⊕_∞ ℝ, gdzie X z `ExampleRows` nie spełnia (*), a τ jest drugą współrzędną.
-Zbiór K jest domkniętą otoczką wypukłą zera i ciągu 2^{-(n+1)}(xₙ, 1). Dowód nie ma więc
-żadnych założeń ponad treść propozycji. -/
+/-! Proposition 4.12 in both directions. For the converse take
+L = X ⊕_∞ ℝ, where X from ExampleRows fails (*) and τ is
+the second coordinate. The set K is the closed convex hull
+of zero and the sequence 2^{-(n+1)}(xₙ, 1). The proof
+requires no assumptions beyond those in the proposition. -/
 
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ namespace Publication9.Revision20261222
 
 namespace AbsoluteConverse
 
-/-- Punkty xₙ: zero i wektory jednostkowe rozpinające X. -/
+/-- The points xₙ are zero and the unit vectors whose span is dense in X. -/
 def conePoint : ℕ → ExampleX
   | 0 => 0
   | n + 1 => exampleXUnit n
@@ -24,7 +24,7 @@ theorem norm_conePoint_le : ∀ n, ‖conePoint n‖ ≤ 1
   | 0 => by rw [conePoint, norm_zero]; exact zero_le_one
   | n + 1 => (norm_exampleXUnit n).le
 
-/-- Ciąg 2^{-(n+1)}(xₙ, 1) w X ⊕_∞ ℝ. -/
+/-- The sequence 2^{-(n+1)}(xₙ, 1) in X ⊕_∞ ℝ. -/
 def coneSeq (n : ℕ) : ExampleX × ℝ := (1 / 2 : ℝ) ^ (n + 1) • (conePoint n, 1)
 
 theorem coneSeq_tendsto : Tendsto coneSeq atTop (𝓝 0) := by
@@ -36,7 +36,7 @@ theorem coneSeq_tendsto : Tendsto coneSeq atTop (𝓝 0) := by
   rw [Prod.norm_def, norm_one]
   exact max_le (norm_conePoint_le n) le_rfl
 
-/-- Na K norma jest równa drugiej współrzędnej i nie przekracza 1/2. -/
+/-- On K the norm equals the second coordinate and is at most 1/2. -/
 theorem nullSimplex_coneSeq_subset :
     nullSimplex coneSeq ⊆ {p : ExampleX × ℝ | ‖p.1‖ ≤ p.2 ∧ p.2 ≤ 1 / 2} := by
   refine closedConvexHull_min ?_ ?_ ?_
@@ -84,7 +84,7 @@ theorem dense_coneSeq : (Submodule.span ℝ (nullSimplex coneSeq)).topologicalCl
       ring
   rwa [h5] at h4
 
-/-- Para (L, τ) i zbiór K z kierunku odwrotnego. -/
+/-- The pair (L, τ) and the set K for the converse. -/
 theorem coneBase_coneSeq :
     ConeBase (ContinuousLinearMap.snd ℝ ExampleX ℝ) (nullSimplex coneSeq) where
   compact := isCompact_nullSimplex coneSeq_tendsto
@@ -106,8 +106,8 @@ theorem not_hasStar_coneSpace : ¬ HasStar (ExampleX × ℝ) := by
 
 end AbsoluteConverse
 
-/-- Kierunek odwrotny propozycji 4.12: dla każdej normy absolutnej, która nie jest ściśle
-wypukła, istnieje kontrprzykład (wiersze 622–665). -/
+/-- Converse of Proposition 4.12. Every absolute norm
+that fails strict convexity admits a counterexample. -/
 theorem exists_not_normalStructureStar_normSum {m : ℕ} {N : AbsNorm m}
     (h : ¬ StrictConvexSpace ℝ (NormSum.Plane N)) :
     ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : NormedSpace ℝ F) (_ : CompleteSpace F)
@@ -134,9 +134,9 @@ theorem exists_not_normalStructureStar_normSum {m : ℕ} {N : AbsNorm m}
       AbsoluteConverse.not_hasStar_coneSpace hj
       (hA A Subset.rfl hn hw.isClosed hc fun x hx => AbsoluteConverse.isDiametral_carrier hK hs hx)
 
-/-- Propozycja 4.12. Norma absolutna N na ℝᵐ jest ściśle wypukła wtedy i tylko wtedy, gdy dla
-wszystkich przestrzeni Banacha E₁, …, E_m każdy słabo zwarty zbiór wypukły
-A ⊆ (⊕ᵢ Eᵢ)_N, którego rzuty mają NS_*, ma NS_*. Założenie m ≥ 1 z tekstu nie jest potrzebne. -/
+/-- Proposition 4.12. An absolute norm N on ℝᵐ is strictly convex if and only
+if, for all Banach spaces E₁, …, E_m, every weakly compact convex set A ⊆
+(⊕ᵢ Eᵢ)_N whose projections have NS_* has NS_*. The proof also covers m = 0. -/
 theorem strictConvexSpace_iff_normalStructureStar_normSum {m : ℕ} (N : AbsNorm m) :
     StrictConvexSpace ℝ (NormSum.Plane N) ↔
       ∀ (E : Fin m → Type) [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]

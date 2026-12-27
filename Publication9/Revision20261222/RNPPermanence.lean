@@ -4,8 +4,8 @@ public import Publication9.Revision20261222.StarLocalization
 public import Publication9.RNPFromDentability
 public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 
-/-! Trwałość RNP potrzebna w wersji lematu 4.2 z RNP w miejsce (*),
-Main-2026-12-22.tex, wiersze 147–151 i 537. -/
+/-! Permanence of the RNP for the variant of
+Lemma 4.2 with the RNP in place of (*). -/
 
 @[expose] public section
 noncomputable section
@@ -16,14 +16,14 @@ namespace Publication9.Revision20261222
 variable {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {B C : Set X} {ε : ℝ}
 
-/-- Punkty C odległe od x co najmniej o ε. -/
+/-- Points of C at distance at least ε from x. -/
 def farPoints (C : Set X) (ε : ℝ) (x : X) : Set X := {y ∈ C | ε ≤ ‖y - x‖}
 
 omit [NormedSpace ℝ X] in
 theorem farPoints_mono (h : B ⊆ C) (x : X) : farPoints B ε x ⊆ farPoints C ε x :=
   fun _ hy => ⟨h hy.1, hy.2⟩
 
-/-- Dentowalność przechodzi przez operator ograniczony z dołu. -/
+/-- Dentability transfers through an operator bounded below. -/
 theorem dentability_of_bounded_below (h : HasBoundedSetDentability X) (J : Y →L[ℝ] X)
     {c : ℝ} (hc : 0 < c) (hlower : ∀ y, ‖y‖ ≤ c * ‖J y‖) : HasBoundedSetDentability Y := by
   intro C hn M hM ε hε
@@ -39,7 +39,7 @@ theorem dentability_of_bounded_below (h : HasBoundedSetDentability X) (J : Y →
   refine ⟨mem_image_of_mem J hz, (div_le_iff₀' hc).mpr ?_⟩
   exact hd.trans ((hlower _).trans_eq (by rw [map_sub]; rfl))
 
-/-- W przestrzeni z iloczynem skalarnym wystarcza punkt o prawie największej normie. -/
+/-- In an inner product space, a point of nearly maximal norm suffices. -/
 theorem dentability_innerProductSpace {H : Type} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] : HasBoundedSetDentability H := by
   intro C hn M hM ε hε
@@ -78,9 +78,9 @@ theorem dentability_finiteDimensional (E : Type) [NormedAddCommGroup E] [NormedS
   rw [he] at h
   exact h.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (norm_nonneg _))
 
-/-! ### Podprzestrzenie i izomorfizmy -/
+/-! ### Subspaces and isomorphisms -/
 
-/-- Podprzestrzeń zupełna przestrzeni Banacha z RNP ma RNP, także po izomorfizmie. -/
+/-- Every space isomorphic to a complete subspace of a Banach space with the RNP has the RNP. -/
 theorem hasRNP_of_bounded_below [CompleteSpace X] [CompleteSpace Y] (h : HasRNP X)
     (J : Y →L[ℝ] X) {c : ℝ} (hc : 0 < c) (hlower : ∀ y, ‖y‖ ≤ c * ‖J y‖) : HasRNP Y :=
   rnp_iff_boundedSetDentability.mpr
@@ -120,7 +120,7 @@ theorem hasRNP_finiteDimensional (E : Type) [NormedAddCommGroup E] [NormedSpace 
   have : CompleteSpace E := FiniteDimensional.completeSpace ℝ E
   exact rnp_iff_boundedSetDentability.mpr (dentability_finiteDimensional E)
 
-/-! ### Dołączenie jednego wektora -/
+/-! ### Adjoining one vector -/
 
 theorem variation_mapRangeL_lt_top {Ω : Type} [MeasurableSpace Ω] {ν : VectorMeasure Ω X}
     (h : ν.variation univ < ∞) (L : X →L[ℝ] Y) :
@@ -135,7 +135,7 @@ theorem variation_mapRangeL_lt_top {Ω : Type} [MeasurableSpace Ω] {ν : Vector
   rw [_root_.smul_apply]
   exact ENNReal.mul_lt_top ENNReal.coe_lt_top h
 
-/-- Gęstość miary o wartościach w iloczynie składamy z gęstości obu współrzędnych. -/
+/-- Combine the two coordinate densities into a density for a product-valued measure. -/
 theorem hasRNP_prod [CompleteSpace X] [CompleteSpace Y] (hX : HasRNP X) (hY : HasRNP Y) :
     HasRNP (X × Y) := by
   intro Ω m μ hμ ν hvar hnull
@@ -199,9 +199,9 @@ theorem hasRNP_closedSpan_iff_differenceSpan [CompleteSpace X] (hn : B.Nonempty)
   rw [closedSpan_eq_differenceSpan_sup hx]
   exact ⟨fun h => hasRNP_of_submodule_le h le_sup_left, fun h => hasRNP_sup_singleton h x⟩
 
-/-! ### Wyznaczanie przez zbiory przeliczalne i lokalizacja -/
+/-! ### Countable determination and localization -/
 
-/-- Zbiór niedentowalny zawiera przeliczalny podzbiór niedentowalny z tym samym ε. -/
+/-- A nondentable set contains a countable nondentable subset with the same ε. -/
 theorem exists_countable_farPoints (hn : C.Nonempty)
     (h : ∀ x ∈ C, x ∈ closure (convexHull ℝ (farPoints C ε x))) :
     ∃ S ⊆ C, S.Nonempty ∧ S.Countable ∧
@@ -231,7 +231,7 @@ theorem exists_countable_farPoints (hn : C.Nonempty)
     ⟨mem_iUnion.mpr ⟨n + 1, mem_iUnion₂.mpr ⟨y, hn, hw⟩⟩, (hA y hyC hw).2⟩
   exact closure_mono (convexHull_mono hsub) (hx y hyC)
 
-/-- Porażka na zbiorze C przechodzi do każdej podprzestrzeni zawierającej C. -/
+/-- Failure on C persists in every subspace containing C. -/
 theorem not_dentability_of_farPoints {E : Submodule ℝ X} (hn : C.Nonempty) {M : ℝ≥0}
     (hM : ∀ x ∈ C, ‖x‖ ≤ M) (hε : 0 < ε) (hE : C ⊆ (E : Set X))
     (h : ∀ x ∈ C, x ∈ closure (convexHull ℝ (farPoints C ε x))) :
@@ -244,8 +244,8 @@ theorem not_dentability_of_farPoints {E : Submodule ℝ X} (hn : C.Nonempty) {M 
   refine closure_mono (convexHull_mono ?_) (h x hx)
   exact fun y hy => ⟨⟨y, hE hy.1⟩, hy, rfl⟩
 
-/-- Brak RNP daje przeliczalny ograniczony zbiór, który wyklucza RNP
-w każdej zawierającej go podprzestrzeni zupełnej. -/
+/-- Failure of the RNP yields a countable bounded set that
+rules out the RNP in every complete subspace containing it. -/
 theorem exists_countable_not_hasRNP [CompleteSpace X] (h : ¬ HasRNP X) :
     ∃ S : Set X, S.Countable ∧ ∀ E : Submodule ℝ X, IsClosed (E : Set X) →
       S ⊆ (E : Set X) → ¬ HasRNP E := by
@@ -259,7 +259,7 @@ theorem exists_countable_not_hasRNP [CompleteSpace X] (h : ¬ HasRNP X) :
   exact not_dentability_of_farPoints hS (fun x hx => hM x (hSC hx)) hε hSE hs
     (rnp_iff_boundedSetDentability.mp hr)
 
-/-- RNP jest wyznaczona przez domknięte podprzestrzenie ośrodkowe. -/
+/-- The RNP is determined by closed separable subspaces. -/
 theorem hasRNP_iff_separable [CompleteSpace X] :
     HasRNP X ↔ ∀ E : Submodule ℝ X, IsClosed (E : Set X) → SeparableSpace E → HasRNP E := by
   refine ⟨fun h E hE _ => ?_, fun test => ?_⟩
@@ -285,7 +285,7 @@ theorem exists_sequence_not_hasRNP [CompleteSpace X] (hn : B.Nonempty)
   refine ⟨x, hx, fun hr => ?_⟩
   have hcl : IsClosed (differenceSpan (range x) : Set X) :=
     Submodule.isClosed_topologicalClosure _
-  -- Zbiór S leży w przeciwobrazie V(x) w V(B), a ten przeciwobraz zanurza się w V(x).
+  -- S lies in the preimage of V(x) in V(B), and this preimage embeds into V(x).
   let F := (differenceSpan (range x)).comap (differenceSpan B).subtype
   have hF : IsClosed (F : Set (differenceSpan B)) := hcl.preimage continuous_subtype_val
   have : CompleteSpace F := hF.completeSpace_coe
@@ -297,7 +297,7 @@ theorem exists_sequence_not_hasRNP [CompleteSpace X] (hn : B.Nonempty)
   rw [one_mul]
   exact le_rfl
 
-/-- Odpowiednik lokalizacji porażki (*) z wierszy 149–151 dla RNP. -/
+/-- Localization of the failure of the RNP, analogous to the argument for (*). -/
 theorem exists_small_sequence_not_hasRNP [CompleteSpace X] (hn : B.Nonempty) (hc : Convex ℝ B)
     (h : ¬ HasRNP (differenceSpan B)) {δ : ℝ} (hδ : 0 < δ) :
     ∃ y : ℕ → X, range y ⊆ B ∧ Tendsto y atTop (𝓝 (y 0)) ∧

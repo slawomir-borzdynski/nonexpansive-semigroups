@@ -130,6 +130,6 @@ public import Publication9.Revision20261222.CompactWithoutRNP
 public import Publication9.Revision20261222.ShortFacts
 public import Publication9.Revision20261222.Statements
 
-/-! Punkt wejścia formalizacji redakcji z 22 i 27 XII 2026.
-Plan całości w codex/R37-lean-2026-12-22.md i codex/R120-snapshot-audit-2026-12-27.md,
-bieżący punkt wznowienia w lean/README.md. -/
+/-! Entry point for the formalization of the December 2026 paper. The
+modules below Publication9.Revision20261222 contain the main
+results. The accompanying index follows the numbering of the paper. -/

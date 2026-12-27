@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.AUSTrees
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 
-/-! Przykład c₀ z wiersza 483 w Main-2026-12-22.tex. -/
+/-! The example of c₀ following Proposition 4.7. -/
 
 @[expose] public section
 noncomputable section
@@ -11,7 +11,7 @@ open Set Filter Topology
 open scoped ZeroAtInfty
 namespace Publication9.Revision20261222
 
-/-- Odczyt skończenie wielu współrzędnych. -/
+/-- Read off a finite set of coordinates. -/
 def cZeroRead (s : Finset ℕ) : C₀(ℕ, ℝ) →L[ℝ] (s → ℝ) :=
   LinearMap.mkContinuous
     { toFun := fun x i => x i

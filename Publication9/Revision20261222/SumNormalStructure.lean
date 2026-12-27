@@ -5,7 +5,7 @@ public import Publication9.Revision20261222.SubspaceSum
 public import Publication9.Revision20261222.NormalStructureEquivalences
 public import Publication9.Revision20261222.NormalRetraction
 
-/-! Propozycja 4.9, wiersze 516–518 i 523–528 w Main-2026-12-22.tex. -/
+/-! Normal structure in absolute sums, Proposition 4.9. -/
 
 @[expose] public section
 noncomputable section
@@ -18,7 +18,7 @@ variable {ι X G : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {p : SumCoordinates X E} {g : SumCoordinates G (fun _ : ι => ℝ)}
     {v : X → G} {A : Set X}
 
-/-- Słaba normalna struktura przestrzeni. -/
+/-- Weak normal structure of a space. -/
 def HasWeakNormalStructure (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] : Prop :=
   ∀ D : Set X, WeaklyCompact D → Convex ℝ D → HasNormalStructure D
 

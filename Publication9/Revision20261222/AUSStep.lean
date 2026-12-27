@@ -2,15 +2,15 @@ module
 
 public import Publication9.Revision20261222.FiniteCodimension
 
-/-! Propozycja 4.7 w Main-2026-12-22.tex, wiersze 482, 485 i 489.
-Pracujemy od założenia o normie AUS. -/
+/-! The alternative proof of Proposition 4.7 assuming
+an asymptotically uniformly smooth norm. -/
 
 @[expose] public section
 noncomputable section
 open Set Filter Topology
 namespace Publication9.Revision20261222
 
-/-- Warunek AUS dla danej normy, z kwantyfikacją po małych skalach. -/
+/-- Asymptotic uniform smoothness of the given norm at small scales. -/
 def IsAUS (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] : Prop :=
   ∀ η : ℝ, 0 < η → ∃ δ : ℝ, 0 < δ ∧ ∀ t : ℝ, 0 < t → t ≤ δ →
     ∀ x : X, ‖x‖ = 1 → ∃ Y : Submodule ℝ X, IsClosed (Y : Set X) ∧
@@ -37,7 +37,7 @@ theorem IsAUS.radius (h : IsAUS X) (hη : 0 < η) :
   apply (mul_le_mul_iff_right₀ ht).mp
   rwa [mul_add, mul_inv_cancel₀ ht.ne']
 
-/-- Postać oszacowania limsup z dowolnym dodatnim błędem ε. -/
+/-- The limsup estimate with an arbitrary positive error ε. -/
 theorem AUSRadius.eventually_le (h : AUSRadius X η R) (hr : 0 < R)
     {z : X} (hz : R ≤ ‖z‖) {u : ℕ → X} (hu : WeakTendsto u atTop 0)
     (hb : ∀ n, ‖u n‖ ≤ 1) {ε : ℝ} (hε : 0 < ε) :

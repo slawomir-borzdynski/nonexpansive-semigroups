@@ -4,9 +4,9 @@ public import Publication9.Revision20261222.NullSimplex
 public import Publication9.Revision20261222.NormalStructure
 public import Mathlib.Analysis.InnerProductSpace.l2Space
 
-/-! Przykład 4.10 w Main-2026-12-22.tex, wiersze 552–559, część dla ℓ₂.
-Przestrzeń Y to ℓ₂ z równoważną normą max{‖y‖_∞, ‖y‖₂/√2}. Każdy punkt zbioru H
-jest w niej diametralny. Współrzędne numerujemy od zera. -/
+/-! The ℓ₂ construction in the earlier version of Example 4.10. The
+space Y is ℓ₂ with the equivalent norm max{‖y‖_∞, ‖y‖₂/√2}. Every
+point of H is diametral in this norm. Coordinates start at zero. -/
 
 @[expose] public section
 noncomputable section
@@ -14,19 +14,19 @@ open Set Filter Topology
 open scoped ENNReal
 namespace Publication9.Revision20261222
 
-/-- Przestrzeń ℓ₂ ciągów rzeczywistych. -/
+/-- The space ℓ₂ of real sequences. -/
 abbrev RealL2 := lp (fun _ : ℕ => ℝ) 2
 
-/-- Wektory ℓ₂, na których poniżej wprowadzamy normę Y. -/
+/-- The underlying vectors of ℓ₂ on which we define the norm of Y. -/
 def ExampleY : Type := RealL2
 
 instance : AddCommGroup ExampleY := inferInstanceAs (AddCommGroup RealL2)
 instance : Module ℝ ExampleY := inferInstanceAs (Module ℝ RealL2)
 
-/-- Tożsamość z Y do ℓ₂ jako przekształcenie liniowe. -/
+/-- The identity from Y to ℓ₂ as a linear map. -/
 def exampleYVal : ExampleY ≃ₗ[ℝ] RealL2 := LinearEquiv.refl ℝ RealL2
 
-/-- Izometryczne włożenie Y w sumę ℓ_∞ ⊕_∞ ℓ₂. -/
+/-- An isometric embedding of Y into ℓ_∞ ⊕_∞ ℓ₂. -/
 def exampleYEmbed : ExampleY →ₗ[ℝ] lp (fun _ : ℕ => ℝ) ∞ × RealL2 where
   toFun y := (⟨exampleYVal y, (lp.memℓp (exampleYVal y)).of_exponent_ge le_top⟩,
     (√2)⁻¹ • exampleYVal y)
@@ -55,7 +55,7 @@ instance : NormedAddCommGroup ExampleY :=
 
 instance : NormedSpace ℝ ExampleY := NormedSpace.induced ℝ ExampleY _ exampleYEmbed
 
-/-- Norma Y z wiersza 554. -/
+/-- The norm of Y. -/
 theorem exampleY_norm (y : ExampleY) :
     ‖y‖ = max (⨆ n, |exampleYVal y n|) (‖exampleYVal y‖ / √2) := by
   change max ‖(exampleYEmbed y).1‖ ‖(√2)⁻¹ • exampleYVal y‖ = _
@@ -80,7 +80,7 @@ theorem exampleY_norm_le (y : ExampleY) : ‖y‖ ≤ ‖exampleYVal y‖ := by
 theorem exampleY_val_norm_le (y : ExampleY) : ‖exampleYVal y‖ ≤ √2 * ‖y‖ :=
   (exampleY_norm_le_iff.mp le_rfl).2
 
-/-- Norma Y jest równoważna normie ℓ₂. -/
+/-- The norm of Y is equivalent to the ℓ₂ norm. -/
 def exampleYEquiv : ExampleY ≃L[ℝ] RealL2 :=
   exampleYVal.toContinuousLinearEquivOfBounds (√2) 1 exampleY_val_norm_le fun x => by
     rw [one_mul]
@@ -90,7 +90,7 @@ instance : CompleteSpace ExampleY :=
   (completeSpace_congr (e := exampleYEquiv.toEquiv) exampleYEquiv.isUniformEmbedding).mpr
     inferInstance
 
-/-- Wektory jednostkowe w ℓ₂. -/
+/-- Unit vectors in ℓ₂. -/
 def l2Unit (n : ℕ) : RealL2 := lp.single 2 n 1
 
 theorem l2Unit_apply (n k : ℕ) : l2Unit n k = if k = n then 1 else 0 := by
@@ -111,7 +111,7 @@ theorem weakTendsto_l2Unit : WeakTendsto l2Unit atTop 0 := by
   rw [InnerProductSpace.toDual_apply_apply, l2Unit, lp.inner_single_right]
   simp
 
-/-- Wektory jednostkowe w Y. -/
+/-- Unit vectors in Y. -/
 def exampleYUnit (n : ℕ) : ExampleY := exampleYEquiv.symm (l2Unit n)
 
 theorem exampleYUnit_apply (n k : ℕ) :
@@ -123,14 +123,14 @@ theorem weakTendsto_exampleYUnit : WeakTendsto exampleYUnit atTop 0 :=
     rw [map_zero] at h ⊢
     exact h
 
-/-- Zbiór H z wiersza 558 jako podzbiór Y. -/
+/-- The set H as a subset of Y. -/
 def exampleHY : Set ExampleY := nullSimplex exampleYUnit
 
-/-- H jest słabo zwarty w Y (wiersz 558). -/
+/-- H is weakly compact in Y. -/
 theorem weaklyCompact_exampleHY : WeaklyCompact exampleHY :=
   weaklyCompact_nullSimplex weakTendsto_exampleYUnit
 
-/-- Współrzędna k jako ciągły funkcjonał na Y. -/
+/-- The k-th coordinate as a continuous linear functional on Y. -/
 def exampleYCoord (k : ℕ) : ExampleY →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun y => exampleYVal y k
@@ -149,7 +149,7 @@ theorem exampleYVal_tsum {a : ℕ → ℝ} (ha : a ∈ subWeights) (k : ℕ) :
     change a k * exampleYVal (exampleYUnit k) k = a k
     rw [exampleYUnit_apply, ite_eq_left rfl, mul_one]
 
-/-- H składa się z nieujemnych ciągów o sumie co najwyżej jeden (wiersz 558). -/
+/-- H consists of nonnegative sequences with sum at most one. -/
 theorem mem_exampleHY_iff {y : ExampleY} :
     y ∈ exampleHY ↔ (exampleYVal y : ℕ → ℝ) ∈ subWeights := by
   rw [exampleHY, nullSimplex_eq_image weakTendsto_exampleYUnit]
@@ -185,7 +185,7 @@ theorem exampleHY_dist_le {x y : ExampleY} (hx : x ∈ exampleHY) (hy : y ∈ ex
           rw [Finset.sum_add_distrib]
           linarith [hx.2 s, hy.2 s]
 
-/-- Oszacowanie z wiersza 559. -/
+/-- The coordinate estimate for the distance to a unit vector. -/
 theorem one_sub_le_dist_unit (y : ExampleY) (n : ℕ) :
     1 - exampleYVal y n ≤ dist y (exampleYUnit n) := by
   have h := exampleY_coord_le (y - exampleYUnit n) n
@@ -204,7 +204,7 @@ theorem isLUB_dist_exampleHY {y : ExampleY} (hy : y ∈ exampleHY) :
     refine le_of_tendsto' ht fun n => (one_sub_le_dist_unit y n).trans ?_
     exact hb (mem_image_of_mem _ (mem_nullSimplex_self _ n))
 
-/-- diam_Y H = 1 (wiersz 559). -/
+/-- The diameter of H in Y is one. -/
 theorem diam_exampleHY : Metric.diam exampleHY = 1 := by
   have hb : Bornology.IsBounded exampleHY := weaklyCompact_exampleHY.isBounded
   refine le_antisymm (Metric.diam_le_of_forall_dist_le zero_le_one
@@ -213,7 +213,7 @@ theorem diam_exampleHY : Metric.diam exampleHY = 1 := by
   rintro _ ⟨x, hx, rfl⟩
   exact Metric.dist_le_diam_of_mem hb (zero_mem_nullSimplex _) hx
 
-/-- Każdy punkt H jest diametralny w Y (wiersz 559). -/
+/-- Every point of H is diametral in Y. -/
 theorem isDiametral_exampleHY {y : ExampleY} (hy : y ∈ exampleHY) : IsDiametral exampleHY y :=
   ⟨hy, diam_exampleHY ▸ isLUB_dist_exampleHY hy⟩
 

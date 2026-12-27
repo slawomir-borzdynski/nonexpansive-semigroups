@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.IncrementTrees
 
-/-! Lemat 3.5, wiersze 335–340 w Main-2026-12-22.tex.
-Wybór zbioru ultrafiltru przed wyborem wag i liczby składników. -/
+/-! Lemma 3.5. Choose a member of the ultrafilter
+before the weights and the number of terms. -/
 
 @[expose] public section
 noncomputable section
@@ -12,8 +12,8 @@ namespace Publication9.Revision20261222
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Jednostajność w argumencie y pozwala wybrać jeden zbiór filtru dla
-całego zwartego zbioru parametrów, z uwzględnieniem wyrazu stałego. -/
+/-- Uniformity in y gives a single filter set for the entire
+compact parameter space, including the constant term. -/
 theorem eventually_uniform_score {W Y : Type} [TopologicalSpace W] [CompactSpace W]
     {p : Filter Y} (f : W → Y → E) (a : W → ℝ) (g : StrongDual ℝ E)
     (hf : ∀ w, TendstoUniformly f (f w) (𝓝 w)) (ha : Continuous a)
@@ -86,7 +86,7 @@ theorem eventually_weights {n : ℕ} (x : Fin n → C) (i : Fin n) (hε : 0 < ε
   rw [← heq]
   exact hy w
 
-/-- Przepisujemy wagi do i włącznie i dopisujemy brakującą masę. -/
+/-- Copy the weights through index i and append the remaining mass. -/
 theorem complete_weights {n m : ℕ} (w : Weights n) (i : Fin n) (hi : i.val = m) :
     ∃ v : Weights (m + 2), ∀ (j : Fin n) (k : Fin (m + 2)),
       j.val = k.val → j ≤ i → w.val j = v.val k := by
@@ -116,8 +116,8 @@ theorem complete_weights {n m : ℕ} (w : Weights n) (i : Fin n) (hi : i.val = m
   rw [hk]
   simp only [v, Fin.snoc_castSucc, a, he]
 
-/-- Po historii l nierówność ma obowiązywać dla każdej kombinacji, której
-pierwsze l.length punktów jest zapisane w l. -/
+/-- After history l the inequality must hold for every
+combination whose first l.length points are recorded in l. -/
 def historySet (D : IncrementRepresentation L Q) (hc : Convex ℝ C) (g : SliceScore E)
     (l : List C) (ε : ℝ) : Set C :=
   {y | ∀ (n : ℕ) (w : Weights n) (x : Fin n → C) (i : Fin n), i.val = l.length →

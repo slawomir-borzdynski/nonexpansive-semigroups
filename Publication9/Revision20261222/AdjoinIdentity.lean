@@ -2,7 +2,7 @@ module
 
 public import Publication9.Basic
 
-/-! Dołączenie jedynki do półgrupy z początku §3 w Main-2026-12-22.tex. -/
+/-! Adjoining an identity to the semigroup at the start of Section 3. -/
 
 @[expose] public section
 noncomputable section
@@ -11,8 +11,8 @@ namespace Publication9.Revision20261222
 
 variable {S X : Type} [Semigroup S] [NormedAddCommGroup X] {C : Set X}
 
-/-- Nowa jedynka działa identycznościowo także wtedy, gdy półgrupa miała
-już element neutralny działający jako retrakcja. -/
+/-- The new identity acts as the identity map even if the
+semigroup already had an identity acting as a retraction. -/
 def adjoinIdentity (T : NonexpansiveAction S C) : NonexpansiveAction (WithOne S) C where
   map := WithOne.recOneCoe (motive := fun _ => X → X) id T.map
   mapsTo := by

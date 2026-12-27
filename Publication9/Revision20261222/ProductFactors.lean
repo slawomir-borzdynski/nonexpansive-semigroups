@@ -2,9 +2,9 @@ module
 
 public import Publication9.Revision20261222.SumNormalStructure
 
-/-! Propozycja 4.9, ostatnie zdanie, oraz wiersze 530–534 w Main-2026-12-22.tex.
-Faktoryzacja przez skończony iloczyn różnych zbiorów. Czynniki mogą zależeć
-od części pokrycia. -/
+/-! Factorization through a finite product of distinct sets
+in Theorem 4.3 and the last part of Proposition 4.9. The
+factors may vary from one piece of the cover to another. -/
 
 @[expose] public section
 noncomputable section
@@ -16,8 +16,8 @@ section Isometry
 variable {Y Z : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z] {B : Set Y}
 
-/-- NS_* przechodzi na obraz przez izometryczne włożenie liniowe
-z ciągłą lewą odwrotnością. -/
+/-- NS_* passes to the image under a linear isometric
+embedding with a continuous left inverse. -/
 theorem HasNormalStructureStar.image (h : HasNormalStructureStar B) (J : Y →L[ℝ] Z)
     (P : Z →L[ℝ] Y) (hJ : ∀ y, ‖J y‖ = ‖y‖) (hP : ∀ y, P (J y) = y) :
     HasNormalStructureStar (J '' B) := by
@@ -79,22 +79,22 @@ variable {S X κ : Type} [Semigroup S] [NormedAddCommGroup X] [NormedSpace ℝ X
     [Fintype κ] {Y : κ → Type} [∀ j, NormedAddCommGroup (Y j)] [∀ j, NormedSpace ℝ (Y j)]
     {C E A : Set X} {T : NonexpansiveAction S C} {B : ∀ j, Set (Y j)}
 
-/-- Dane faktoryzacji jednej części pokrycia przez iloczyn z normą maksimum.
-Czynniki mogą leżeć w różnych przestrzeniach. -/
+/-- Factorization data for one piece of the cover through a product
+with the maximum norm. The factors may lie in different spaces. -/
 def FactorsThroughProduct (T : NonexpansiveAction S C) (A : Set X) (B : ∀ j, Set (Y j)) : Prop :=
   ∃ (d : S) (W : X → ∀ j, Y j) (L : (∀ j, Y j) → X),
     LipschitzOnWith 1 W A ∧ MapsTo W A (univ.pi B) ∧
     LipschitzOnWith 1 L (univ.pi B) ∧ IsAffineOn (univ.pi B) L ∧
     EqOn (T.map d) (L ∘ W) A
 
-/-- Dawna faktoryzacja przez potęgę jest przypadkiem szczególnym. -/
+/-- Factorization through a finite power is a special case. -/
 theorem FactorsThroughPower.product {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {D : Set Z} (h : FactorsThroughPower T A D) :
     ∃ m : ℕ, 0 < m ∧ FactorsThroughProduct T A (fun _ : Fin m => D) := by
   obtain ⟨d, m, hm, h⟩ := h
   exact ⟨m, hm, d, h⟩
 
-/-- Wkładamy wszystkie czynniki izometrycznie w jedną przestrzeń, czyli ich iloczyn. -/
+/-- Embed all factors isometrically in a common space, their product. -/
 theorem FactorsThroughProduct.common (h : FactorsThroughProduct T A B) :
     FactorsThroughProduct T A
       (fun j => ContinuousLinearMap.single ℝ Y j '' B j : κ → Set (∀ j, Y j)) := by
@@ -129,7 +129,7 @@ theorem FactorsThroughProduct.common (h : FactorsThroughProduct T A B) :
     funext j
     simp [G]
 
-/-- Wersja twierdzenia 4.3 dla jednej części, przy wspólnej przestrzeni czynników. -/
+/-- Theorem 4.3 for a single piece with a common ambient space for the factors. -/
 theorem subsingleton_of_common_factor [Nonempty κ] {Z : Type} [NormedAddCommGroup Z]
     [NormedSpace ℝ Z] [CompleteSpace Z] {D : κ → Set Z}
     (h : FactorsThroughProduct T A D) (hC : IsClosed C) (ha : A ⊆ C)
@@ -171,8 +171,8 @@ theorem FactorsThroughProduct.subsingleton [Nonempty κ]
   · exact Pi.norm_single y
   · simp
 
-/-- Wiersze 530–534: w twierdzeniu 4.3 każda część pokrycia może mieć własny
-skończony iloczyn słabo zwartych zbiorów wypukłych z NS_*. -/
+/-- In Theorem 4.3 each piece of the cover may have its own
+finite product of weakly compact convex sets with NS_*. -/
 theorem product_factor_retraction [CompleteSpace X] {ι : Type} [Countable ι]
     {κ : ι → Type} [∀ i, Fintype (κ i)] [∀ i, Nonempty (κ i)]
     {Y : ∀ i, κ i → Type} [∀ i j, NormedAddCommGroup (Y i j)] [∀ i j, NormedSpace ℝ (Y i j)]
@@ -190,7 +190,7 @@ theorem product_factor_retraction [CompleteSpace X] {ι : Type} [Countable ι]
   exact (ha i).subsingleton hw.isClosed ((subset_iUnion A i).trans hcov.symm.subset) hLR
     (hb i) (hcv i) (hs i) he hnE hwE hcE hi hmin c hk hk1 (fun _ hx => (hh hx).2)
 
-/-- Propozycja 4.9, ostatnie zdanie: skończona suma z normą maksimum. -/
+/-- The final assertion of Proposition 4.9 for a finite sum with the maximum norm. -/
 theorem rf0InvLR_pi {K : Set (∀ j, Y j)} (hn : K.Nonempty) (hw : WeaklyCompact K)
     (hc : Convex ℝ K) (hs : ∀ j, HasNormalStructureStar ((fun y : ∀ j, Y j => y j) '' K)) :
     HasRF0InvLR K := by
@@ -211,7 +211,7 @@ theorem rf0InvLR_pi {K : Set (∀ j, Y j)} (hn : K.Nonempty) (hw : WeaklyCompact
     simpa [dist_eq_norm] using T.nonexpansive d _ hx _ hy
   · exact fun x hx j _ => mem_image_of_mem (P j) (T.mapsTo d hx)
 
-/-- Warunki wystarczające dla czynników, oddzielnie dla każdego z nich. -/
+/-- Sufficient conditions on the factors, imposed separately on each one. -/
 theorem rf0InvLR_pi_of_factors {K : Set (∀ j, Y j)} (hn : K.Nonempty) (hw : WeaklyCompact K)
     (hc : Convex ℝ K) (hs : ∀ j, HasStar (Y j) ∨ HasWeakNormalStructure (Y j)) :
     HasRF0InvLR K := by

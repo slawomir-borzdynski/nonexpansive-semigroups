@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.AffineLinearPart
 
-/-! Średnie po skończonej siatce w pudełku i ich przyrosty
-(Main-2026-12-22.tex, wiersze 590–594 w przykładzie 4.11). -/
+/-! Averages over a finite grid in a box and their
+increments in the alternative proof of Example 4.11. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ namespace Publication9.Revision20261222
 
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {κ : Type} [Fintype κ] {N : ℕ}
 
-/-- Średnia po siatce {0, …, N − 1}^κ. -/
+/-- Average over the grid {0, …, N − 1}^κ. -/
 def gridMean (κ : Type) [Fintype κ] (N : ℕ) : ((κ → Fin N) → Z) →ₗ[ℝ] Z :=
   (Fintype.card (κ → Fin N) : ℝ)⁻¹ • ∑ j, LinearMap.proj j
 
@@ -37,7 +37,7 @@ theorem gridMean_map {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (φ :
     (f : (κ → Fin N) → Z) : φ (gridMean κ N f) = gridMean κ N fun j => φ (f j) := by
   rw [gridMean_apply, gridMean_apply, map_smul, map_sum]
 
-/-- Uśrednienie najpierw po jednej współrzędnej nie zmienia średniej. -/
+/-- Averaging first in one coordinate leaves the average unchanged. -/
 theorem gridMean_update [NeZero N] (k : κ) (f : (κ → Fin N) → Z) :
     gridMean κ N (fun j => (N : ℝ)⁻¹ • ∑ i, f (update j k i)) = gridMean κ N f := by
   have h : ∑ j : κ → Fin N, ∑ i, f (update j k i) = N • ∑ j, f j := by
@@ -55,7 +55,7 @@ theorem gridMean_update [NeZero N] (k : κ) (f : (κ → Fin N) → Z) :
   rw [gridMean_apply, gridMean_apply, ← Finset.smul_sum, h, ← Nat.cast_smul_eq_nsmul ℝ,
     inv_smul_smul₀ (NeZero.ne _)]
 
-/-- Punkt siatki w pudełku [0, 1]^κ. -/
+/-- A grid point in the box [0, 1]^κ. -/
 def gridPoint (j : κ → Fin N) : κ → ℝ := fun k => (j k : ℕ) / (N : ℝ)
 
 omit [Fintype κ] in
@@ -63,7 +63,7 @@ theorem gridPoint_mem (j : κ → Fin N) (k : κ) : 0 ≤ gridPoint j k ∧ grid
   refine ⟨by unfold gridPoint; positivity, div_le_one_of_le₀ ?_ (Nat.cast_nonneg N)⟩
   exact_mod_cast (j k).2.le
 
-/-- Punkt siatki, w którym współrzędna k ma wartość r. -/
+/-- A grid point whose k-th coordinate equals r. -/
 def facePoint (j : κ → Fin N) (k : κ) (r : ℝ) : κ → ℝ := update (gridPoint j) k r
 
 omit [Fintype κ] in
@@ -74,12 +74,12 @@ omit [Fintype κ] in
 theorem facePoint_ne (j : κ → Fin N) {k l : κ} (h : l ≠ k) (r : ℝ) :
     facePoint j k r l = gridPoint j l := update_of_ne h ..
 
-/-- Średni przyrost V między dwiema przeciwległymi ścianami pudełka. -/
+/-- Mean increment of V between two opposite faces of the box. -/
 def gridIncrement (V : (κ → ℝ) → Z) (N : ℕ) (k : κ) : Z :=
   gridMean κ N fun j => V (facePoint j k 1) - V (facePoint j k 0)
 
 omit [NormedSpace ℝ Z] in
-/-- Przesunięcie średniej jednowymiarowej zmienia tylko końce (wiersz 592). -/
+/-- Shifting a one-dimensional average changes only its endpoints. -/
 theorem sum_fin_shift (g : ℕ → Z) (N m : ℕ) :
     ∑ i : Fin N, (g (i + m) - g i) = ∑ i ∈ Finset.range m, (g (N + i) - g i) := by
   have h1 := Finset.sum_range_add g N m
@@ -91,8 +91,8 @@ theorem sum_fin_shift (g : ℕ → Z) (N m : ℕ) :
 
 variable {V : (κ → ℝ) → Z} {b : κ → ℝ}
 
-/-- Przesunięcie o τ = m/N w jednym kierunku: przyrost średniej różni się od
-τ razy średni przyrost między ścianami o wielkość drugiego rzędu. -/
+/-- For a shift τ = m/N in one direction, the change in the average equals τ
+times the mean increment between the faces up to a second-order error. -/
 theorem gridMean_shift_single [NeZero N] (hb : ∀ k, 0 ≤ b k)
     (hV : ∀ t u : κ → ℝ, (∀ k, 0 ≤ t k ∧ t k ≤ 2) → (∀ k, 0 ≤ u k ∧ u k ≤ 2) →
       ‖V t - V u‖ ≤ ∑ k, |t k - u k| * b k)
@@ -184,7 +184,7 @@ theorem gridMean_shift_single [NeZero N] (hb : ∀ k, 0 ≤ b k)
     exact (norm_sub_le _ _).trans (add_le_add h1 h2)
   · rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
 
-/-- Przesunięcie średniej o wektor τ siatki (wiersze 591–594). -/
+/-- Shift the average by a grid vector τ. -/
 theorem gridMean_shift [NeZero N] (hb : ∀ k, 0 ≤ b k)
     (hV : ∀ t u : κ → ℝ, (∀ k, 0 ≤ t k ∧ t k ≤ 2) → (∀ k, 0 ≤ u k ∧ u k ≤ 2) →
       ‖V t - V u‖ ≤ ∑ k, |t k - u k| * b k)
@@ -238,8 +238,8 @@ theorem gridMean_shift [NeZero N] (hb : ∀ k, 0 ≤ b k)
   have := key Finset.univ
   rwa [hu] at this
 
-/-- Oszacowanie kombinacji średnich przyrostów, w której nierozszerzalność V daje wyraz
-pierwszego rzędu p. -/
+/-- Bound a combination of mean increments.
+Nonexpansiveness of V gives the first-order term p. -/
 theorem norm_sum_gridIncrement_le [NeZero N] (hb : ∀ k, 0 ≤ b k)
     (hV : ∀ t u : κ → ℝ, (∀ k, 0 ≤ t k ∧ t k ≤ 2) → (∀ k, 0 ≤ u k ∧ u k ≤ 2) →
       ‖V t - V u‖ ≤ ∑ k, |t k - u k| * b k)

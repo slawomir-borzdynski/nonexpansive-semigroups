@@ -5,9 +5,9 @@ public import Publication9.Revision20261222.DentabilityVariation
 public import Publication9.Revision20261222.SubspaceProperty
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
-/-! Krok 1 dowodu propozycji 5.2 (Main-2026-12-27.tex, wiersze 726–738): gdy V(C) ma RNP,
-krzywe lipschitzowskie w C są różniczkowalne prawie wszędzie, a ich rodziny o wspólnej stałej
-Lipschitza są stabilne w wahaniu. Zbiór C nie musi być ograniczony ani domknięty. -/
+/-! Step 1 of Proposition 5.2. If V(C) has the RNP, Lipschitz curves in C
+are differentiable almost everywhere and families with a common Lipschitz
+constant are stable in variation. C need not be bounded or closed. -/
 
 @[expose] public section
 noncomputable section
@@ -35,7 +35,7 @@ theorem lipschitzWith_extendUnitCurve {γ : I → X} {M : ℝ≥0} (h : Lipschit
 
 variable [NormedSpace ℝ X] {C : Set X}
 
-/-- Krzywa w C przesunięta o punkt c ∈ C, jako krzywa w V(C). -/
+/-- Translate a curve in C by subtracting c ∈ C to obtain a curve in V(C). -/
 def shiftedCurve (c : C) (γ : C(I, X)) (hγ : ∀ t, γ t ∈ C) (t : ℝ) : differenceSpan C :=
   ⟨extendUnitCurve γ t - c, sub_mem_differenceSpan (hγ _) c.2⟩
 
@@ -46,7 +46,7 @@ theorem lipschitzWith_shiftedCurve (c : C) {γ : C(I, X)} (hγ : ∀ t, γ t ∈
   rw [← dist_sub_right _ _ (c : X)] at h1
   exact h1
 
-/-- (i) ⇒ (ii) w propozycji 5.2. -/
+/-- Proposition 5.2, implication (i) ⇒ (ii). -/
 theorem ae_differentiable_of_rnp [CompleteSpace X] (h : HasRNP (differenceSpan C)) {γ : C(I, X)}
     {M : ℝ≥0} (hM : LipschitzWith M γ) (hγ : ∀ t, γ t ∈ C) :
     ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1),
@@ -73,7 +73,7 @@ theorem ae_differentiable_of_rnp [CompleteSpace X] (h : HasRNP (differenceSpan C
   exact (((differenceSpan C).subtypeL.differentiableAt.comp t (ht 0).differentiableAt).const_add
     _).differentiableWithinAt
 
-/-- (i) ⇒ (iv) w propozycji 5.2. -/
+/-- Proposition 5.2, implication (i) ⇒ (iv). -/
 theorem stable_of_rnp [CompleteSpace X] (h : HasRNP (differenceSpan C)) {R : Set C(I, X)}
     (hne : R.Nonempty) {M : ℝ≥0} (hR : ∀ γ ∈ R, LipschitzWith M γ ∧ ∀ t, γ t ∈ C) :
     StableInVariation R := by

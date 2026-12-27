@@ -2,7 +2,7 @@ module
 
 public import Publication9.GoebelKarlovitz
 
-/-! Twierdzenie 4.3, wiersze 429–432 w Main-2026-12-22.tex. -/
+/-! Weak topologies on finite products in Theorem 4.3. -/
 
 @[expose] public section
 noncomputable section
@@ -22,8 +22,8 @@ theorem weaklyCompact_linear_image {C : Set X} (hw : WeaklyCompact C) (P : X →
 
 variable {ι : Type} [Fintype ι] {D : ι → Set Y} {K : Set (ι → Y)}
 
-/-- Na skończonym produkcie współrzędne o słabej topologii można złożyć
-ciągle w wektor o słabej topologii przez sumę włożeń współrzędnych. -/
+/-- The sum of the coordinate injections gives a continuous map from the
+product of the weak topologies to the weak topology on the finite product. -/
 theorem weaklyCompact_pi (hw : ∀ i, WeaklyCompact (D i)) :
     WeaklyCompact (univ.pi D) := by
   classical

@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.SumNormalStructure
 public import Publication9.Revision20261222.ExampleNoFiniteCover
 
-/-! Normy absolutne na ℝᵐ i skończone sumy (⊕ᵢ Eᵢ)_N, Main-2026-12-27.tex, wiersze 611–617.
-Kierunek dodatni propozycji 4.12: ściśle wypukła norma absolutna zachowuje NS_*. -/
+/-! Absolute norms on ℝᵐ and finite sums (⊕ᵢ Eᵢ)_N. The forward implication of
+Proposition 4.12 states that every strictly convex absolute norm preserves NS_*. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ namespace Publication9.Revision20261222
 
 variable {m : ℕ}
 
-/-- Norma absolutna na ℝᵐ: zależy tylko od modułów współrzędnych. -/
+/-- An absolute norm on ℝᵐ depends only on the absolute values of the coordinates. -/
 structure AbsNorm (m : ℕ) extends Seminorm ℝ (Fin m → ℝ) where
   eq_zero : ∀ x, toFun x = 0 → x = 0
   absolute : ∀ x y, (∀ i, |x i| = |y i|) → toFun x = toFun y
@@ -64,7 +64,7 @@ theorem update_le (y : Fin m → ℝ) (i : Fin m) {c : ℝ} (hc : |c| ≤ |y i|)
   rw [N.smul, N.smul, hn, abs_of_nonneg (by linarith), abs_of_nonneg (by linarith)]
   linarith
 
-/-- Norma absolutna jest monotoniczna względem modułów współrzędnych. -/
+/-- An absolute norm is monotone in the absolute values of the coordinates. -/
 theorem mono {x y : Fin m → ℝ} (h : ∀ i, |x i| ≤ |y i|) : N x ≤ N y := by
   classical
   have hs (s : Finset (Fin m)) : N (fun i => if i ∈ s then x i else y i) ≤ N y := by
@@ -84,7 +84,7 @@ theorem mono {x y : Fin m → ℝ} (h : ∀ i, |x i| ≤ |y i|) : N x ≤ N y :=
       simpa [hj] using h j
   simpa using hs Finset.univ
 
-/-- Długość i-tej osi. -/
+/-- The length of the i-th coordinate unit vector. -/
 def axis (i : Fin m) : ℝ := N (Pi.single i 1)
 
 theorem single (i : Fin m) (c : ℝ) : N (Pi.single i c) = |c| * N.axis i := by
@@ -116,7 +116,7 @@ theorem le_sum (x : Fin m → ℝ) : N x ≤ ∑ i, |x i| * N.axis i := by
 
 end AbsNorm
 
-/-- Suma (⊕ᵢ Eᵢ)_N z normą N(‖x₁‖, …, ‖x_m‖). -/
+/-- The sum (⊕ᵢ Eᵢ)_N with norm N(‖x₁‖, …, ‖x_m‖). -/
 def NormSum (_ : AbsNorm m) (E : Fin m → Type) : Type := ∀ i, E i
 
 namespace NormSum
@@ -160,7 +160,7 @@ theorem norm_coord_mul_le (x : NormSum N E) (i : Fin m) : ‖x i‖ * N.axis i �
   have h := N.abs_mul_axis_le (fun i => ‖x i‖) i
   rwa [abs_norm] at h
 
-/-- Tożsamość jako izomorfizm z iloczynem z normą maksimum. -/
+/-- The identity as an isomorphism with the product in the maximum norm. -/
 def equivPi (N : AbsNorm m) (E : Fin m → Type) [∀ i, NormedAddCommGroup (E i)]
     [∀ i, NormedSpace ℝ (E i)] : NormSum N E ≃L[ℝ] (∀ i, E i) :=
   LinearEquiv.toContinuousLinearEquivOfBounds
@@ -191,7 +191,7 @@ instance [∀ i, CompleteSpace (E i)] : CompleteSpace (NormSum N E) :=
   (completeSpace_congr (e := (equivPi N E).toEquiv) (equivPi N E).isUniformEmbedding).mpr
     inferInstance
 
-/-- Współrzędne po unormowaniu osi: i-tą współrzędną mnożymy przez długość osi. -/
+/-- Coordinates after normalizing the axes. Multiply the i-th coordinate by the length of its unit vector. -/
 def coordinates (N : AbsNorm m) (E : Fin m → Type) [∀ i, NormedAddCommGroup (E i)]
     [∀ i, NormedSpace ℝ (E i)] : SumCoordinates (NormSum N E) E where
   coord i := N.axis i • (ContinuousLinearMap.proj i).comp (equivPi N E).toContinuousLinearMap
@@ -224,7 +224,7 @@ def coordinates (N : AbsNorm m) (E : Fin m → Type) [∀ i, NormedAddCommGroup 
 theorem coordinates_apply (x : NormSum N E) (i : Fin m) :
     (coordinates N E).coord i x = N.axis i • x i := rfl
 
-/-- Płaszczyzna ℝᵐ z normą N. -/
+/-- The space ℝᵐ with norm N. -/
 abbrev Plane (N : AbsNorm m) : Type := NormSum N fun _ => ℝ
 
 theorem norm_plane (x : Plane N) : ‖x‖ = N x := N.congr_abs fun _ => abs_norm _
@@ -250,7 +250,7 @@ instance : FiniteDimensional ℝ (Plane N) :=
 
 end NormSum
 
-/-- Ściśle wypukła przestrzeń skończenie wymiarowa jest jednostajnie wypukła (wiersz 620). -/
+/-- Every strictly convex finite-dimensional space is uniformly convex. -/
 theorem uniformConvexSpace_of_strictConvexSpace (G : Type) [NormedAddCommGroup G]
     [NormedSpace ℝ G] [FiniteDimensional ℝ G] [StrictConvexSpace ℝ G] : UniformConvexSpace G := by
   refine ⟨fun ε hε => ?_⟩
@@ -276,7 +276,7 @@ theorem uniformConvexSpace_of_strictConvexSpace (G : Type) [NormedAddCommGroup G
     hM (show (x, y) ∈ S from ⟨⟨by simpa using hx, by simpa using hy⟩, hxy⟩)
   linarith
 
-/-- Propozycja 4.12, kierunek dodatni: ściśle wypukła norma absolutna zachowuje NS_*. -/
+/-- Proposition 4.12, forward implication. A strictly convex absolute norm preserves NS_*. -/
 theorem normalStructureStar_normSum {N : AbsNorm m} [StrictConvexSpace ℝ (NormSum.Plane N)]
     {E : Fin m → Type} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
     [∀ i, CompleteSpace (E i)] {A : Set (NormSum N E)} (hw : WeaklyCompact A)

@@ -7,8 +7,8 @@ public import Publication9.Revision20261222.WeakProducts
 public import Publication9.Revision20261222.StarProducts
 public import Publication9.ActionReduction
 
-/-! Przykład 4.11 w Main-2026-12-22.tex, wiersze 588–594: włączenie H ⊆ X
-nie ma rozkładu LW przez Bᵐ jak w twierdzeniu 4.3. -/
+/-! In the earlier construction for Example 4.11 the inclusion H
+⊆ X admits no factorization LW through Bᵐ as in Theorem 4.3. -/
 
 @[expose] public section
 noncomputable section
@@ -16,7 +16,7 @@ open Set Filter Topology
 open scoped Classical
 namespace Publication9.Revision20261222
 
-/-- Rzut P na wiersze o numerach co najmniej j (wiersz 588). -/
+/-- The projection P onto the rows with indices at least j. -/
 def exampleTailMap (j : ℕ) : ExampleX →L[ℝ] ExampleX :=
   ContinuousLinearMap.id ℝ _ - (cZeroCoordinates fun m => LoneRow (m + 1)).cut (Finset.range j)
 
@@ -42,7 +42,7 @@ theorem exampleXUnit_mem_tail {j k : ℕ} (h : j ≤ exampleRow k) :
   cZeroPut_mem_cZeroVanish (E := fun m => LoneRow (m + 1)) (i := exampleRow k)
     (fun h' => absurd h' (not_lt.mpr h)) _
 
-/-- Wektory jednostkowe z wierszy o numerach co najmniej j rozpinają gęstą część PX. -/
+/-- The unit vectors in rows with indices at least j span a dense subspace of PX. -/
 theorem exampleTail_le_span (j : ℕ) : exampleTail j ≤ (Submodule.span ℝ
     (range fun k : {k // j ≤ exampleRow k} => exampleXUnit k)).topologicalClosure := by
   set V := (Submodule.span ℝ
@@ -68,7 +68,7 @@ theorem exampleTail_le_span (j : ℕ) : exampleTail j ≤ (Submodule.span ℝ
   change exampleTailMap j x ∈ V at h
   rwa [exampleTailMap_eq_self hx] at h
 
-/-- Kombinacje e_k o nieujemnych współczynnikach z sumą co najwyżej jeden leżą w H. -/
+/-- Combinations of the e_k with nonnegative coefficients adding up to at most one lie in H. -/
 theorem sum_smul_mem_exampleHX {ι : Type} (s : Finset ι) (n : ι → ℕ) {w : ι → ℝ}
     (hw : ∀ i ∈ s, 0 ≤ w i) (h1 : ∑ i ∈ s, w i ≤ 1) :
     ∑ i ∈ s, w i • exampleXUnit (n i) ∈ exampleHX := by
@@ -89,7 +89,7 @@ theorem sum_smul_mem_exampleHX {ι : Type} (s : Finset ι) (n : ι → ℕ) {w :
 
 variable {Y ι : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [Fintype ι] {B : Set Y}
 
-/-- Wiersz 588: PLᵢ = 0 dla i ∉ I przy pewnym rzucie P na końcowe wiersze. -/
+/-- For a suitable tail projection P we have PLᵢ = 0 for i ∉ I. -/
 theorem exists_tail_inactive (A : (ι → differenceSpan B) →L[ℝ] ExampleX) :
     ∃ j, ∀ i ∉ activeCoordinates A, ∀ z, exampleTailMap j (powerComponent A i z) = 0 := by
   have h (i : ι) : ∃ j, i ∉ activeCoordinates A →
@@ -138,7 +138,7 @@ theorem box_weights_sum_le {j : ℕ} (F : Finset {k // j ≤ exampleRow k}) (t :
   rw [← Finset.sum_mul] at h2
   linarith
 
-/-- Wiersze 588–594: rozkład włączenia H ⊆ X po przejściu do części liniowej nie istnieje. -/
+/-- The inclusion H ⊆ X admits no such factorization after passing to the linear part. -/
 theorem InclusionFactorization.false_of_exampleHX [CompleteSpace Y] {W : exampleHX → ι → B}
     {A : (ι → differenceSpan B) →L[ℝ] ExampleX} (h : InclusionFactorization exampleHX B W A)
     (hw : WeaklyCompact B) (hc : Convex ℝ B) (hs : HasNormalStructureStar B) : False := by
@@ -205,8 +205,8 @@ theorem InclusionFactorization.false_of_exampleHX [CompleteSpace Y] {W : example
     (convex_pi fun i _ => convex_closedConvexHull) hQ hm hGc hG hQG L hL).of_le
       (exampleTail_le_span j))
 
-/-- Wiersze 573–594: nie istnieje rozkład LW = id na H przez skończoną potęgę zbioru B
-jak w twierdzeniu 4.3. -/
+/-- There is no factorization LW = id on H through
+a finite power of B as in Theorem 4.3. -/
 theorem not_exists_exampleHX_factorization [CompleteSpace Y]
     (hw : WeaklyCompact B) (hc : Convex ℝ B) (hs : HasNormalStructureStar B) :
     ¬ ∃ (W : ExampleX → ι → Y) (L : (ι → Y) → ExampleX), LipschitzOnWith 1 W exampleHX ∧

@@ -4,9 +4,9 @@ public import Publication9.Revision20261222.ExampleNoFiniteCover
 public import Publication9.Revision20261222.ProductFactors
 public import Publication9.Revision20261222.LpSums
 
-/-! Brak skończonego pokrycia w przykładzie 4.11 dla iloczynów różnych zbiorów B₁, …, Bₘ,
-czyli dla twierdzenia 4.3 w redakcji Main.tex z 25 XII 2026.
-Iloczyn zastępujemy potęgą zbioru w sumie ℓ₂ czynników. -/
+/-! Failure of finite covers in Example 4.11 for products of
+different sets B₁, …, Bₘ as in Theorem 4.3. Replace the
+product by a power of a set in the ℓ₂-sum of the factors. -/
 
 @[expose] public section
 noncomputable section
@@ -17,7 +17,7 @@ namespace Publication9.Revision20261222
 variable {κ : Type} [Fintype κ] {Y : κ → Type} [∀ j, NormedAddCommGroup (Y j)]
     [∀ j, NormedSpace ℝ (Y j)] {B : ∀ j, Set (Y j)}
 
-/-- Iloczyn zbiorów B_j jako podzbiór sumy ℓ₂. -/
+/-- The product of the sets B_j as a subset of the ℓ₂-sum. -/
 def ltwoBox (B : ∀ j, Set (Y j)) : Set (lp Y 2) := {x | ∀ j, x j ∈ B j}
 
 omit [Fintype κ] in
@@ -55,7 +55,7 @@ theorem hasNormalStructureStar_ltwoBox [∀ j, CompleteSpace (Y j)]
   refine normalStructureStar_ltwo (weaklyCompact_ltwoBox hw) (convex_ltwoBox hc) fun j K hK => ?_
   exact hs j K (hK.trans (by rintro _ ⟨x, hx, rfl⟩; exact hx j))
 
-/-- Rozkład przez iloczyn różnych zbiorów daje rozkład przez potęgę jednego zbioru. -/
+/-- A factorization through a product of distinct sets gives a factorization through a power of one set. -/
 theorem FactorsThroughProduct.power {S X : Type} [Semigroup S] [NormedAddCommGroup X]
     [NormedSpace ℝ X] [Nonempty κ] {C A : Set X} {T : NonexpansiveAction S C}
     (h : FactorsThroughProduct T A B) : FactorsThroughPower T A (ltwoBox B) := by
@@ -120,8 +120,8 @@ theorem FactorsThroughProduct.power {S X : Type} [Semigroup S] [NormedAddCommGro
     change L (W x) = L (G fun k => P x (e.symm k))
     rw [h]
 
-/-- Zbiór C z przykładu 4.11 nie ma skończonego pokrycia jak w twierdzeniu 4.3,
-także gdy każda część ma własne czynniki B₁, …, Bₘ. -/
+/-- The set C in Example 4.11 has no finite cover as in Theorem
+4.3, even when each piece has its own factors B₁, …, Bₘ. -/
 theorem not_exists_finite_product_cover {ι : Type} [Finite ι] {κ : ι → Type}
     [∀ i, Fintype (κ i)] [∀ i, Nonempty (κ i)] {Y : ∀ i, κ i → Type}
     [∀ i j, NormedAddCommGroup (Y i j)] [∀ i j, NormedSpace ℝ (Y i j)]

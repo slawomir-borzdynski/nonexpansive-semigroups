@@ -2,9 +2,9 @@ module
 
 public import Publication9.Revision20261222.AbsoluteNorms
 
-/-! Odcinek na sferze normy absolutnej, która nie jest ściśle wypukła
-(Main-2026-12-27.tex, wiersze 622–627). Zamiast odbijać współrzędne bierzemy moduły
-końców odcinka i korzystamy z monotoniczności normy. -/
+/-! A segment on the unit sphere of an absolute norm that
+fails strict convexity. Take the coordinatewise absolute
+values of the endpoints and use monotonicity of the norm. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ namespace Publication9.Revision20261222
 
 variable {m : ℕ} {N : AbsNorm m}
 
-/-- Odcinek [p, q] w dodatnim ortancie zawarty w sferze. -/
+/-- A segment [p, q] on the sphere in the nonnegative orthant. -/
 theorem AbsNorm.exists_flat_pair (h : ¬ StrictConvexSpace ℝ (NormSum.Plane N)) :
     ∃ p q : Fin m → ℝ, p ≠ q ∧ (∀ i, 0 ≤ p i) ∧ (∀ i, 0 ≤ q i) ∧
       ∀ s ∈ Icc (0 : ℝ) 1, N (fun i => p i + s * (q i - p i)) = 1 := by
@@ -75,8 +75,8 @@ theorem AbsNorm.exists_flat_pair (h : ¬ StrictConvexSpace ℝ (NormSum.Plane N)
       rw [abs_mul, abs_mul, abs_of_nonneg (by linarith [hs.2] : 0 ≤ 1 - s), abs_of_nonneg hs.1]
       linarith
 
-/-- Punkty a + sb, 0 ≤ s ≤ 1, leżą w dodatnim ortancie i na sferze, a b_j > 0 dla
-pewnego j (wiersze 622–627). -/
+/-- The points a + sb for 0 ≤ s ≤ 1 lie on the sphere
+in the nonnegative orthant, and b_j > 0 for some j. -/
 theorem AbsNorm.exists_flat_segment (h : ¬ StrictConvexSpace ℝ (NormSum.Plane N)) :
     ∃ a b : Fin m → ℝ, (∀ s ∈ Icc (0 : ℝ) 1, (∀ i, 0 ≤ a i + s * b i) ∧
       N (fun i => a i + s * b i) = 1) ∧ ∃ j, 0 < b j := by

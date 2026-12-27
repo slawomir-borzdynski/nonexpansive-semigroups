@@ -7,9 +7,9 @@ public import Publication9.Revision20261222.NullSimplex
 public import Mathlib.Analysis.BoundedVariation
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 
-/-! Rzeczywista przestrzeń Banacha refleksywna ma RNP. W Main-2026-12-27.tex, wiersz 792, to
-cytowanie [Pisier, Corollary 2.11]. Dowód używa propozycji 5.2 dla C = Z: słaba pochodna
-krzywej lipschitzowskiej istnieje prawie wszędzie, jest mierzalna i całkuje się do krzywej. -/
+/-! Every reflexive real Banach space has the RNP. The paper cites Pisier, Corollary 2.11.
+Here we apply Proposition 5.2 with C = Z. A Lipschitz curve has an almost everywhere
+defined measurable weak derivative whose integral recovers the increments of the curve. -/
 
 @[expose] public section
 noncomputable section
@@ -19,7 +19,7 @@ namespace Publication9.Revision20261222
 
 variable {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z]
 
-/-- Ciąg funkcjonałów normujący ośrodkową podprzestrzeń. -/
+/-- A sequence of functionals norming a separable subspace. -/
 theorem exists_norming_sequence (E : Submodule ℝ Z) [SeparableSpace E] :
     ∃ f : ℕ → StrongDual ℝ Z, ∀ z ∈ E, ∀ r : ℝ, ‖z‖ ≤ r ↔ ∀ k, f k z ≤ r := by
   choose f hf1 hfz using fun k => exists_dual_vector'' ℝ ((denseSeq E k : E) : Z)
@@ -40,7 +40,7 @@ theorem exists_norming_sequence (E : Submodule ℝ Z) [SeparableSpace E] :
     have h4 : ‖z‖ ≤ ‖z - y‖ + ‖y‖ := by simpa using norm_add_le (z - y) y
     linarith [h k, neg_abs_le (f k (z - y))]
 
-/-- Mierzalność odwzorowania w przestrzeń ośrodkową, sprawdzana na odległościach od punktów. -/
+/-- Test measurability of a map into a separable space using distances to points. -/
 theorem measurable_of_measurable_dist {E : Type} [PseudoMetricSpace E]
     [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E] {g : ℝ → E}
     (hd : ∀ a, Measurable fun t => dist (g t) a) : Measurable g := by
@@ -55,7 +55,7 @@ theorem measurable_of_measurable_dist {E : Type} [PseudoMetricSpace E]
   rw [heq, ← hT, preimage_iUnion₂]
   exact MeasurableSet.biUnion hTc fun x _ => (hd x) measurableSet_Iio
 
-/-- Krzywa lipschitzowska w przestrzeni refleksywnej jest różniczkowalna prawie wszędzie. -/
+/-- A Lipschitz curve in a reflexive space is differentiable almost everywhere. -/
 theorem ae_hasDerivAt_of_reflexive [CompleteSpace Z] (h : BanachReflexive Z) {Γ : ℝ → Z}
     {M : ℝ≥0} (hΓ : LipschitzWith M Γ) : ∃ w : ℝ → Z, ∀ᵐ t, HasDerivAt Γ (w t) t := by
   classical
@@ -90,7 +90,7 @@ theorem ae_hasDerivAt_of_reflexive [CompleteSpace Z] (h : BanachReflexive Z) {Γ
     change slope (fun s => f (Γ s)) t (t + ((n : ℝ) + 1)⁻¹) =
       f (((n : ℝ) + 1) • (Γ (t + ((n : ℝ) + 1)⁻¹) - Γ t))
     rw [slope_def_module, add_sub_cancel_left, inv_inv, map_smul, map_sub]
-  -- ośrodkowa domknięta podprzestrzeń zawierająca krzywą i jej słabą pochodną
+  -- A closed separable subspace containing the curve and its weak derivative.
   let E : Submodule ℝ Z := (Submodule.span ℝ (range Γ)).topologicalClosure
   have hEs : IsSeparable (E : Set Z) := by
     have h1 : IsSeparable (Submodule.span ℝ (range Γ) : Set Z) :=
@@ -166,7 +166,7 @@ theorem differenceSpan_univ : differenceSpan (univ : Set Z) = ⊤ := by
   have h := sub_mem_differenceSpan (B := (univ : Set Z)) (mem_univ z) (mem_univ 0)
   rwa [sub_zero] at h
 
-/-- Refleksywna przestrzeń Banacha ma RNP. -/
+/-- Every reflexive Banach space has the RNP. -/
 theorem hasRNP_of_reflexive [CompleteSpace Z] (h : BanachReflexive Z) : HasRNP Z := by
   have h1 : HasRNP (differenceSpan (univ : Set Z)) := by
     refine ((curves_in_convex_set_tfae univ_nonempty isClosed_univ convex_univ).out 1 2).mpr ?_

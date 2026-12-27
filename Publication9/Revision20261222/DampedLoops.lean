@@ -6,9 +6,9 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
-/-! Krok 5 dowodu propozycji 5.2, druga część (Main-2026-12-27.tex, wiersze 794–803):
-mnożnik s(2 + sin log s), s = t(1−t), przenosi punkt bazowy pętli do p i nie tworzy pochodnej
-na końcach przedziału. -/
+/-! Step 5 of Proposition 5.2, second part. The multiplier s(2 +
+sin log s), where s = t(1−t), moves the base point of the loop
+to p while keeping it nondifferentiable at the endpoints. -/
 
 @[expose] public section
 noncomputable section
@@ -16,7 +16,7 @@ open Set Filter Topology
 open scoped NNReal
 namespace Publication9.Revision20261222
 
-/-- Mnożnik s(2 + sin log s). W zerze ma wartość 0. -/
+/-- The multiplier s(2 + sin log s), defined to be zero at zero. -/
 def oscFactor (s : ℝ) : ℝ := s * (2 + Real.sin (Real.log s))
 
 theorem oscFactor_nonneg {s : ℝ} (hs : 0 ≤ s) : 0 ≤ oscFactor s :=
@@ -54,7 +54,7 @@ theorem abs_oscFactor_sub_le {s t : ℝ} (hs : 0 ≤ s) (ht : 0 ≤ t) :
   constructor <;> linarith [Real.neg_one_le_sin (Real.log x), Real.sin_le_one (Real.log x),
     Real.neg_one_le_cos (Real.log x), Real.cos_le_one (Real.log x)]
 
-/-- Punkty t → 0⁺ z zadaną wartością sin log t(1−t). -/
+/-- Points t → 0⁺ with a prescribed value of sin(log(t(1−t))). -/
 theorem exists_sequence_sin_log (c : ℝ) : ∃ t : ℕ → ℝ,
     Tendsto t atTop (𝓝[Icc (0 : ℝ) 1 \ {0}] 0) ∧
       ∀ᶠ n in atTop, Real.sin (Real.log (t n * (1 - t n))) = Real.sin c := by
@@ -91,13 +91,13 @@ theorem exists_sequence_sin_log (c : ℝ) : ∃ t : ℕ → ℝ,
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Pętla p + αs(2 + sin log s)(γ(t) − p), s = t(1−t). -/
+/-- The loop p + αs(2 + sin log s)(γ(t) − p), where s = t(1−t). -/
 def dampedLoop (p : X) (α : ℝ) (γ : ℝ → X) (t : ℝ) : X :=
   p + (α * oscFactor (t * (1 - t))) • (γ t - p)
 
 variable {p : X} {α : ℝ} {γ : ℝ → X}
 
-/-- Brak pochodnej prawostronnej w zerze. -/
+/-- There is no right derivative at zero. -/
 theorem not_differentiable_dampedLoop_zero (hα : 0 < α) (hγ : ContinuousWithinAt γ (Icc 0 1) 0)
     (hp : γ 0 ≠ p) : ¬ DifferentiableWithinAt ℝ (dampedLoop p α γ) (Icc 0 1) 0 := by
   intro hd
@@ -131,7 +131,7 @@ theorem not_differentiable_dampedLoop_zero (hα : 0 < α) (hγ : ContinuousWithi
   · exact absurd h4 (by positivity)
   · exact hp (sub_eq_zero.mp h4)
 
-/-- Brak pochodnej w całym [0,1], z pochodnymi jednostronnymi na końcach. -/
+/-- There is no derivative anywhere on [0,1], even one-sidedly at the endpoints. -/
 theorem not_differentiable_dampedLoop (hα : 0 < α) (hc : ContinuousOn γ (Icc 0 1))
     (hp0 : γ 0 ≠ p) (hp1 : γ 1 ≠ p)
     (hγ : ∀ t ∈ Icc (0 : ℝ) 1, ¬ DifferentiableWithinAt ℝ γ (Icc 0 1) t) :
@@ -172,7 +172,7 @@ theorem not_differentiable_dampedLoop (hα : 0 < α) (hc : ContinuousOn γ (Icc 
     filter_upwards [Ioo_mem_nhds h0 h1] with u hu
     rw [dampedLoop, add_sub_cancel_left, inv_smul_smul₀ (hs u hu).ne', add_sub_cancel]
 
-/-- Oszacowanie stałej Lipschitza. -/
+/-- A bound on the Lipschitz constant. -/
 theorem lipschitzOnWith_dampedLoop {B : ℝ} (hα : 0 ≤ α) (hB : ∀ t ∈ Icc (0 : ℝ) 1, ‖γ t - p‖ ≤ B)
     (hsmall : α * (4 * B + 1) ≤ 1) (hγ : LipschitzOnWith 1 γ (Icc 0 1)) :
     LipschitzOnWith 1 (dampedLoop p α γ) (Icc 0 1) := by

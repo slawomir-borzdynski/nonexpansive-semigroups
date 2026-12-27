@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.FlatProfileSeed
 public import Publication9.Revision20261222.AffineLowerBound
 
-/-! Lemat 4.2, wiersze 380–391 w Main-2026-12-22.tex. -/
+/-! The inductive step for flat profiles in Lemma 4.2. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
   {B H : Set X} {ω : Ultrafilter B} {r t : ℝ} {q : X}
   {P : Submodule ℝ X → Prop}
 
-/-- Homotetia o środku q i skali 1/(1+t). -/
+/-- The homothety with center q and ratio 1/(1+t). -/
 def profilePoint (q : X) (t : ℝ) (a : X) : X := (1+t)⁻¹ • (a + t • q)
 
 theorem profilePoint_mem (hc : Convex ℝ B) (hq : q ∈ B) (ht : 0 < t)
@@ -125,7 +125,7 @@ theorem compact_convexHull_insert (hn : H.Nonempty) (hk : IsCompact H) (hv : Con
   rw [he]
   exact (hk.prod isCompact_Icc).image hf
 
-/-- Wszystkie własności H₀ przechodzą na następną otoczkę. -/
+/-- All properties of H₀ pass to the next hull. -/
 theorem FlatProfileSeed.enlarge (hP : IsSubspaceProperty P)
     (h : FlatProfileSeed P B r H) (hc : Convex ℝ B)
     {x : X} (hx : x ∈ B) (hd : ∀ y ∈ H, dist x y < r) :

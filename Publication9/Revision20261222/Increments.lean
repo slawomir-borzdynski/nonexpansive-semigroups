@@ -5,8 +5,8 @@ public import Publication9.Revision20261222.StarDifferenceSpan
 import Publication9.Revision20261222.AffineLowerBound
 import Publication9.UltrafilterDistanceProfiles
 
-/-! Definicja 3.2, własności przyrostów i (3.6)
-(Main-2026-12-22.tex, wiersze 203–228). -/
+/-! Definition 3.2, properties
+of increments and (3.6). -/
 
 @[expose] public section
 noncomputable section
@@ -17,7 +17,7 @@ variable {S X E Y : Type} [Monoid S] [NormedAddCommGroup X] {C : Set X}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {T : NonexpansiveAction S C} {A : S → Set X} {L : S → Set (Ultrafilter C)}
 
-/-- Dane jednej reprezentacji (3.4). K jest wspólny dla wszystkich parametrów a. -/
+/-- The data of a representation (3.4). The same K works for all parameters a. -/
 structure IncrementRepresentation (L : S → Set (Ultrafilter C)) (Q : C → E) where
   ω : Ultrafilter C
   mem : ω ∈ L 1
@@ -29,12 +29,12 @@ structure IncrementRepresentation (L : S → Set (Ultrafilter C)) (Q : C → E) 
   zero : ∀ a, F a a = 0
   limit : ∀ x, WeakTendsto (fun a => F a x) (ω : Filter C) (Q x)
 
-/-- Warunek (3.5) zawiera istnienie granicy. -/
+/-- Condition (3.5) includes existence of the limit. -/
 def Escapes (L : S → Set (Ultrafilter C)) (s : S) (Q : C → E) : Prop :=
   ∀ ν ∈ L s, ∀ z : E, ∃ R ≥ relativeChebyshevRadius C,
     Tendsto (fun b => ‖Q b - z‖) (ν : Filter C) (𝓝 R)
 
-/-- Rodzina z definicji 3.2. Przy zastosowaniu do U bierzemy E = V(B). -/
+/-- The family in Definition 3.2. For the application to U, take E = V(B). -/
 def increments (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (L : S → Set (Ultrafilter C)) (s : S) : Set (C → E) :=
   {Q | Nonempty (IncrementRepresentation L Q) ∧ Escapes L s Q}
@@ -64,7 +64,7 @@ theorem norm_le (hL : ProfileFamily T A L) (x : C) : ‖Q x‖ ≤ relativeCheby
   rw [D.zero, sub_zero, norm_sub_rev (x : X)] at hax
   exact hax.trans (le_of_lt ha)
 
-/-- Podnosimy parametr ω do składowej L t, zachowując ten sam zbiór K. -/
+/-- Lift the parameter ω to the component L t while keeping the same set K. -/
 theorem comp (hL : ProfileFamily T A L) (t : S) :
     Nonempty (IncrementRepresentation L (Q ∘ onDomain T t)) := by
   have hw := D.mem
@@ -82,7 +82,7 @@ theorem comp (hL : ProfileFamily T A L) (t : S) :
 
 end IncrementRepresentation
 
-/-- Druga część (3.6) dla dowolnej przestrzeni wartości przyrostów. -/
+/-- The second part of (3.6) for an arbitrary target space of the increments. -/
 theorem increments_action (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hL : ProfileFamily T A L) (s t : S) :
     increments E L t ∪ (fun Q => Q ∘ onDomain T t) '' increments E L s ⊆
@@ -95,12 +95,12 @@ theorem increments_action (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
   rw [liftAction, Ultrafilter.coe_map, Tendsto, Filter.map_map] at ht
   exact ⟨R, hR, ht⟩
 
-/-- Różnica w przestrzeni V(B), przeskalowana przez odwrotność k. -/
+/-- A difference in V(B) scaled by the reciprocal of k. -/
 def scaledDifference {B : Set Y} (k : ℝ) (x y : B) : differenceSpan B :=
   ⟨k⁻¹ • ((x : Y) - y), (differenceSpan B).smul_mem _ (sub_mem_differenceSpan x.2 y.2)⟩
 
-/-- Jeden słabo zwarty zbiór wszystkich przeskalowanych różnic i przejście
-do granicy w drugim argumencie wewnątrz V(B). -/
+/-- A single weakly compact set contains all rescaled differences.
+Take the limit in the second argument within V(B). -/
 theorem scaledDifference_limits {B : Set Y} (hw : WeaklyCompact B) (k : ℝ)
     {ι : Type} (u : ι → B) {l : Filter ι} {p : B}
     (hu : WeakTendsto (fun i => (u i : Y)) l (p : Y)) :
@@ -108,7 +108,7 @@ theorem scaledDifference_limits {B : Set Y} (hw : WeaklyCompact B) (k : ℝ)
       (∀ x y : B, scaledDifference k x y ∈ K) ∧
       ∀ x : B, WeakTendsto (fun i => scaledDifference k x (u i)) l
         (scaledDifference k x p) := by
-  -- W nosi topologię słabą. Oba argumenty różnicy zmieniają się w W.
+  -- W carries the weak topology. Both arguments of the difference vary in W.
   let W := toWeakSpace ℝ Y '' B
   let : CompactSpace W := isCompact_iff_compactSpace.mp (show IsCompact W from hw)
   let w (x : B) : W := ⟨toWeakSpace ℝ Y x, x, x.property, rfl⟩
@@ -151,12 +151,12 @@ theorem add_mem_closure_affineSpan {B : Set Y} {p z : Y}
 
 variable {d : S} {k : ℝ} {U : C → Y}
 
-/-- Odwzorowanie U z przeciwdziedziną ograniczoną do B. -/
+/-- The map U with codomain restricted to B. -/
 def inImageHull (U : C → Y) (x : C) : imageHull U :=
   ⟨U x, subset_closure (subset_convexHull ℝ _ (mem_range_self x))⟩
 
 omit [Monoid S] in
-/-- Warunek ucieczki dla każdego środka p w B. -/
+/-- The escape condition for every center p in B. -/
 theorem HasImageProfile.escapes (hU : HasImageProfile L d k U) (p : imageHull U) :
     Escapes L d (fun x => scaledDifference k (inImageHull U x) p) := by
   intro ν hν z
@@ -181,7 +181,7 @@ theorem HasImageProfile.escapes (hU : HasImageProfile L d k U) (p : imageHull U)
       rw [← sub_sub, ← Real.norm_of_nonneg (inv_nonneg.mpr hU.pos.le), ← norm_smul,
         smul_sub, inv_smul_smul₀ hU.pos.ne']
 
-/-- Pierwsza część (3.6). -/
+/-- The first part of (3.6). -/
 theorem increments_nonempty (hL : ProfileFamily T A L) (hU : HasImageProfile L d k U) :
     (increments (differenceSpan (imageHull U)) L d).Nonempty := by
   obtain ⟨ω, hω⟩ := hL.nonempty 1

@@ -4,7 +4,7 @@ public import Publication9.Revision20261222.AbsoluteMonotone
 public import Publication9.Revision20261222.DiametralSequences
 public import Publication9.Revision20261222.ImageProfiles
 
-/-! Propozycja 4.9, wiersze 524–525 w Main-2026-12-22.tex. -/
+/-! Coordinates of diametral sequences in Proposition 4.9. -/
 
 @[expose] public section
 noncomputable section

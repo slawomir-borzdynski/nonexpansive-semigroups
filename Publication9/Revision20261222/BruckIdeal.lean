@@ -2,8 +2,8 @@ module
 
 public import Publication9.BruckRetraction
 
-/-! Twierdzenie 4.3, wiersze 421–424 w Main-2026-12-22.tex.
-Konstrukcja według Brucka (1974, s. 66). -/
+/-! The construction in Theorem 4.3
+follows Bruck (1974, p. 66). -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ open Publication9.Bruck
 variable {X S : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [Semigroup S]
     {C : Set X} {T : NonexpansiveAction S C} {R Q : Map C}
 
-/-- Zachowywanie zbiorów niezmienniczych wymusza ustalanie punktów stałych. -/
+/-- A map preserving the invariant sets must fix every common fixed point. -/
 theorem family_iff : R ∈ Family T ↔
     (∀ x, value R x ∈ C) ∧
     (∀ x y, ‖value R x - value R y‖ ≤ ‖(x : X) - y‖) ∧
@@ -31,7 +31,7 @@ theorem family_iff : R ∈ Family T ↔
   exact hp _ (singleton_subset_iff.mpr x.property) isClosed_singleton
     (convex_singleton _) hi x (mem_singleton _)
 
-/-- Lewy ideał główny 𝒫R. -/
+/-- The principal left ideal 𝒫R. -/
 def principal (hR : R ∈ Family T) : Set (Map C) :=
   (fun f => comp f R hR) '' Family T
 
@@ -61,8 +61,8 @@ structure MinimalIdeal (T : NonexpansiveAction S C) (J : Set (Map C)) : Prop whe
   subset : J ⊆ Family T
   eq : ∀ R (hR : R ∈ J), principal (subset hR) = J
 
-/-- Wystarczy zminimalizować ideał główny. Zwartość dotyczy topologii
-punktowej słabej zbieżności, a ciągłość jest potrzebna tylko dla f ↦ fR. -/
+/-- It suffices to minimize the principal left ideal. Compactness is for
+pointwise weak convergence. Only the map f ↦ fR needs to be continuous. -/
 theorem exists_minimalIdeal (T : NonexpansiveAction S C) (hw : WeaklyCompact C) :
     ∃ J, MinimalIdeal T J := by
   let rel (Q R : Map C) := ∀ hR : R ∈ Family T, Q ∈ principal hR

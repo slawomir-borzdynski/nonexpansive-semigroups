@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.ProductFactors
 public import Publication9.Revision20261222.RetractFactor
 
-/-! Uwagi 4.5 i 4.6 dla twierdzenia 4.3 z różnymi czynnikami B₁, …, Bₘ.
-Odpowiada redakcji Main.tex z 25 XII 2026, późniejszej niż migawka Main-2026-12-22.tex.
-Wersje dla potęgi jednego zbioru są w RetractFactor. -/
+/-! Remarks 4.5 and 4.6 for Theorem 4.3 with distinct factors
+B₁, …, Bₘ. This formulation first appeared in the 25 December
+2026 draft. RetractFactor treats powers of a single set. -/
 
 @[expose] public section
 noncomputable section
@@ -33,7 +33,7 @@ variable [Nonempty S] [CompleteSpace X] {ι : Type} [Countable ι]
     {Y : ∀ i, κ i → Type} [∀ i j, NormedAddCommGroup (Y i j)] [∀ i j, NormedSpace ℝ (Y i j)]
     [∀ i j, CompleteSpace (Y i j)] {B : ∀ i j, Set (Y i j)}
 
-/-- Uwaga 4.5 dla różnych czynników. Zbiór D nie musi być wypukły ani słabo zwarty. -/
+/-- Remark 4.5 with distinct factors. D need not be convex or weakly compact. -/
 theorem product_factor_retraction_on_retract (T : NonexpansiveAction S D)
     (hR : IsRetraction C D R) (hLR : LeftReversible S)
     (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
@@ -52,7 +52,7 @@ theorem product_factor_retraction_on_retract (T : NonexpansiveAction S D)
   rw [T.commonFixed_retractLift hR] at hf
   exact ⟨hf, P, retractConclusion_of_lift hR hp hv⟩
 
-/-- Uwaga 4.6 dla różnych czynników. Obie tożsamości obowiązują na całym C. -/
+/-- Remark 4.6 with distinct factors. Both identities hold on all of C. -/
 theorem rightAmenable_product_factor_retraction (T : NonexpansiveAction S D)
     (hR : IsRetraction C D R) (hLR : LeftReversible S) (hr : RightAmenable S)
     (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)

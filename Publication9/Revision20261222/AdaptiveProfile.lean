@@ -4,7 +4,7 @@ public import Publication9.Revision20261222.FlatProfileChain
 public import Publication9.Revision20261222.AdaptiveSelection
 public import Publication9.GoebelKarlovitz
 
-/-! Lemat 4.2, wiersze 395–399 w Main-2026-12-22.tex. -/
+/-! Adaptive choice of a flat profile in Lemma 4.2. -/
 
 @[expose] public section
 noncomputable section
@@ -35,7 +35,7 @@ theorem FlatProfileSeed.farthest (hP : IsSubspaceProperty P)
     (Submodule.topologicalClosure_minimal _ (Submodule.span_le.mpr hs)
       Y.isClosed_of_finiteDimensional) (hP.finiteDimensional Y)
 
-/-- Stan po n wyborach zależy tylko od listy pierwszych n wybranych punktów. -/
+/-- The state after n choices depends only on the list of the first n points chosen. -/
 theorem adaptive_path (hb : WeaklyCompact B)
     (hu : WeakTendsto (fun a : B => (a : X)) (ω : Filter B) u)
     {P : Type} (p₀ : P) (R : P → B → P → Prop)
@@ -63,7 +63,7 @@ private structure ProfileState (P : Submodule ℝ X → Prop) (B K : Set X) (r :
   Y : Submodule ℝ X
   finite : FiniteDimensional ℝ Y
 
-/-- H n i Y n opisują stan przed dołączeniem punktu x n. -/
+/-- H n and Y n describe the state before adjoining x n. -/
 structure AdaptiveProfile (P : Submodule ℝ X → Prop) (B K : Set X) (r : ℝ) (u : X) where
   a : ℕ → B
   H : ℕ → Set X

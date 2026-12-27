@@ -4,8 +4,8 @@ public import Publication9.Revision20261222.RNPPermanence
 public import Publication9.Revision20261222.SubspaceSum
 public import Mathlib.MeasureTheory.VectorMeasure.WithDensityVec
 
-/-! Stabilność RNP dla sum względem jednostajnie wypukłej normy absolutnej,
-wiersze 537–541 w Main-2026-12-22.tex. -/
+/-! Stability of the RNP under sums with respect
+to a uniformly convex absolute norm. -/
 
 @[expose] public section
 noncomputable section
@@ -13,9 +13,9 @@ open Set Filter Topology TopologicalSpace MeasureTheory
 open scoped ENNReal
 namespace Publication9.Revision20261222
 
-/-! ### Zbieżność zgodnych obcięć -/
+/-! ### Convergence of consistent truncations -/
 
-/-- Zgodne obcięcia o ograniczonych normach tworzą ciąg Cauchy'ego. -/
+/-- Consistent truncations with bounded norms form a Cauchy sequence. -/
 theorem ProjectionNorms.cauchySeq {κ X G : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [UniformConvexSpace G]
     {P : κ → X →L[ℝ] X} {v : X → G} {Q : κ → G →L[ℝ] G} (h : ProjectionNorms P v Q)
@@ -29,9 +29,9 @@ theorem ProjectionNorms.cauchySeq {κ X G : Type} [NormedAddCommGroup X] [Normed
   have hl := ht (k n) (y m) (hu m) (by rwa [hy n m hm])
   rwa [hy n m hm, ← dist_eq_norm] at hl
 
-/-! ### Całka normy gęstości -/
+/-! ### Integral of the norm of the density -/
 
-/-- Gęstość obrazu miary przy kontrakcji ma całkę normy co najwyżej równą wariacji miary. -/
+/-- For the image of a measure under a contraction, the integral of the norm of the density is bounded by the variation of the original measure. -/
 theorem lintegral_eNorm_le_variation {Ω X Y : Type} [MeasurableSpace Ω]
     [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     [CompleteSpace Y] {μ : Measure Ω} {ν : VectorMeasure Ω X} {f : Ω → Y}
@@ -70,7 +70,7 @@ theorem cut_sum {s t : Finset ι} (h : s ⊆ t) (x : ∀ i, E i) :
     p.cut s (∑ j ∈ t, p.put j (x j)) = ∑ j ∈ s, p.put j (x j) :=
   Finset.sum_congr rfl fun i hi => by rw [p.coord_sum_mem (h hi)]
 
-/-- Wektor o wartościach współrzędnych w przestrzeni z sumy ma przeliczalny nośnik. -/
+/-- Every vector in the sum has countable support. -/
 theorem countable_support (x : X) : {i | p.coord i x ≠ 0}.Countable := by
   apply (p.expansion x).summable.countable_support.mono
   intro i hi
@@ -91,7 +91,7 @@ namespace AbsoluteSum
 
 variable [UniformConvexSpace G] [CompleteSpace X]
 
-/-- Przypadek przeliczalny: skończone zbiory s n wyczerpują wszystkie niezerowe współrzędne. -/
+/-- The countable case. The finite sets s n exhaust the nonzero coordinates. -/
 theorem hasRNP_of_exhaustion (h : AbsoluteSum p g v) (hr : ∀ i, HasRNP (E i))
     [∀ i, CompleteSpace (E i)] {s : ℕ → Finset ι} (hs : Monotone s)
     (hex : ∀ i, (∃ n, i ∈ s n) ∨ ∀ x : X, p.coord i x = 0) : HasRNP X := by
@@ -116,7 +116,7 @@ theorem hasRNP_of_exhaustion (h : AbsoluteSum p g v) (hr : ∀ i, HasRNP (E i))
     change ‖F n ω‖ₑ ≤ ‖F m ω‖ₑ
     rw [← hcut ω n m hnm]
     exact eNorm_le_iff_norm_le.mpr (h.projectionNorms.norm_le _ _)
-  -- Całki norm obcięć są wspólnie ograniczone przez wariację ν.
+  -- The variation of ν bounds the integrals of the norms of all truncations.
   have hsup : ∫⁻ ω, ⨆ n, ‖F n ω‖ₑ ∂μ < ∞ := by
     rw [lintegral_iSup' (fun n => (hF n).aestronglyMeasurable.eNorm)
       (Eventually.of_forall hmono)]
@@ -163,12 +163,12 @@ theorem hasRNP_of_countable (h : AbsoluteSum p g v) (hr : ∀ i, HasRNP (E i))
     exact Or.inl ⟨n + 1, Finset.mem_image_of_mem e (Finset.self_mem_range_succ n)⟩
   · exact Or.inr (h0 i hi)
 
-/-- Suma przestrzeni z RNP względem jednostajnie wypukłej normy absolutnej ma RNP. -/
+/-- A sum of spaces with the RNP under a uniformly convex absolute norm has the RNP. -/
 theorem hasRNP (h : AbsoluteSum p g v) (hr : ∀ i, HasRNP (E i))
     [∀ i, CompleteSpace (E i)] : HasRNP X := by
   by_contra hX
   obtain ⟨S, hS, hfail⟩ := exists_countable_not_hasRNP hX
-  -- Podprzestrzeń z sumy zawierająca S ma tylko przeliczalnie wiele niezerowych współrzędnych.
+  -- The subspace of the sum containing S uses only countably many coordinates.
   let V (i : ι) := (Submodule.span ℝ (p.coord i '' S)).topologicalClosure
   have hVc (i : ι) : IsClosed (V i : Set (E i)) := Submodule.isClosed_topologicalClosure _
   have (i : ι) : CompleteSpace (V i) := (hVc i).completeSpace_coe

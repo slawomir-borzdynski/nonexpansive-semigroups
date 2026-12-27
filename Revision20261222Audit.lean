@@ -3,28 +3,28 @@ module
 import Publication9.Revision20261222
 import Lean.Util.CollectAxioms
 
-/-! Sprawdzenie 2.1, definicji 2.2, kryteriów po niej, lematu 2.3
-z następującą po nim lokalizacją na ciągu oraz 3.1 wraz z wyborem A, sumą L
-i profilem obrazu (3.3), definicji 3.2, (3.6) oraz lematów 3.3–3.4
-i lematu 3.5 oraz definicji 4.1, lematu 4.2, twierdzenia 4.3, wniosku 4.4,
-uwag 4.5–4.6 i argumentu od normy AUS oraz przykładu c₀ z propozycji 4.7
-oraz lematu 4.8 i wiersza 513 oraz wierszy 516–518 i 523–528 propozycji 4.9 z Main-2026-12-22.tex
-oraz trwałości RNP i lematu 4.2 dla NS_RNP z wiersza 537
-oraz stabilności RNP dla sum względem G i propozycji 4.9 dla NS_RNP z wierszy 537–541
-oraz przykładu 4.10 z wierszy 547–569
-i przykładu 4.11 z wierszy 572–611.
-Oraz sum ℓ_p z wierszy 36 i 497 i krótkich wniosków z wierszy 31–37, 49–51, 81 i 103.
-Oraz krzywej w H₀ z akapitu po przykładzie 4.11, dodanego do Main.tex po tej migawce.
-Oraz uwag 4.5–4.6 i braku skończonego pokrycia w 4.11 dla różnych czynników
-i zbioru H w c₀ z redakcji z 25 XII 2026.
-R115 obejmuje też uogólniony lemat Goebla–Karlovitza, jego wersję dla
-ciągów przybliżonych punktów stałych i przypadek jednego odwzorowania.
-Z katalogu projektu uruchomić ./scripts/lean.sh lake env lean Revision20261222Audit.lean.
--/
+/-! Audit of the formalization accompanying the paper on nonexpansive
+semigroups. The checks cover Lemma 2.1, Definition 2.2, its
+criteria, Lemma 2.3 and localization to a sequence. Section 3
+includes the generalized Goebel–Karlovitz lemma, the choice of
+A, the union L, the image profile (3.3), Definition 3.2, both
+parts of (3.6) and Lemmas 3.3–3.5. We also check approximate
+fixed point sequences and the classical single-map case. For
+Section 4 we test Definition 4.1, Lemma 4.2, Theorem 4.3, Corollary
+4.4 and Remarks 4.5–4.6, including products of distinct factors.
+The checks for Proposition 4.7 include the AUS argument and c₀.
+We cover Lemma 4.8, Proposition 4.9, ℓ_p-sums, permanence of
+the RNP and the variants of Lemma 4.2 and Proposition 4.9 for
+NS_RNP. Further checks cover Examples 4.10 and 4.11, the simplex
+in c₀, the curve in H₀ and the obstruction to finite covers.
+The final audit checks the named declarations, including the
+later results on absolute norms and Lipschitz curves, and the
+axioms of every loaded project declaration. From the Lean
+project root run lake env lean Revision20261222Audit.lean. -/
 open Set Filter Topology
 namespace Publication9.Revision20261222
 
--- Rodzina funkcji z topologią zbieżności punktowej.
+-- A family of functions with the topology of pointwise convergence.
 example {V : Type} [AddCommGroup V] [Module ℝ V]
     {K : Set V} (hne : K.Nonempty) (F : Set (V → ℝ)) (hF : IsCompact F)
     (hc : ∀ f ∈ F, ConvexOn ℝ K f) (r : ℝ)
@@ -34,7 +34,7 @@ example {V : Type} [AddCommGroup V] [Module ℝ V]
     (fun p _ => (continuous_apply p).continuousOn) hc
     (fun f hf p hp => (hm p hp).2 ⟨f, hf, rfl⟩) (fun p hp => (hm p hp).1)
 
--- W 2.1(b) przestrzeń jest czysto algebraiczna.
+-- The space in Lemma 2.1(b) is purely algebraic.
 example {V : Type} [AddCommGroup V] [Module ℝ V] {K : Set V} (hK : Convex ℝ K)
     {φ : V → ℝ} {c : ℝ} (hφ : ConvexOn ℝ (affineSpan ℝ K : Set V) φ)
     (hc : ∀ x ∈ K, φ x = c) : ∀ y ∈ affineSpan ℝ K, c ≤ φ y :=
@@ -42,15 +42,15 @@ example {V : Type} [AddCommGroup V] [Module ℝ V] {K : Set V} (hK : Convex ℝ 
 
 variable {S X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {C : Set X}
 
--- Zastosowanie do funkcji wypukłej i ciągłej w całej przestrzeni.
+-- Apply the result to a function convex and continuous on the whole space.
 example (hC : Convex ℝ C) {φ : X → ℝ} {c : ℝ} (hφ : ConvexOn ℝ univ φ)
     (hc : ∀ x ∈ C, φ x = c) (hcont : Continuous φ) :
     ∀ y ∈ closure (affineSpan ℝ C : Set X), c ≤ φ y :=
   fun _ hy => le_on_closure_affineSpan_of_constant hC
     (hφ.subset (subset_univ _) (affineSpan ℝ C).convex) hc hcont.continuousOn hy
 
--- Lemat 3.1 dla sieci po dowolnym niepustym zbiorze skierowanym.
--- Rodzina L jest ustalona przed wyborem indeksów i odwzorowań.
+-- Lemma 3.1 for nets indexed by any nonempty directed set.
+-- Fix the family L before choosing the index set and maps.
 example [Monoid S] {I : Type} [Nonempty I] {b : S → I → I}
     (hLR : LeftReversible S) (hb1 : ∀ i, b 1 i = i)
     (hbmul : ∀ s t i, b (s * t) i = b s (b t i))
@@ -68,8 +68,8 @@ example [Monoid S] {I : Type} [Nonempty I] {b : S → I → I}
   obtain ⟨⟨L, hsub, hL⟩, h⟩ := generalized_goebel_karlovitz hLR hb1 hbmul hne hw hc hmin hn hA
   exact ⟨L, hsub, hL, (h L hL).1, fun J _ _ _ => (h L hL).2 J atTop⟩
 
--- Działanie przez przesunięcia daje wariant ciągowy. Równość obrazów
--- dotyczy składowych L (s * t), bez zakładania niezmienniczości L 1.
+-- The shift action gives the sequential version. Equality of images
+-- concerns the components L (s * t) and requires no invariance of L 1.
 example [Monoid S] (hLR : LeftReversible S)
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (T : NonexpansiveAction S C) (hmin : MinimalInvariant T)
@@ -84,8 +84,8 @@ example [Monoid S] (hLR : LeftReversible S)
     (fun s t n => T.mul_apply s t _ (hu n))).2 w hw' p hp
   simpa only [sequenceDistance, dist_eq_norm, norm_sub_rev] using ht
 
--- Pełne kwantyfikatory 3.1 dla półgrupy po dołączeniu jedynki.
--- Warunki na A nie wymagają domkniętości, wypukłości ani minimalności.
+-- All quantifiers of Lemma 3.1 for a semigroup after adjoining an identity.
+-- The conditions on A require no closedness, convexity or minimality.
 example [Semigroup S] (hLR : LeftReversible S)
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (T : NonexpansiveAction S C) (hmin : MinimalInvariant T)
@@ -103,7 +103,7 @@ example [Semigroup S] (hLR : LeftReversible S)
     (minimal_adjoinIdentity hmin) (fun _ _ => rfl) A hn ⟨hsub, hmaps⟩
   exact ⟨hex, fun L _ hL => h L hL⟩
 
--- Po dołączeniu jedynki wybieramy A, po czym bierzemy sumę dla tego samego A.
+-- After adjoining an identity choose A and form the union for this same A.
 example [Semigroup S] (hLR : LeftReversible S)
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (T : NonexpansiveAction S C) (hmin : MinimalInvariant T) :
@@ -120,7 +120,7 @@ example [Semigroup S] (hLR : LeftReversible S)
     (minimal_adjoinIdentity hmin) (fun _ _ => rfl) hA.prop
   exact ⟨A, hA, hL.nonempty, hL.support, hL.subset, hL.image_eq, hL.profile 1⟩
 
--- Oszacowanie w innej przestrzeni docelowej oraz pełne (3.3) dla T_d h.
+-- The estimate in a different target space and the full equality (3.3) for T_d h.
 section
 variable [Monoid S] {T : NonexpansiveAction S C} {A : S → Set X}
     {L : S → Set (Ultrafilter C)} {d : S} {k : ℝ}
@@ -153,7 +153,7 @@ example (hL : ProfileFamily T A L) (hw : WeaklyCompact C) (hc : Convex ℝ C)
 
 end
 
--- Definicja 3.2 i obie części (3.6) w przestrzeni różnic obrazu.
+-- Definition 3.2 and both parts of (3.6) in the difference space of the image.
 section
 variable [Monoid S] {T : NonexpansiveAction S C} {A : S → Set X}
     {L : S → Set (Ultrafilter C)}
@@ -173,8 +173,8 @@ example {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (𝒬 d).Nonempty ∧ ∀ s t, 𝒬 t ∪ (fun Q => Q ∘ onDomain T t) '' 𝒬 s ⊆ 𝒬 (s * t) :=
   ⟨increments_nonempty hL hU, increments_action _ hL⟩
 
--- Wszystkie części 3.3 dla jednego wyboru rodziny Qᵢ. Porównujemy także
--- kombinacje różnej długości, bez założenia zgodności punktów xᵢ.
+-- All parts of Lemma 3.3 use one choice of Qᵢ. We also compare
+-- combinations of different lengths without requiring agreement of the points xᵢ.
 open IncrementRepresentation in
 example {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hL : ProfileFamily T A L) (hw : WeaklyCompact C) (hc : Convex ℝ C)
@@ -194,7 +194,7 @@ example {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 end
 
--- R46–R48 w jednym zastosowaniu, od półgrupy do przyrostu dla T_d h.
+-- Combine the steps from the semigroup to the increment for T_d h.
 example [Semigroup S] (hLR : LeftReversible S) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (T : NonexpansiveAction S C) (hmin : MinimalInvariant T) (c : C)
     {k : ℝ} (hk : 0 < k) (hk1 : k ≤ 1) (d : WithOne S) :
@@ -214,7 +214,7 @@ example [Semigroup S] (hLR : LeftReversible S) (hw : WeaklyCompact C) (hc : Conv
   obtain ⟨D⟩ := hQ.1
   exact ⟨A, hA, Q, hQ, D.norm_le hL, hQ.2⟩
 
--- Definicja 2.2 z rozpisanym przekrojem, wspólnym N i ścisłą nierównością.
+-- Definition 2.2 with an explicit slice, a common N and a strict inequality.
 example [CompleteSpace X] (h : HasRNP X) (D : Set X) (hne : D.Nonempty)
     (hb : Bornology.IsBounded D) (ε : ℝ) (he : 0 < ε) :
     ∃ (f : StrongDual ℝ X) (a : ℝ), {x ∈ D | a < f x}.Nonempty ∧
@@ -224,7 +224,7 @@ example [CompleteSpace X] (h : HasRNP X) (D : Set X) (hne : D.Nonempty)
   obtain ⟨_, ⟨hn, f, a, rfl⟩, N, hN, ht⟩ := hasStar_of_rnp h D hne hb ε he
   exact ⟨f, a, hn, N, hN, ht⟩
 
--- Wysokość zero. Korzeń jest zarazem liściem.
+-- At height zero the root is also a leaf.
 example (D L : Set X) (δ : ℝ) (x : X) : HasTree D L δ 0 x ↔ x ∈ D ∩ L := by
   constructor
   · intro h
@@ -232,8 +232,8 @@ example (D L : Set X) (δ : ℝ) (x : X) : HasTree D L δ 0 x ↔ x ∈ D ∩ L 
     exact ⟨ht.mem [] le_rfl, hl [] rfl⟩
   · exact fun h => .leaf h.1 h.2
 
--- Najpierw dane są tylko ograniczenia na liście. Domknięcie, przycinanie
--- i obraz liniowy zachowują wysokość oraz odpowiedni warunek na liście.
+-- Initially we constrain only the leaves. Closure, pruning and linear images
+-- preserve the height and the corresponding condition on the leaves.
 example {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {D L V : Set X} {δ : ℝ} {n : ℕ} {x : X}
     (h : HasTree univ L δ n x) (hD : IsClosed (toWeakSpace ℝ X '' D))
@@ -243,26 +243,26 @@ example {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     Subset.rfl le_rfl
   exact ⟨hd.root_mem, (hd.prune ho hx).map f⟩
 
--- Wersja rekurencyjna wyklucza również równość z ε na wszystkich liściach.
+-- The recursive version also rules out equality with ε at every leaf.
 example (h : HasStar X) (D : Set X) (hne : D.Nonempty) (hb : Bornology.IsBounded D)
     (ε : ℝ) (he : 0 < ε) :
     ∃ A, IsSlice D A ∧ ∃ N : ℕ, 1 ≤ N ∧ ∀ n : ℕ, N ≤ n →
       ∀ x : X, ¬ HasTree A {y | ε ≤ ‖y - x‖} (1 / (n : ℝ)) n x :=
   hasStarOn_iff_no_far_tree.mp (h D hne hb ε he)
 
--- Redukcja nie nakłada na wyjściowy zbiór ani wypukłości, ani domkniętości.
+-- The reduction allows the original set to be neither convex nor closed.
 example (h : ∀ D : Set X, D.Nonempty → Bornology.IsBounded D → IsClosed D → Convex ℝ D →
     ∀ ε : ℝ, 0 < ε → HasStarOn D ε) (D : Set X) (hn : D.Nonempty)
     (hb : Bornology.IsBounded D) (ε : ℝ) (he : 0 < ε) : HasStarOn D ε :=
   hasStar_of_closed_convex_test h D hn hb ε he
 
--- Hipoteza z akapitu o Slice PCP dla dowolnych niepustych ograniczonych D.
+-- The slice PCP hypothesis for arbitrary nonempty bounded sets D.
 example (h : ∀ D : Set X, D.Nonempty → Bornology.IsBounded D →
     ∀ ε : ℝ, 0 < ε → ∃ A, IsSlice D A ∧ ∀ x ∈ A, ∃ V ∈ 𝓝 (toWeakSpace ℝ X x),
       Metric.diam (D ∩ (toWeakSpace ℝ X) ⁻¹' V) < ε) : HasStar X :=
   hasStar_of_small_weak_neighborhoods (fun D hn hb _ _ => h D hn hb)
 
--- Wniosek o liściu dotyczy oryginalnego indeksowania, także przy dowolnej granicy kroku.
+-- The leaf retains its original index even for an arbitrary step bound.
 example {D : Set X} (hb : Bornology.IsBounded D) {n : ℕ} {δ ε : ℝ}
     {v : List ℕ → X} (ht : IsTree D δ n v)
     {V : Set (WeakSpace ℝ X)} (ho : IsOpen V) (hx : toWeakSpace ℝ X (v []) ∈ V)
@@ -270,7 +270,7 @@ example {D : Set X} (hb : Bornology.IsBounded D) {n : ℕ} {δ ε : ℝ}
     ∃ τ : List ℕ, τ.length = n ∧ ‖v τ - v []‖ < ε :=
   ht.exists_leaf_of_small_weak_nhd Subset.rfl (ho.mem_nhds hx) hd hb
 
--- Początek dowodu 2.3 obejmuje także podprzestrzeń zerową.
+-- The first part of the proof of Lemma 2.3 includes the zero subspace.
 example (hX : HasStar X) (E : Submodule ℝ X) : HasStar E :=
   hX.submodule E
 
@@ -281,7 +281,7 @@ example {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] (e : X ≃L[ℝ] Y
     HasStar X ↔ HasStar Y :=
   hasStar_iff_of_equiv e
 
--- Wystarczy operator z ciągłą lewą odwrotnością, bez założenia surjektywności.
+-- An operator with a continuous left inverse suffices, even without surjectivity.
 example {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (hX : HasStar X) (J : Y →L[ℝ] X) (P : X →L[ℝ] Y)
     (hPJ : ∀ y, P (J y) = y) : HasStar Y := by
@@ -291,13 +291,13 @@ example {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
   rw [hPJ y] at h
   exact h.trans (mul_le_mul_of_nonneg_right (le_add_of_nonneg_left zero_le_one) (norm_nonneg _))
 
--- Dla każdego progu domknięta otoczka korzeni dokładnie odtwarza D.
+-- For each threshold the closed convex hull of the roots recovers D exactly.
 example {ε : ℝ} (hd : IsClosed C) (hc : Convex ℝ C) :
     ¬ HasStarOn C ε ↔ ∀ N : ℕ, 1 ≤ N → closure (convexHull ℝ (farRoots C ε N)) = C := by
   refine ⟨fun h _ hN => closure_convexHull_farRoots hd hc h hN, fun h => ?_⟩
   exact not_hasStarOn_of_farRoots fun N hN => (h N hN).ge
 
--- Świadectwo w podprzestrzeni nie traci nic z pierwotnej tolerancji.
+-- The witness in the subspace retains the original tolerance.
 example {ε : ℝ} (hne : C.Nonempty) (hb : Bornology.IsBounded C)
     (hd : IsClosed C) (hc : Convex ℝ C) (h : ¬ HasStarOn C ε) :
     ∃ E : Submodule ℝ X, IsClosed (E : Set X) ∧ TopologicalSpace.SeparableSpace E ∧
@@ -309,7 +309,7 @@ example : HasStar X ↔ ∀ E : Submodule ℝ X, IsClosed (E : Set X) →
     TopologicalSpace.SeparableSpace E → HasStar E :=
   hasStar_iff_separable
 
--- Druga teza 2.3. Rozwijamy warunek na liście w konkretnym drzewie.
+-- Second assertion of Lemma 2.3 with the leaf condition expanded for a given tree.
 example {ε : ℝ} (hd : IsClosed C) (hc : Convex ℝ C)
     (hε : 0 < ε) (hf : ¬ HasStarOn C ε) (f g : StrongDual ℝ X) (a b : ℝ)
     (hne : (C ∩ {y | a < f y ∧ b < g y}).Nonempty) {N : ℕ} (hN : 1 ≤ N) :
@@ -320,7 +320,7 @@ example {ε : ℝ} (hd : IsClosed C) (hc : Convex ℝ C)
   obtain ⟨v, rfl, hv, hl⟩ := hasTree_iff.mp ht
   exact ⟨n, hn, v, hv, hl⟩
 
--- Produkty z normą maksimum, także dla różnych przestrzeni na współrzędnych.
+-- Products with the maximum norm, allowing different spaces in each coordinate.
 example {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (hX : HasStar X) (hY : HasStar Y) : HasStar (X × Y) :=
   hX.prod hY
@@ -333,7 +333,7 @@ example {ι : Type} [Fintype ι] (E : ι → Type)
 example : HasStar (Fin 0 → X) :=
   hasStar_pi (fun _ : Fin 0 => X) (fun i => Fin.elim0 i)
 
--- Akapit po 2.3. Rozwijamy V(B) i sprawdzamy dowolną dodatnią granicę średnicy.
+-- After Lemma 2.3, expand V(B) and check an arbitrary positive diameter bound.
 open scoped Pointwise in
 example (hn : C.Nonempty) :
     HasStar (Submodule.span ℝ C).topologicalClosure ↔
@@ -347,8 +347,8 @@ example (hn : C.Nonempty) (hc : Convex ℝ C) (h : ¬ HasStar (differenceSpan C)
   obtain ⟨x, hx, ht, hd, hf⟩ := exists_small_sequence_not_hasStar hn hc h hδ
   exact ⟨x, fun n => hx (mem_range_self n), ht, hd, hf⟩
 
--- Lemat 3.4. Długość historii koduje numer kroku, jej zawartość
--- może wpływać na cały zbiór dopuszczalnych kolejnych punktów.
+-- Lemma 3.4. The length of the history encodes the step number. Its contents
+-- may affect the entire set of admissible choices for the next point.
 example (hC : WeaklyCompact C) (ν : Ultrafilter C) {x : X}
     (hx : WeakTendsto (fun c : C => (c : X)) (ν : Filter C) x)
     (H : ℕ → List C → Set C) (hH : ∀ n l, l.length = n → H n l ∈ ν) :
@@ -358,8 +358,8 @@ example (hC : WeaklyCompact C) (ν : Ultrafilter C) {x : X}
     (fun l => hH _ l rfl)
   exact ⟨b, fun n => by simpa only [List.length_map, List.length_range] using hb n, hw⟩
 
--- Lemat 3.5, wiersze 305–307. Testy indeksowane listami, przed działaniem
--- zmieniamy każdy element listy. Podniesienie działa jednocześnie dla wszystkich list.
+-- Lemma 3.5. Lists index the tests. Modify every entry before applying the action.
+-- The lift works simultaneously for every list.
 example [Semigroup S] {I F : Type} {u : S → I → I} {A : S → Set I}
     {U : S → Set (Ultrafilter I)} (hU : MinimalFamily (liftAction u) U)
     (Q : S → List F → Set (Ultrafilter I × Ultrafilter I)) (ρ : S → F → F)
@@ -376,8 +376,8 @@ example [Semigroup S] {I F : Type} {u : S → I → I} {A : S → Set I}
   exact ⟨l ++ k, hd s l _ (fun _ hx => List.mem_append_left _ hx),
     hd s k _ (fun _ hx => List.mem_append_right _ hx)⟩
 
--- R52. Dla n = 0 testy w zbiorze par są już 1-lipschitzowskie.
--- Przed domknięciem dostajemy jeden konkretny zbiór par dla całej listy.
+-- At n = 0 the tests in the set of pairs are already 1-Lipschitz.
+-- Before taking closures, one set of pairs works for the entire list.
 example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : NonexpansiveAction S C} {A : S → Set X} {L : S → Set (Ultrafilter C)}
     (hc : Convex ℝ C) (hw : WeaklyCompact C) (hA : ClosedConvexFamily T A)
@@ -389,7 +389,7 @@ example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   obtain ⟨p, hη, hν, hp⟩ := TreePairTests.nonempty hc hw.isBounded hA hs ht s l
   exact ⟨p.1, hη, p.2, hν, hp⟩
 
--- Po domknięciu wybór η dla danego ν poprzedza wybór listy.
+-- After taking closures, choose η for the given ν before choosing the list.
 example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : NonexpansiveAction S C} {A : S → Set X} {L : S → Set (Ultrafilter C)}
     (hc : Convex ℝ C) (hw : WeaklyCompact C) (hA : ClosedConvexFamily T A)
@@ -402,7 +402,7 @@ example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   obtain ⟨η, hη, hp⟩ := hl s ν hν
   exact ⟨η, hV s hη, hp⟩
 
--- R53. Lewe i prawe strony oszacowań używają tego samego punktu dla całej listy.
+-- Both sides of the estimates use the same point throughout the list.
 example {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {k : ℕ} {L : Set (Ultrafilter C)} (hc : IsCompact L) (hne : L.Nonempty)
     (F G : TreeTest C E k) (hδ : 0 < Metric.diam C) :
@@ -411,7 +411,7 @@ example {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   obtain ⟨ν, hν, h⟩ := exists_treeTest_neighborhood hc hne [F, G] hδ
   exact ⟨ν, hν, h.mono fun _ hy => ⟨hy F (by simp), hy G (by simp)⟩⟩
 
--- Krok 1 lematu 3.5. Jeden ultrafiltr wystarcza dla wszystkich H i całej listy.
+-- Lemma 3.5, Step 1. One ultrafilter suffices for all H and the entire list.
 example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : NonexpansiveAction S C} {A : S → Set X} (hA : ClosedConvexFamily T A)
     (hc : Convex ℝ C) (hb : Bornology.IsBounded C) (hδ : 0 < Metric.diam C)
@@ -422,7 +422,7 @@ example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   obtain ⟨ν, hν, hr⟩ := ht s l
   exact ⟨ν, ⟨M, hM, hm, hν⟩, hr⟩
 
--- Krok 2 lematu 3.5. Sprawdzamy jednocześnie obie skale oraz wniosek po przycięciu.
+-- Lemma 3.5, Step 2. Check both scales and the conclusion after pruning together.
 example (h : HasStar X) {D : Set X} (hn : D.Nonempty) (hb : Bornology.IsBounded D)
     {Δ r : ℝ} (hd : 0 < Δ) (hr : 0 < r) :
     ∃ (g : SliceScore X) (n : ℕ), IsLUB (g '' D) 1 ∧ 1 ≤ n ∧
@@ -431,7 +431,7 @@ example (h : HasStar X) {D : Set X} (hn : D.Nonempty) (hb : Bornology.IsBounded 
     (show 0 < 3 * Δ by positivity) (half_pos hr)
   exact ⟨g, n, hs.normalized, hs.positive, fun _ ht => hs.nonpos ht⟩
 
--- Krok 2 z niepustością dostarczoną przez (3.6).
+-- Step 2 with nonemptiness supplied by (3.6).
 example [Monoid S] {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {T : NonexpansiveAction S C} {A : S → Set X} {L : S → Set (Ultrafilter C)}
     {U : C → Y} {k : ℝ} {d : S} (hU : HasImageProfile L d k U)
@@ -445,7 +445,7 @@ example [Monoid S] {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (increments_nonempty hL hU) hd hr
   exact ⟨g, s, hh⟩
 
--- W wierszu 331 otrzymujemy faktyczną granicę każdego Q, z jednym ν dla wszystkich Q.
+-- Each Q has a limit, with one ν working for every Q.
 example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : NonexpansiveAction S C} {A : S → Set X} (hA : ClosedConvexFamily T A)
     (hc : Convex ℝ C) (hw : WeaklyCompact C) (hd : 0 < Metric.diam C)
@@ -457,7 +457,7 @@ example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   obtain ⟨ν, hν, _, h⟩ := ht.exists_common_ultrafilter hc hw.isBounded hd hr hA le_rfl s
   exact ⟨ν, hν, h⟩
 
--- R58. Jeden zbiór dla każdej historii, jeszcze przed wyborem długości kombinacji.
+-- Choose one set for each history before choosing the length of the combination.
 example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : NonexpansiveAction S C} {A : S → Set X} {L : S → Set (Ultrafilter C)}
     {s : S} {Q : C → E} {g : SliceScore E} {ν : Ultrafilter C}
@@ -467,7 +467,7 @@ example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (l : List C) : D.historySet hc g l ((1/2 : ℝ) ^ (l.length + 2)) ∈ ν :=
   D.historySet_mem hc hb hL he hν l (by positivity)
 
--- Ostatnia nierówność w lemacie 3.5 dotyczy każdego przyrostu składowej s.
+-- The last inequality in Lemma 3.5 holds for every increment of component s.
 example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : NonexpansiveAction S C} {A : S → Set X} {L : S → Set (Ultrafilter C)}
     {s : S} {g : SliceScore E} {ν : Ultrafilter C} {x : C}
@@ -478,7 +478,7 @@ example [Monoid S] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   rintro Q ⟨⟨D⟩, he⟩
   exact D.score_le_at_limit hc hw hL he hν hx
 
--- Lemat 3.5 dla przykładu po (3.3), z wyborem rodziny A.
+-- Lemma 3.5 for the example following (3.3), including the choice of A.
 example [Monoid S] (hLR : LeftReversible S)
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     {T : NonexpansiveAction S C} (hmin : MinimalInvariant T)
@@ -490,18 +490,18 @@ example [Monoid S] (hLR : LeftReversible S)
   exact trees_of_increments hLR hne hw hc hmin h1 hA
     (homothety_image_profile hL hw hc c hk hk1 d).2 hr
 
--- Pierwsza implikacja lematu 4.2 nie wymaga słabej zwartości A.
+-- The first implication in Lemma 4.2 does not require weak compactness of A.
 example {A : Set X} (hb : Bornology.IsBounded A) (h : FlatProfileCriterion A)
     {B : Set X} (hB : B ⊆ A) (hn : B.Nonempty) (hcl : IsClosed B) (hc : Convex ℝ B)
     (hd : ∀ x ∈ B, IsDiametral B x) : HasStar (differenceSpan B) :=
   h.normalStructureStar hb B hB hn hcl hc hd
 
--- W wierszu 374 domkniętość i wypukłość wystarczają do obu testów ciągowych.
+-- Closedness and convexity suffice for both sequential tests.
 example {A : Set X} (h : HasNormalStructureStar A) (hcl : IsClosed A) (hc : Convex ℝ A) :
     WeakDiametralSequenceCriterion A :=
   (h.sequenceCriterion hcl hc).weak
 
--- H₀ z wierszy 378–379 nie wymaga słabej zwartości B.
+-- The construction of H₀ does not require weak compactness of B.
 example [CompleteSpace X] {B : Set X} {ω : Ultrafilter B} {r : ℝ}
     (h : FlatDistanceProfile B ω r) (hn : B.Nonempty) (hb : Bornology.IsBounded B)
     (hcl : IsClosed B) (hc : Convex ℝ B) (hf : ¬ HasStar (differenceSpan B)) :
@@ -511,7 +511,7 @@ example [CompleteSpace X] {B : Set X} {ω : Ultrafilter B} {r : ℝ}
   exact ⟨H, hH.subset, hH.compact, hH.convex,
     diam_pos_of_not_hasStar (hb.subset hH.subset) hH.fails, hH.small, hH.fails⟩
 
--- Lewe oszacowanie jest wspólne dla całego H, a następna otoczka zawiera H.
+-- The lower bound holds throughout H, and the next hull contains H.
 example {B H : Set X} {ω : Ultrafilter B} {r t : ℝ} {q : X}
     (h : FlatProfileSeed starProperty B r H) (hp : FlatDistanceProfile B ω r)
     (hb : Bornology.IsBounded B) (hc : Convex ℝ B) (hq : q ∈ H) (ht : 0 < t) :
@@ -522,7 +522,7 @@ example {B H : Set X} {ω : Ultrafilter B} {r t : ℝ} {q : X}
   exact ⟨a, _, (subset_insert _ _).trans (subset_convexHull ℝ _),
     subset_convexHull ℝ _ (mem_insert _ _), hk, ha⟩
 
--- Pierwsza równoważność lematu 4.2 działa także dla A niedomkniętego.
+-- The first equivalence in Lemma 4.2 also holds when A is not closed.
 example [CompleteSpace X] {A : Set X} (hb : Bornology.IsBounded A)
     (h : HasNormalStructureStar A) {B : Set X} (hB : B ⊆ A)
     (hn : B.Nonempty) (hcl : IsClosed B) (hc : Convex ℝ B)
@@ -548,7 +548,7 @@ example [CompleteSpace X] (hw : WeaklyCompact C) (hc : Convex ℝ C) :
     (HasNormalStructureStar C ↔ WeakDiametralSequenceCriterion C) :=
   ⟨(flat_rnp hw.isBounded hc).1, (flat_rnp hw.isBounded hc).2 hw⟩
 
--- Lemat 4.2 z RNP w miejsce (*), wiersz 537. RNP w sensie gęstości miar wektorowych.
+-- Lemma 4.2 with the RNP in place of (*), using densities of vector measures.
 example [CompleteSpace X] (hw : WeaklyCompact C) (hc : Convex ℝ C) :
     (∀ B ⊆ C, B.Nonempty → IsClosed B → Convex ℝ B → (∀ x ∈ B, IsDiametral B x) →
       HasRNP (differenceSpan B)) ↔
@@ -787,7 +787,7 @@ example {ι G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G] [UniformConvexS
     HasNormalStructureStar C ∧ (C.Nonempty → HasRF0InvLR C) :=
   ⟨h.normalStructureStar hw hc hs, fun hn => h.rf0InvLR hn hw hc hs⟩
 
--- Stabilność RNP dla sum względem G, wiersze 537–541. Zbiór indeksów jest dowolny.
+-- Stability of the RNP under sums with respect to G over arbitrary index sets.
 example {ι Y G : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpace Y]
     [NormedAddCommGroup G] [NormedSpace ℝ G] [UniformConvexSpace G]
     {E : ι → Type} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
@@ -798,7 +798,7 @@ example {ι Y G : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [CompleteSpac
     (hr : ∀ i, HasRNP (E i)) : HasRNP Y :=
   (show AbsoluteSum p g v from ⟨ha, hc, hn⟩).hasRNP hr
 
--- Propozycja 4.9 z RNP w miejsce (*), z rozpisaną definicją NS_RNP.
+-- Proposition 4.9 with the RNP in place of (*) and the definition of NS_RNP expanded.
 example {ι G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G] [UniformConvexSpace G]
     {E : ι → Type} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
     [CompleteSpace X] [∀ i, CompleteSpace (E i)] {p : SumCoordinates X E}
@@ -811,7 +811,7 @@ example {ι G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G] [UniformConvexS
     (C.Nonempty → HasRF0InvLR C) :=
   ⟨h.normalStructureRNP hw hc hs, fun hn => h.rf0InvLR_of_rnp hn hw hc hs⟩
 
--- Przykład 4.10, wiersze 547–550. Elementy X, ich norma i zupełność.
+-- Elements, norm and completeness of X in the construction for Example 4.10.
 open scoped ZeroAtInfty in
 example : CompleteSpace ExampleX ∧
     (∀ x : ExampleX, Tendsto (fun m => ∑ i, ‖x.1 m i‖) atTop (𝓝 0)) ∧
@@ -826,7 +826,7 @@ example : CompleteSpace ExampleX ∧
     change Tendsto (fun m => ‖x m‖) cofinite (𝓝 0)
     rwa [Nat.cofinite_eq_atTop]
 
--- X i ogony od wiersza j nie spełniają (*).
+-- Both X and its tails starting at row j fail (*).
 example : ¬ HasStar ExampleX ∧ ∀ (j : ℕ) (T : Submodule ℝ ExampleX),
     (∀ x, x ∈ T ↔ ∀ m < j, x.1 m = 0) → ¬ HasStar T := by
   refine ⟨not_hasStar_exampleX, fun j T hT => ?_⟩
@@ -2044,12 +2044,12 @@ run_cmd do
     `Publication9.Revision20261222.exists_hasStar_not_hasStar_cZeroSum]
   let env ← getEnv
   for n in roots do
-    unless env.contains n do throwError "Brak deklaracji {n}"
+    unless env.contains n do throwError "Missing declaration {n}"
   let names ← env.constants.foldM (init := (#[] : Array Name)) fun ns n _ => do
     return if (`Publication9).isPrefixOf n || n.toString.startsWith "_private.Publication9."
       then ns.push n else ns
   for n in names do
     for ax in ← Lean.collectAxioms n do
       unless #[`propext, `Quot.sound, `Classical.choice].contains ax do
-        throwError "Niedozwolony aksjomat {ax} w {n}"
-  logInfo m!"Sprawdzono {roots.size} wskazanych deklaracji i {names.size} wczytanych deklaracji Publication9. Tylko standardowe aksjomaty."
+        throwError "Unexpected axiom {ax} in {n}"
+  logInfo m!"Checked {roots.size} named declarations and {names.size} loaded Publication9 declarations. Only standard axioms were found."

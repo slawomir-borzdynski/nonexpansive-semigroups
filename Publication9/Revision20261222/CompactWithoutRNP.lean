@@ -4,9 +4,9 @@ public import Publication9.Revision20261222.GoelConditions
 public import Publication9.Revision20261222.CompactSimplex
 public import Mathlib.MeasureTheory.Measure.SeparableMeasure
 
-/-! L₁[0,1] nie ma RNP, bo krzywa t ↦ 1_{(0,t]} nie ma pochodnej w żadnym punkcie [0,1).
-Zbiór K z przykładu 4.10 jest więc zwarty w normie, a V(K) = L₁[0,1] nie ma RNP
-(Main-2026-12-27.tex, wiersz 675). Nie korzysta to z przykładu Alspacha. -/
+/-! The curve t ↦ 1_{(0,t]} has no derivative anywhere on [0,1), so L₁[0,1]
+lacks the RNP. Thus K in Example 4.10 can be norm compact with V(K) =
+L₁[0,1] failing the RNP. The proof is independent of Alspach's example. -/
 
 @[expose] public section
 noncomputable section
@@ -14,10 +14,10 @@ open Set Filter Topology MeasureTheory TopologicalSpace
 open scoped NNReal ENNReal
 namespace Publication9.Revision20261222
 
-/-- Przestrzeń L₁[0,1]. -/
+/-- The space L₁[0,1]. -/
 abbrev LOne : Type := Lp ℝ 1 (volume.restrict (Icc (0 : ℝ) 1))
 
-/-- Funkcja charakterystyczna przedziału (a, b] w L₁[0,1]. -/
+/-- The indicator of the interval (a, b] in L₁[0,1]. -/
 def intervalIndicator (a b : ℝ) : LOne :=
   indicatorConstLp 1 (measurableSet_Ioc (a := a) (b := b)) (measure_ne_top _ _) (1 : ℝ)
 
@@ -42,7 +42,7 @@ theorem norm_intervalIndicator {a b : ℝ} (h0 : 0 ≤ a) (hab : a ≤ b) (h1 : 
   rw [h]
   simp
 
-/-- Różnica i suma funkcji charakterystycznych rozłącznych przedziałów mają równe normy. -/
+/-- For disjoint intervals the difference and the sum of their indicators have equal norms. -/
 theorem norm_add_le_norm_sub_intervalIndicator (a b c : ℝ) :
     ‖intervalIndicator a b + intervalIndicator b c‖ ≤
       ‖intervalIndicator a b - intervalIndicator b c‖ := by
@@ -64,7 +64,7 @@ theorem norm_add_le_norm_sub_intervalIndicator (a b c : ℝ) :
     simp [hx, hy]
   · simp [hx]
 
-/-- Krzywa t ↦ 1_{(0,t]}. -/
+/-- The curve t ↦ 1_{(0,t]}. -/
 def indicatorCurve (t : ℝ) : LOne := intervalIndicator 0 t
 
 theorem indicatorCurve_sub {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
@@ -108,7 +108,7 @@ theorem not_differentiableWithinAt_indicatorCurve {t : ℝ} (ht : t ∈ Ico (0 :
     exact e4
   linarith
 
-/-- L₁[0,1] nie ma RNP. -/
+/-- The space L₁[0,1] lacks the RNP. -/
 theorem not_hasRNP_lOne : ¬ HasRNP LOne := by
   intro h
   have : CompleteSpace (differenceSpan (univ : Set LOne)) :=
@@ -134,7 +134,7 @@ theorem hasRNP_of_eq_top {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] [
   rw [one_mul]
   exact le_rfl
 
-/-- Wiersz 675: V(K) może nie mieć RNP nawet dla K zwartego w normie, jak w przykładzie 4.10. -/
+/-- The space V(K) may lack the RNP even when K is norm compact, as in Example 4.10. -/
 theorem exists_isCompact_not_rnp_differenceSpan :
     ∃ u : ℕ → LOne, Tendsto u atTop (𝓝 0) ∧
       (Submodule.span ℝ (range u)).topologicalClosure = ⊤ ∧ Metric.diam (nullSimplex u) ≤ 1 ∧

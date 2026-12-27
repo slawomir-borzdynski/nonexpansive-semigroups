@@ -6,9 +6,9 @@ public import Publication9.Revision20261222.ExampleShift
 public import Publication9.Revision20261222.ExampleSpans
 public import Mathlib.Analysis.Convex.TotallyBounded
 
-/-! Zbiór K z przykładu 4.10 (Main-2026-12-27.tex, wiersze 583–584): domknięta otoczka
-wypukła zera i ciągu zbieżnego do zera w normie, o gęstym rozpięciu liniowym. Zbiór jest
-zwarty w normie, więc ma normalną strukturę. -/
+/-! The set K in Example 4.10 is the closed convex hull of
+zero and a norm null sequence with dense linear span.
+It is norm compact and hence has normal structure. -/
 
 @[expose] public section
 noncomputable section
@@ -17,8 +17,8 @@ namespace Publication9.Revision20261222
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Zbiory zwarte w normie mają normalną strukturę (wiersz 584). Profil płaski
-wzdłuż ultrafiltru zbieżnego do a ∈ D ma w punkcie a wartość zero. -/
+/-- Norm compact sets have normal structure. A flat profile along
+an ultrafilter converging to a ∈ D has value zero at a. -/
 theorem hasNormalStructure_of_isCompact {K : Set E} (hK : IsCompact K) :
     HasNormalStructure K := by
   intro D hD hcl hc hd
@@ -53,7 +53,7 @@ theorem isCompact_nullSimplex [CompleteSpace E] {u : ℕ → E} (hu : Tendsto u 
   exact ((hu.isCompact_insert_range.totallyBounded.convexHull).closure).isCompact_of_isClosed
     isClosed_closure
 
-/-- Oszacowanie normy na otoczce. -/
+/-- Norm bound on the hull. -/
 theorem norm_le_of_mem_nullSimplex {u : ℕ → E} {r : ℝ} (hr : 0 ≤ r) (hu : ∀ n, ‖u n‖ ≤ r)
     {x : E} (hx : x ∈ nullSimplex u) : ‖x‖ ≤ r := by
   have h : nullSimplex u ⊆ Metric.closedBall 0 r := by
@@ -75,7 +75,7 @@ theorem diam_nullSimplex_le {u : ℕ → E} (hu : ∀ n, ‖u n‖ ≤ 1 / 2) :
   Metric.diam_le_of_forall_dist_le zero_le_one fun _ hx _ hy =>
     dist_le_one_of_mem_nullSimplex hu hx hy
 
-/-- Domknięta podprzestrzeń różnic otoczki zawiera wyrazy ciągu. -/
+/-- The closed span of differences of the hull contains every term of the sequence. -/
 theorem differenceSpan_nullSimplex_eq_top {u : ℕ → E}
     (hd : (Submodule.span ℝ (range u)).topologicalClosure = ⊤) :
     differenceSpan (nullSimplex u) = ⊤ := by
@@ -86,8 +86,8 @@ theorem differenceSpan_nullSimplex_eq_top {u : ℕ → E}
   have h := sub_mem_differenceSpan (mem_nullSimplex_self u n) (zero_mem_nullSimplex u)
   rwa [sub_zero] at h
 
-/-- W każdej ośrodkowej przestrzeni jest ciąg zbieżny do zera w normie, zawarty w kuli
-o promieniu 1/2, o gęstym rozpięciu liniowym (wiersz 583). -/
+/-- Every separable space has a norm null sequence in
+the ball of radius 1/2 with dense linear span. -/
 theorem exists_null_sequence_dense_span (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [SeparableSpace E] : ∃ u : ℕ → E, Tendsto u atTop (𝓝 0) ∧ (∀ n, ‖u n‖ ≤ 1 / 2) ∧
       (Submodule.span ℝ (range u)).topologicalClosure = ⊤ := by

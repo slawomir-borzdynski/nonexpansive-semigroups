@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.ConversePoints
 
-/-! Zbiór A z kierunku odwrotnego propozycji 4.12 (Main-2026-12-27.tex, wiersze 631–642
-i 653–664): słaba zwartość, wypukłość, diametralność wszystkich punktów i brak (*) dla V(A). -/
+/-! The set A in the converse of Proposition 4.12. We prove weak compactness,
+convexity, diametrality of every point and failure of (*) in V(A). -/
 
 @[expose] public section
 noncomputable section
@@ -11,7 +11,7 @@ open Set Filter Topology
 open scoped ZeroAtInfty BoundedContinuousFunction Pointwise
 namespace Publication9.Revision20261222
 
-/-- Wspólne supremum odległości równe r oznacza, że każdy punkt jest diametralny. -/
+/-- If every point has the same supremum r of distances, then every point is diametral. -/
 theorem isDiametral_of_isLUB {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {A : Set X}
     {r : ℝ} (h : ∀ x ∈ A, IsLUB (dist x '' A) r) {x : X} (hx : x ∈ A) : IsDiametral A x := by
   have h1 (y : X) (hy : y ∈ A) (z : X) (hz : z ∈ A) : dist y z ≤ r :=
@@ -28,7 +28,7 @@ namespace AbsoluteConverse
 variable {L : Type} [NormedAddCommGroup L] [NormedSpace ℝ L] {τ : L →L[ℝ] ℝ} {K : Set L}
     {m : ℕ} {N : AbsNorm m} {a b : Fin m → ℝ}
 
-/-- Zbiór A: ten sam punkt w ∈ K we wszystkich współrzędnych i niezależne y₁, …, y_m ∈ H. -/
+/-- The set A uses the same w ∈ K in all coordinates and independent choices y₁, …, y_m ∈ H. -/
 def carrier (N : AbsNorm m) (τ : L →L[ℝ] ℝ) (K : Set L) (a b : Fin m → ℝ) :
     Set (NormSum N fun _ => Factor L) :=
   {x | ∃ w ∈ K, ∃ y : Fin m → C₀(ℕ, ℝ), (∀ i, y i ∈ exampleHZero) ∧
@@ -43,7 +43,7 @@ theorem convex_carrier (hK : ConeBase τ K) (h0 : ∀ i, 0 ≤ a i) (h1 : ∀ i,
   change s • x i + t • x' i = _
   rw [hx, hx', he]
 
-/-- Włożenie i-tego składnika. -/
+/-- The injection of the i-th summand. -/
 def place (N : AbsNorm m) (L : Type) [NormedAddCommGroup L] [NormedSpace ℝ L] (i : Fin m) :
     Factor L →L[ℝ] NormSum N fun _ : Fin m => Factor L :=
   (NormSum.equivPi N _).symm.toContinuousLinearMap.comp
@@ -61,7 +61,7 @@ theorem point_eq (a b : ℝ) (w : L) (y : C₀(ℕ, ℝ)) :
   rw [point, pair_eq, level, map_add, map_smul, map_smul, map_smul]
   rfl
 
-/-- Zbiór A jest słabo zwarty jako słabo ciągły obraz K × Hᵐ (wiersz 641). -/
+/-- A is weakly compact as the weakly continuous image of K × Hᵐ. -/
 theorem weaklyCompact_carrier (hK : ConeBase τ K) : WeaklyCompact (carrier N τ K a b) := by
   let V := NormSum N fun _ : Fin m => Factor L
   let τ' : WeakSpace ℝ L → ℝ := fun w => τ ((toWeakSpace ℝ L).symm w)
@@ -110,7 +110,7 @@ theorem weaklyCompact_carrier (hK : ConeBase τ K) : WeaklyCompact (carrier N τ
   rw [hi]
   exact hc.image hΦ
 
-/-- Każda odległość punktów A wynosi co najwyżej 1 (wiersze 653–656). -/
+/-- Any two points of A are at distance at most one. -/
 theorem dist_carrier_le (hK : ConeBase τ K)
     (hs : ∀ s ∈ Icc (0 : ℝ) 1, (∀ i, 0 ≤ a i + s * b i) ∧ N (fun i => a i + s * b i) = 1)
     {x x' : NormSum N fun _ => Factor L} (hx : x ∈ carrier N τ K a b)
@@ -131,7 +131,7 @@ theorem dist_carrier_le (hK : ConeBase τ K)
   rw [hx, hx', mul_comm _ (b i)]
   exact h3
 
-/-- Każdy punkt A jest diametralny, diam A = 1 (wiersze 653–659). -/
+/-- Every point of A is diametral and diam A = 1. -/
 theorem isDiametral_carrier (hK : ConeBase τ K)
     (hs : ∀ s ∈ Icc (0 : ℝ) 1, (∀ i, 0 ≤ a i + s * b i) ∧ N (fun i => a i + s * b i) = 1)
     {x : NormSum N fun _ => Factor L} (hx : x ∈ carrier N τ K a b) :
@@ -176,7 +176,7 @@ theorem zero_mem_carrier (hK : ConeBase τ K) : 0 ∈ carrier N τ K a b := by
   rw [h, smul_zero]
   rfl
 
-/-- Odwzorowanie w ↦ x dla y₁ = ⋯ = y_m = 0 (wiersz 661). -/
+/-- The map w ↦ x for y₁ = ⋯ = y_m = 0. -/
 def lift (N : AbsNorm m) (τ : L →L[ℝ] ℝ) (b : Fin m → ℝ) :
     L →L[ℝ] NormSum N fun _ : Fin m => Factor L :=
   ∑ i, (place N L i).comp ((b i)⁻ • τ.smulRight (inl L 1) + (b i)⁺ • inr L)
@@ -190,7 +190,7 @@ theorem lift_apply (w : L) (i : Fin m) : lift N τ b w i = point τ (a i) (b i) 
   rw [point_eq]
   simp [smul_smul]
 
-/-- V(A) zawiera izomorficzną kopię L, więc nie spełnia (*) (wiersze 661–664). -/
+/-- V(A) contains an isomorphic copy of L and therefore fails (*). -/
 theorem not_hasStar_differenceSpan_carrier (hK : ConeBase τ K) (hL : ¬ HasStar L) {j : Fin m}
     (hj : 0 < b j) : ¬ HasStar (differenceSpan (carrier N τ K a b)) := by
   intro h

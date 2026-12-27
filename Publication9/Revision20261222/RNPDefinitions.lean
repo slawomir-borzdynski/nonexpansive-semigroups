@@ -4,9 +4,9 @@ public import Publication9.Basic
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Mathlib.MeasureTheory.VectorMeasure.Variation.Basic
 
-/-! Trzy definicje RNP przez miary wektorowe są równoważne: HasRNP z gęstością względem każdej
-skończonej miary dominującej, gęstość względem wariacji (Main-2026-12-27.tex, wiersz 121)
-oraz warunek (c) Goela dla miar z ‖ν(A)‖ ≤ μ(A) i miary probabilistycznej μ. -/
+/-! Three equivalent definitions of the RNP via vector measures. HasRNP uses densities
+with respect to any finite dominating measure. The paper uses variation
+measures. Goel's condition (c) uses probability measures μ with ‖ν(A)‖ ≤ μ(A). -/
 
 @[expose] public section
 noncomputable section
@@ -14,13 +14,13 @@ open Set MeasureTheory
 open scoped ENNReal
 namespace Publication9.Revision20261222
 
-/-- Każda miara o ograniczonej wariacji ma gęstość Bochnera względem swojej wariacji. -/
+/-- Every vector measure of bounded variation has a Bochner density with respect to its variation. -/
 def HasVariationDensity (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] : Prop :=
   ∀ (Ω : Type) (_ : MeasurableSpace Ω) (ν : VectorMeasure Ω X), ν.variation univ < ∞ →
     ∃ g : Ω → X, Integrable g ν.variation ∧
       ∀ A, MeasurableSet A → ν A = ∫ ω in A, g ω ∂ν.variation
 
-/-- Warunek (c) Goela: miary wektorowe zdominowane przez miarę probabilistyczną. -/
+/-- Goel's condition (c) for vector measures dominated by a probability measure. -/
 def HasDominatedDensity (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] : Prop :=
   ∀ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω), IsProbabilityMeasure μ →
     ∀ ν : VectorMeasure Ω X, (∀ A, MeasurableSet A → ‖ν A‖ ≤ μ.real A) →
@@ -34,7 +34,7 @@ theorem eq_zero_of_variation_eq_zero {Ω : Type} [MeasurableSpace Ω] (ν : Vect
   have h1 := ν.eNorm_measure_le_variation A
   rwa [h, nonpos_iff_eq_zero, eNorm_eq_zero] at h1
 
-/-- Definicja z wiersza 121 i definicja używana w Lean oznaczają tę samą własność. -/
+/-- The definition in the paper is equivalent to the one used in Lean. -/
 theorem rnp_definitions_tfae :
     List.TFAE [HasRNP X, HasVariationDensity X, HasDominatedDensity X] := by
   tfae_have 1 → 3 := by

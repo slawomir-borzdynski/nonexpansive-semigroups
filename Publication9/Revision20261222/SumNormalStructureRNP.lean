@@ -5,15 +5,15 @@ public import Publication9.Revision20261222.ProductFactors
 public import Publication9.Revision20261222.NormalStructureRNP
 public import Publication9.Revision20261222.RNPSum
 
-/-! Propozycja 4.9 z NS_RNP w miejsce NS_*, wiersze 516–518, 523–528 i 537
-w Main-2026-12-22.tex. -/
+/-! Proposition 4.9 with
+NS_RNP in place of NS_*. -/
 
 @[expose] public section
 noncomputable section
 open Set Filter Topology
 namespace Publication9.Revision20261222
 
-/-- Zbiór ograniczony z normalną strukturą ma NS_RNP. -/
+/-- A bounded set with normal structure has NS_RNP. -/
 theorem HasNormalStructure.rnp {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [CompleteSpace X] {A : Set X} (h : HasNormalStructure A) (hb : Bornology.IsBounded A) :
     HasNormalStructureRNP A := by
@@ -33,7 +33,7 @@ variable {ι X G : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {p : SumCoordinates X E} {g : SumCoordinates G (fun _ : ι => ℝ)}
     {v : X → G} {A : Set X} [CompleteSpace X] [∀ i, CompleteSpace (E i)]
 
-/-- Wiersz 527 z RNP: V(K) leży w sumie przestrzeni V(P_i K). -/
+/-- For the RNP argument, V(K) lies in the sum of the spaces V(P_i K). -/
 theorem AbsoluteSum.hasRNP_differenceSpan (h : AbsoluteSum p g v) {K : Set X}
     (hs : ∀ i, HasRNP (differenceSpan (p.coord i '' K))) : HasRNP (differenceSpan K) := by
   let V (i : ι) := differenceSpan (p.coord i '' K)
@@ -45,7 +45,7 @@ theorem AbsoluteSum.hasRNP_differenceSpan (h : AbsoluteSum p g v) {K : Set X}
     (fun x hx i => maps_differenceSpan (p.coord i) (mapsTo_image (p.coord i) K) hx)
     ((h.restrictSum V).hasRNP hs)
 
-/-- Propozycja 4.9 dla NS_RNP. -/
+/-- Proposition 4.9 for NS_RNP. -/
 theorem AbsoluteSum.normalStructureRNP (h : AbsoluteSum p g v)
     (hw : WeaklyCompact A) (hc : Convex ℝ A) (hs : ∀ i, HasNormalStructureRNP (p.coord i '' A)) :
     HasNormalStructureRNP A := by
@@ -63,13 +63,13 @@ theorem AbsoluteSum.normalStructureRNP_of_factors (h : AbsoluteSum p g v)
     normalStructureRNP_of_rnp_or_weakNormal (weaklyCompact_linear_image hw (p.coord i))
       (hc.linear_image (p.coord i).toLinearMap) (hs i)
 
-/-- Wniosek o retrakcji w propozycji 4.9 dla NS_RNP. -/
+/-- The retraction conclusion of Proposition 4.9 for NS_RNP. -/
 theorem AbsoluteSum.rf0InvLR_of_rnp (h : AbsoluteSum p g v) (hn : A.Nonempty)
     (hw : WeaklyCompact A) (hc : Convex ℝ A) (hs : ∀ i, HasNormalStructureRNP (p.coord i '' A)) :
     HasRF0InvLR A :=
   h.rf0InvLR hn hw hc fun i => (hs i).star
 
-/-- Skończone sumy z normą maksimum, wiersze 519 i 534, dla NS_RNP. -/
+/-- Finite sums with the maximum norm in the NS_RNP case. -/
 theorem rf0InvLR_pi_of_rnp {κ : Type} [Fintype κ] {Y : κ → Type}
     [∀ j, NormedAddCommGroup (Y j)] [∀ j, NormedSpace ℝ (Y j)] [∀ j, CompleteSpace (Y j)]
     {K : Set (∀ j, Y j)} (hn : K.Nonempty) (hw : WeaklyCompact K) (hc : Convex ℝ K)

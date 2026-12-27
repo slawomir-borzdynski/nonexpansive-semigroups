@@ -4,9 +4,9 @@ public import Publication9.Revision20261222.CurveRefinement
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import Mathlib.Analysis.SpecificLimits.Basic
 
-/-! Krok 4 dowodu propozycji 5.2 (Main-2026-12-27.tex, wiersze 779–787): granica kolejnych
-zagęszczeń jest pętlą 1-lipschitzowską bez pochodnej w żadnym punkcie [0,1], także
-jednostronnej na końcach. -/
+/-! Step 4 of Proposition 5.2. The limit of successive
+refinements is a 1-Lipschitz loop that is nowhere
+differentiable on [0,1], even one-sidedly at the endpoints. -/
 
 @[expose] public section
 noncomputable section
@@ -16,8 +16,8 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Sieczne o nachyleniach odległych o więcej niż ε na dowolnie krótkich przedziałach
-zawierających t wykluczają pochodną w t. -/
+/-- Secant slopes more than ε apart on arbitrarily short
+intervals containing t rule out a derivative at t. -/
 theorem not_differentiableWithinAt_of_secants {Γ : ℝ → X} {t ε : ℝ} (hε : 0 < ε) {A : Set ℝ}
     (h : ∀ δ : ℝ, 0 < δ → ∃ a ∈ A, ∃ b ∈ A, ∃ c ∈ A, ∃ d ∈ A, a ≤ c ∧ c ≤ t ∧ t ≤ d ∧ d ≤ b ∧
       c < d ∧ b - a ≤ δ ∧ ε < ‖slope Γ a b - slope Γ c d‖) :
@@ -52,7 +52,7 @@ theorem not_differentiableWithinAt_of_secants {Γ : ℝ → X} {t ε : ℝ} (hε
 
 variable {K D : Set X} {ε : ℝ}
 
-/-- Krok 4: pętla oparta w b ∈ K, bez pochodnej w żadnym punkcie [0,1]. -/
+/-- Step 4. A loop based at b ∈ K with no derivative anywhere on [0,1]. -/
 theorem SlopeData.exists_nowhere_differentiable [CompleteSpace X] (h : SlopeData K D ε) {b : X}
     (hb : b ∈ K) : ∃ Γ : ℝ → X, LipschitzOnWith 1 Γ (Icc 0 1) ∧
       (∀ t ∈ Icc (0 : ℝ) 1, Γ t ∈ closure K) ∧ Γ 0 = b ∧ Γ 1 = b ∧

@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.SzlenkStep
 public import Publication9.Revision20261222.NormalRetraction
 
-/-! Propozycja 4.7 (Main-2026-12-22.tex, wiersze 471–492) bezpośrednio
-od indeksu Szlenka co najwyżej ω, bez renormowania KOS–Raja.
-Dowód matematyczny w codex/R97-szlenk-star-2026-12-22.md. -/
+/-! Direct proof of Proposition 4.7 from the bound Sz(X)
+≤ ω. The argument uses finite Szlenk derivatives and
+does not require the KOS–Raja renorming theorem. -/
 
 @[expose] public section
 noncomputable section
@@ -15,8 +15,8 @@ namespace Publication9.Revision20261222
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {D : Set X} {n r : ℕ} {v : List ℕ → X} {δ : ℝ}
 
-/-- Wybór gałęzi: po przeskalowaniu przez n każdy krok zwiększa
-ograniczenie o co najwyżej 2δ. -/
+/-- Branch selection. After rescaling by n each
+step increases the bound by at most 2δ. -/
 theorem IsTree.szlenk_branch (ht : IsTree D (1 / (n : ℝ)) n v) (hn : 0 < n)
     (hr : szlenkIter X δ r = ∅) (hδ : 0 < δ) (m : ℕ) (hm : m ≤ n) :
     ∃ τ : List ℕ, τ.length = m ∧
@@ -47,8 +47,8 @@ theorem IsTree.szlenk_branch (ht : IsTree D (1 / (n : ℝ)) n v) (hn : 0 < n)
     rw [Nat.cast_succ]
     ring
 
-/-- Propozycja 4.7, pierwsza teza: Sz(X) ≤ ω daje własność (*). Przekrojem
-jest cały zbiór D, a próg wysokości zależy tylko od X i ε. -/
+/-- First assertion of Proposition 4.7. Sz(X) ≤ ω implies (*). The whole set
+D serves as the slice, and the height threshold depends only on X and ε. -/
 theorem SzlenkLEOmega.hasStar (h : SzlenkLEOmega X) : HasStar X := by
   intro D hn _ ε hε
   obtain ⟨r, hr⟩ := h (ε / 4) (by positivity)
@@ -70,7 +70,7 @@ theorem SzlenkLEOmega.hasStar (h : SzlenkLEOmega X) : HasStar X := by
   apply (mul_lt_mul_iff_right₀ hnR).mp
   linarith
 
-/-- Propozycja 4.7, druga teza, przez wniosek 4.4. -/
+/-- The second assertion of Proposition 4.7 follows from Corollary 4.4. -/
 theorem SzlenkLEOmega.rf0InvLR [CompleteSpace X] (h : SzlenkLEOmega X)
     (hn : D.Nonempty) (hw : WeaklyCompact D) (hc : Convex ℝ D) : HasRF0InvLR D :=
   rf0InvLR_of_hasStar hn hw hc h.hasStar

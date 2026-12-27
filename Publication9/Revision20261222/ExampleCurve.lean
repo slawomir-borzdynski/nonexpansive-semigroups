@@ -5,10 +5,10 @@ public import Publication9.Revision20261222.ExampleXUnits
 public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
-/-! Krzywa w sympleksie H₀, która obala warunek (d) z twierdzenia 1.1 w pracy Goela.
-Odpowiada akapitowi po przykładzie 4.11 w redakcji Main.tex z 24 XII 2026.
-Migawka Main-2026-12-22.tex nie zawiera tego fragmentu.
-Współrzędne c₀ numerujemy od zera, więc współrzędna j krzywej to dist(t, 2^{-j-1}ℤ). -/
+/-! A curve in the simplex H₀ that violates condition (d) of Goel's
+Theorem 1.1. The construction appeared after Example 4.11 in the
+24 December 2026 draft. We index the coordinates of c₀ from
+zero, so the j-th coordinate of the curve is dist(t, 2^{-j-1}ℤ). -/
 
 @[expose] public section
 noncomputable section
@@ -16,10 +16,10 @@ open Set Filter Topology MeasureTheory
 open scoped ZeroAtInfty NNReal
 namespace Publication9.Revision20261222
 
-/-- Siatka 2⁻ᵏℤ. -/
+/-- The grid 2⁻ᵏℤ. -/
 def dyadicGrid (k : ℕ) : Set ℝ := range fun m : ℤ => (m : ℝ) / 2 ^ k
 
-/-- Funkcja γₖ(t) = dist(t, 2⁻ᵏℤ). -/
+/-- The function γₖ(t) = dist(t, 2⁻ᵏℤ). -/
 def dyadicDist (k : ℕ) (t : ℝ) : ℝ := Metric.infDist t (dyadicGrid k)
 
 theorem dyadicDist_nonneg (k : ℕ) (t : ℝ) : 0 ≤ dyadicDist k t := Metric.infDist_nonneg
@@ -27,7 +27,7 @@ theorem dyadicDist_nonneg (k : ℕ) (t : ℝ) : 0 ≤ dyadicDist k t := Metric.i
 theorem dyadicDist_lipschitz (k : ℕ) : LipschitzWith 1 (dyadicDist k) :=
   Metric.lipschitz_infDist_pt _
 
-/-- Punkt siatki odległy od t o co najwyżej pół kroku jest najbliższy. -/
+/-- A grid point within half a mesh width of t is a nearest point. -/
 theorem dyadicDist_eq {k : ℕ} {t : ℝ} {m : ℤ} (h : |t - m / 2 ^ k| ≤ 1 / 2 ^ (k + 1)) :
     dyadicDist k t = |t - m / 2 ^ k| := by
   refine le_antisymm (Metric.infDist_le_dist_of_mem ⟨m, rfl⟩)
@@ -61,12 +61,12 @@ theorem exists_dyadic_near (k : ℕ) (t : ℝ) :
   rw [pow_succ]
   field_simp
 
-/-- Oszacowanie γₖ ≤ 2^{-k-1}. -/
+/-- The bound γₖ ≤ 2^{-k-1}. -/
 theorem dyadicDist_le (k : ℕ) (t : ℝ) : dyadicDist k t ≤ 1 / 2 ^ (k + 1) := by
   obtain ⟨m, hm⟩ := exists_dyadic_near k t
   exact (dyadicDist_eq hm).trans_le hm
 
-/-- Poza siatką 2^{-k-1}ℤ mamy γₖ′ = ±1. -/
+/-- Off the grid 2^{-k-1}ℤ we have γₖ′ = ±1. -/
 theorem exists_hasDerivAt_dyadicDist {k : ℕ} {t : ℝ} (ht : t ∉ dyadicGrid (k + 1)) :
     ∃ v : ℝ, HasDerivAt (dyadicDist k) v t ∧ |v| = 1 := by
   obtain ⟨m, hm⟩ := exists_dyadic_near k t
@@ -108,7 +108,7 @@ theorem sum_dyadicDist_le (s : Finset ℕ) (t : ℝ) :
           tsum_geometric_two
     _ = 1 / 2 := by norm_num
 
-/-- Krzywa γ(t) = (dist(t, 2⁻ᵏℤ))ₖ, k ≥ 1. -/
+/-- The curve γ(t) = (dist(t, 2⁻ᵏℤ))ₖ for k ≥ 1. -/
 def dyadicCurve (t : ℝ) : C₀(ℕ, ℝ) where
   toFun j := dyadicDist (j + 1) t
   continuous_toFun := continuous_of_discreteTopology
@@ -119,13 +119,13 @@ def dyadicCurve (t : ℝ) : C₀(ℕ, ℝ) where
       (by norm_num)).comp (tendsto_add_atTop_nat 2)).congr fun j => ?_
     exact one_div_pow 2 (j + 2)
 
-/-- Krzywa γ ma stałą Lipschitza jeden. -/
+/-- The curve γ is 1-Lipschitz. -/
 theorem dyadicCurve_lipschitz : LipschitzWith 1 dyadicCurve := by
   refine LipschitzWith.of_dist_le_mul fun s t => ?_
   rw [dist_eq_norm]
   exact cZero_norm_le (by positivity) fun j => (dyadicDist_lipschitz (j + 1)).dist_le_mul s t
 
-/-- Współrzędna w c₀ jako ciągły funkcjonał. -/
+/-- A coordinate on c₀ as a continuous linear functional. -/
 def cZeroCoord (k : ℕ) : C₀(ℕ, ℝ) →L[ℝ] ℝ :=
   LinearMap.mkContinuous
     { toFun := fun x => x k
@@ -133,19 +133,19 @@ def cZeroCoord (k : ℕ) : C₀(ℕ, ℝ) →L[ℝ] ℝ :=
       map_smul' := fun _ _ => rfl } 1
     fun x => (cZero_norm_apply_le x k).trans_eq (one_mul _).symm
 
-/-- H₀ składa się z nieujemnych ciągów o sumie co najwyżej jeden. -/
+/-- H₀ consists of nonnegative sequences with sum at most one. -/
 theorem mem_exampleHZero_iff {v : C₀(ℕ, ℝ)} : v ∈ exampleHZero ↔ (v : ℕ → ℝ) ∈ subWeights :=
   mem_nullSimplex_iff
     (weakTendsto_of_dual fun f => by rw [map_zero]; exact tendsto_dual_cZeroUnit f)
     cZeroCoord (fun n k => cZeroUnit_apply n k) fun _ _ h => DFunLike.ext _ _ h
 
-/-- Krzywa γ przyjmuje wartości w sympleksie H₀. -/
+/-- The curve γ takes values in the simplex H₀. -/
 theorem dyadicCurve_mem (t : ℝ) : dyadicCurve t ∈ exampleHZero :=
   mem_exampleHZero_iff.mpr ⟨fun _ => dyadicDist_nonneg _ t, fun s =>
     (sum_dyadicDist_le s t).trans (by norm_num)⟩
 
-/-- Poza liczbami dwójkowymi krzywa γ nie ma pochodnej w normie c₀,
-bo wszystkie współrzędne pochodnej miałyby wartość bezwzględną jeden. -/
+/-- At a nondyadic point γ has no derivative in the norm of c₀, since
+every coordinate of the derivative would have absolute value one. -/
 theorem not_differentiableAt_dyadicCurve {t : ℝ} (ht : ∀ k, t ∉ dyadicGrid k) :
     ¬ DifferentiableAt ℝ dyadicCurve t := by
   intro hd
@@ -158,7 +158,7 @@ theorem not_differentiableAt_dyadicCurve {t : ℝ} (ht : ∀ k, t ∉ dyadicGrid
   simp only [h, abs_zero] at h2
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds h2)
 
-/-- Zbiór punktów różniczkowalności krzywej γ na [0,1] ma miarę zero. -/
+/-- The set of differentiability points of γ in [0,1] has measure zero. -/
 theorem volume_differentiable_dyadicCurve :
     volume {t ∈ Icc (0 : ℝ) 1 | DifferentiableWithinAt ℝ dyadicCurve (Icc 0 1) t} = 0 := by
   have hc : (⋃ k, dyadicGrid k).Countable := countable_iUnion fun _ => countable_range _
@@ -177,13 +177,13 @@ theorem volume_differentiable_dyadicCurve :
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Warunek (d) z twierdzenia 1.1 w pracy Goela. Każda krzywa lipschitzowska
-[0,1] → C jest różniczkowalna w normie na zbiorze miary dodatniej. -/
+/-- Condition (d) of Goel's Theorem 1.1. Each Lipschitz curve
+[0,1] → C is norm differentiable on a set of positive measure. -/
 def LipschitzCurveCondition (C : Set X) : Prop :=
   ∀ (K : ℝ≥0) (γ : ℝ → X), LipschitzOnWith K γ (Icc 0 1) → MapsTo γ (Icc 0 1) C →
     0 < volume {t ∈ Icc (0 : ℝ) 1 | DifferentiableWithinAt ℝ γ (Icc 0 1) t}
 
-/-- Sympleks H₀ nie spełnia warunku (d). -/
+/-- The simplex H₀ fails condition (d). -/
 theorem not_lipschitzCurveCondition_exampleHZero : ¬ LipschitzCurveCondition exampleHZero :=
   fun h => (h 1 dyadicCurve dyadicCurve_lipschitz.lipschitzOnWith
     fun t _ => dyadicCurve_mem t).ne' volume_differentiable_dyadicCurve

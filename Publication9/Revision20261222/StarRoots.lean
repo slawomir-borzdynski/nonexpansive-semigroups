@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.StarCriteria
 public import Publication9.AdaptiveCountableTree
 
-/-! Zbiory korzeni i przeliczalny zbiór świadczący o porażce (*).
-Lemat 2.3 z Main-2026-12-22.tex, wiersze 129–134. -/
+/-! Root sets and a countable witness
+to the failure of (*) in Lemma 2.3. -/
 
 @[expose] public section
 noncomputable section
@@ -14,8 +14,8 @@ namespace Publication9.Revision20261222
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {D S : Set X} {ε : ℝ} {N : ℕ} {x : X}
 
-/-- Korzenie drzew o wysokości n ≥ N, kroku ≤ 1/n i wszystkich liściach
-w odległości co najmniej ε od korzenia. -/
+/-- Roots of trees of height n ≥ N with steps ≤ 1/n and
+all leaves at distance at least ε from the root. -/
 def farRoots (D : Set X) (ε : ℝ) (N : ℕ) : Set X :=
   {x | ∃ n : ℕ, N ≤ n ∧ HasTree D {y | ε ≤ ‖y - x‖} (1 / (n : ℝ)) n x}
 
@@ -27,7 +27,7 @@ theorem farRoots_subset : farRoots D ε N ⊆ D := by
   rintro y ⟨_, _, ht⟩
   exact ht.root_mem
 
-/-- Separacja punktu poza otoczką dałaby przekrój bez takich drzew. -/
+/-- Separating a point outside the hull would give a slice with no such trees. -/
 theorem closure_convexHull_farRoots (hd : IsClosed D) (hc : Convex ℝ D)
     (h : ¬ HasStarOn D ε) (hN : 1 ≤ N) :
     closure (convexHull ℝ (farRoots D ε N)) = D := by
@@ -44,7 +44,7 @@ theorem closure_convexHull_farRoots (hd : IsClosed D) (hc : Convex ℝ D)
     ⟨n, hn, ht.mono (fun _ hu => hu.1) Subset.rfl le_rfl⟩
   exact (hfar y (subset_closure (subset_convexHull ℝ _ hy))).not_gt ht.root_mem.2
 
-/-- W drugą stronę przycinamy wybrane drzewo do przekroju zawierającego korzeń. -/
+/-- Conversely, prune the chosen tree into a slice containing its root. -/
 theorem not_hasStarOn_of_farRoots
     (h : ∀ N : ℕ, 1 ≤ N → D ⊆ closure (convexHull ℝ (farRoots D ε N))) :
     ¬ HasStarOn D ε := by
@@ -61,7 +61,7 @@ theorem not_hasStarOn_of_farRoots
     exact isOpen_lt continuous_const (WeakBilin.eval_continuous (topDualPairing ℝ X).flip f)
   exact havoid n hn y (ht.prune ho hfy)
 
-/-- Do zachowania jednego korzenia wystarcza zbiór wierzchołków jednego drzewa. -/
+/-- The nodes of one tree suffice to retain a given root. -/
 theorem exists_countable_tree_of_farRoot (hx : x ∈ farRoots D ε N) :
     ∃ B ⊆ D, B.Countable ∧ x ∈ farRoots B ε N := by
   obtain ⟨n, hn, ht⟩ := hx
@@ -70,7 +70,7 @@ theorem exists_countable_tree_of_farRoot (hx : x ∈ farRoots D ε N) :
     n, hn, hasTree_iff.mpr ⟨v, hv, ⟨?_, t.weak, t.step⟩, hl⟩⟩
   exact fun τ hτ => ⟨t.mem τ hτ, τ, rfl⟩
 
-/-- Wybór przeliczalnie wielu korzeni wraz z ich drzewami dla jednego punktu i progu. -/
+/-- Choose countably many roots and their trees for a given point and threshold. -/
 theorem exists_countable_farRoots_witness
     (hx : x ∈ closure (convexHull ℝ (farRoots D ε N))) :
     ∃ B ⊆ D, B.Countable ∧ x ∈ closure (convexHull ℝ (farRoots B ε N)) := by
@@ -86,8 +86,8 @@ theorem exists_countable_farRoots_witness
   intro y hy
   exact farRoots_mono (subset_iUnion B (⟨y, hy⟩ : A)) (hr ⟨y, hy⟩)
 
-/-- Po przeliczalnie wielu etapach każdy wybrany punkt ma świadków
-dla wszystkich dodatnich progów w tym samym zbiorze. -/
+/-- After countably many stages, every chosen point has
+witnesses for all positive thresholds in the same set. -/
 theorem exists_countable_farRoots (hne : D.Nonempty) (hd : IsClosed D)
     (hc : Convex ℝ D) (h : ¬ HasStarOn D ε) :
     ∃ S ⊆ D, S.Nonempty ∧ S.Countable ∧
@@ -120,7 +120,7 @@ theorem exists_countable_farRoots (hne : D.Nonempty) (hd : IsClosed D)
   exact closure_mono (convexHull_mono (farRoots_mono (hsub.trans (subset_iUnion level (n + 1)))))
     (hr y ((hl n).1 hn) (N + 1) hN)
 
-/-- D₀ jest generowany przez korzenie drzew już w S, osobno dla każdego N. -/
+/-- For each N separately, the roots of trees already in S generate D₀. -/
 theorem exists_countable_not_hasStarOn (hne : D.Nonempty) (hd : IsClosed D)
     (hc : Convex ℝ D) (h : ¬ HasStarOn D ε) :
     ∃ S ⊆ D, S.Nonempty ∧ S.Countable ∧ ¬ HasStarOn S ε ∧

@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.WeakProducts
 public import Publication9.Revision20261222.StarDifferenceSpan
 
-/-! Twierdzenie 4.3, wiersze 432 i 435 w Main-2026-12-22.tex. -/
+/-! Coordinate projections in Theorem 4.3. -/
 
 @[expose] public section
 noncomputable section
@@ -28,7 +28,7 @@ theorem maps_differenceSpan (P : X →L[ℝ] Y) {B : Set X} {D : Set Y} (h : Map
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ] {K : Set (ι → Y)}
 
-/-- Odczyt współrzędnych wskazanych przez j. -/
+/-- Read off the coordinates specified by j. -/
 def coordinateProjection (Y : Type) [NormedAddCommGroup Y] [NormedSpace ℝ Y] (j : κ → ι) :
     (ι → Y) →L[ℝ] (κ → Y) :=
   ContinuousLinearMap.pi fun i => ContinuousLinearMap.proj (j i)
@@ -51,7 +51,7 @@ theorem hasStar_projected_differenceSpan (j : κ → ι)
   change ‖(x : κ → Y)‖ ≤ ‖J x‖
   exact (pi_norm_le_iff_of_nonneg (norm_nonneg _)).mpr fun i => norm_le_pi_norm (J x) i
 
-/-- Zbiór indeksów zależy od K, a nie od ultrafiltru. -/
+/-- The index set depends only on K and is independent of the ultrafilter. -/
 def starIndices (K : Set (ι → Y)) : Set ι :=
   {i | HasStar (differenceSpan (coordinateImage K i))}
 

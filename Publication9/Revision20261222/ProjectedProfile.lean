@@ -5,7 +5,7 @@ public import Publication9.Revision20261222.StarProjection
 public import Publication9.Revision20261222.CoordinateProfile
 public import Publication9.Revision20261222.TreesOfIncrements
 
-/-! Twierdzenie 4.3, wiersze 435–436 w Main-2026-12-22.tex. -/
+/-! The projected profile in Theorem 4.3. -/
 
 @[expose] public section
 noncomputable section

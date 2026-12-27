@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.ProjectionTails
 
-/-! Lemat 4.8, wiersze 498, 506 i 508 w Main-2026-12-22.tex.
-Rzuty na skończone zbiory indeksów. -/
+/-! Lemma 4.8. Projections onto
+finite sets of coordinates. -/
 
 @[expose] public section
 noncomputable section
@@ -13,8 +13,8 @@ namespace Publication9.Revision20261222
 variable {ι X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {E : ι → Type} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
 
-/-- Rozkład na współrzędne w sumie. HasSum oznacza zbieżność po wszystkich
-skończonych podzbiorach indeksów. Warunki na normę sumy podajemy osobno. -/
+/-- Coordinate decomposition of a sum. HasSum denotes convergence over all
+finite subsets of the index set. We state the norm conditions separately. -/
 structure SumCoordinates (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X]
     (E : ι → Type) [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)] where
   coord : ∀ i, X →L[ℝ] E i

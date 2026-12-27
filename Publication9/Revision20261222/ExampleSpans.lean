@@ -5,8 +5,8 @@ public import Publication9.Revision20261222.AbsoluteSum
 public import Publication9.Revision20261222.CZeroStar
 public import Publication9.Revision20261222.StarDifferenceSpan
 
-/-! Przykład 4.10 w Main-2026-12-22.tex, wiersze 552–569: własność (*) dla Y,
-gęstość rozpięcia wektorów jednostkowych w Y i Z oraz diam_Z H ≤ 2√2. -/
+/-! The earlier version of Example 4.10. Property (*) for Y, density of the
+span of the unit vectors in Y and Z, and the estimate diam_Z H ≤ 2√2. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ open Set Filter Topology
 open scoped ENNReal ZeroAtInfty
 namespace Publication9.Revision20261222
 
-/-- Współrzędne w sumie ℓ₂ rodziny przestrzeni. -/
+/-- Coordinates in an ℓ₂-sum of spaces. -/
 def ltwoCoordinates {ι : Type} [DecidableEq ι] (E : ι → Type) [∀ i, NormedAddCommGroup (E i)]
     [∀ i, NormedSpace ℝ (E i)] : SumCoordinates (lp E 2) E where
   coord := lp.evalCLM (𝕜 := ℝ) (E := E) (p := 2)
@@ -24,7 +24,7 @@ def ltwoCoordinates {ι : Type} [DecidableEq ι] (E : ι → Type) [∀ i, Norme
   other i j h x := lp.single_apply_ne 2 j x h
   expansion x := lp.hasSum_single (by simp) x
 
-/-- Współrzędne w ℓ₂. -/
+/-- Coordinates in ℓ₂. -/
 def l2Coordinates : SumCoordinates RealL2 (fun _ : ℕ => ℝ) := ltwoCoordinates fun _ => ℝ
 
 theorem l2_norm_sq (x : RealL2) : ‖x‖ ^ 2 = ∑' n, ‖x n‖ ^ 2 := by
@@ -36,7 +36,7 @@ theorem l2_absoluteNorm : AbsoluteNorm l2Coordinates := by
   rw [l2_norm_sq, l2_norm_sq]
   exact tsum_congr fun n => congrArg (· ^ 2) (h n)
 
-/-- Ciąg wartości bezwzględnych. -/
+/-- The sequence of absolute values. -/
 def l2Abs (x : RealL2) : RealL2 := ⟨fun n => ‖x n‖, (lp.memℓp x).norm⟩
 
 theorem hasStar_l2 : HasStar RealL2 := by
@@ -44,11 +44,11 @@ theorem hasStar_l2 : HasStar RealL2 := by
     ⟨l2_absoluteNorm, fun _ _ => rfl, fun x => l2_absoluteNorm _ _ fun n => norm_norm (x n)⟩
   exact h.hasStar fun _ => hasStar_real
 
-/-- Y spełnia (*). -/
+/-- Y satisfies (*). -/
 theorem hasStar_exampleY : HasStar ExampleY :=
   (hasStar_iff_of_equiv exampleYEquiv).mpr hasStar_l2
 
-/-- Domknięta podprzestrzeń Y zawierająca wektory jednostkowe jest całą przestrzenią. -/
+/-- A closed subspace of Y containing the unit vectors equals Y. -/
 theorem eq_top_of_exampleYUnit_mem {V : Submodule ℝ ExampleY} (hV : IsClosed (V : Set ExampleY))
     (h : ∀ n, exampleYUnit n ∈ V) : V = ⊤ := by
   refine Submodule.eq_top_iff'.mpr fun y => ?_
@@ -62,7 +62,7 @@ theorem eq_top_of_exampleYUnit_mem {V : Submodule ℝ ExampleY} (hV : IsClosed (
   rw [he, map_smul]
   exact V.smul_mem _ (h n)
 
-/-- Ciągi skończone są gęste w c₀. -/
+/-- Finitely supported sequences are dense in c₀. -/
 theorem eq_top_of_cZeroUnit_mem {V : Submodule ℝ C₀(ℕ, ℝ)}
     (hV : IsClosed (V : Set C₀(ℕ, ℝ))) (h : ∀ k, cZeroUnit k ∈ V) : V = ⊤ := by
   refine Submodule.eq_top_iff'.mpr fun y => ?_
@@ -108,7 +108,7 @@ theorem eq_top_of_exampleXUnit_mem {V : Submodule ℝ ExampleX}
   rw [he, map_sum]
   exact V.sum_mem fun i _ => hc m i _
 
-/-- Domknięta podprzestrzeń Z zawierająca wektory jednostkowe jest całą przestrzenią. -/
+/-- A closed subspace of Z containing the unit vectors equals Z. -/
 theorem eq_top_of_exampleZUnit_mem {V : Submodule ℝ ExampleZ} (hV : IsClosed (V : Set ExampleZ))
     (h : ∀ n, exampleZUnit n ∈ V) : V = ⊤ := by
   have ht : V.comap exampleZEquiv.symm.toLinearMap = ⊤ :=
@@ -135,7 +135,7 @@ theorem exampleHZ_dist_le {z z' : ExampleZ} (hz : z ∈ exampleHZ) (hz' : z' ∈
     (add_le_add (norm_exampleZVal_le hz) (norm_exampleZVal_le hz'))
   exact mul_le_mul_of_nonneg_right (by linarith) (Real.sqrt_nonneg _)
 
-/-- diam_Z H ≤ 2√2 (wiersz 569). -/
+/-- The estimate diam_Z H ≤ 2√2. -/
 theorem diam_exampleHZ_le : Metric.diam exampleHZ ≤ 2 * √2 :=
   Metric.diam_le_of_forall_dist_le (by positivity) fun _ hz _ hz' => exampleHZ_dist_le hz hz'
 

@@ -3,10 +3,10 @@ module
 public import Publication9.Revision20261222.LoneStar
 public import Publication9.Revision20261222.LpSums
 
-/-! Jednostajna wypukłość ℓ_p(ι) dla 1 < p < ∞, wiersz 497 w Main-2026-12-22.tex,
-i wynikające z niej wersje lematu 4.8 i propozycji 4.9 dla sum ℓ_p bez dodatkowych założeń.
-Dowód nie rozdziela przypadków p < 2 i p > 2. Wystarcza ścisła wypukłość |t|^p,
-zwartość sfery w ℝ² i jednorodność. -/
+/-! Uniform convexity of ℓ_p(ι) for 1 < p < ∞ and the resulting versions
+of Lemma 4.8 and Proposition 4.9 for ℓ_p-sums without extra
+assumptions. One argument covers p < 2 and p > 2 using strict convexity
+of |t|^p, compactness of the unit sphere in ℝ² and homogeneity. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ open Set
 open scoped Classical ENNReal
 namespace Publication9.Revision20261222
 
-/-- Ubytek wypukłości funkcji |t|^r w środku odcinka [a, b]. -/
+/-- The convexity gap of |t|^r at the midpoint of [a, b]. -/
 def rpowGap (r a b : ℝ) : ℝ := (|a| ^ r + |b| ^ r) / 2 - |(a + b) / 2| ^ r
 
 theorem rpowGap_pos {r a b : ℝ} (hr : 1 < r) (h : a ≠ b) : 0 < rpowGap r a b := by
@@ -51,7 +51,7 @@ theorem rpowGap_mul {r t : ℝ} (ht : 0 ≤ t) (a b : ℝ) :
   simp only [rpowGap, h, abs_mul, abs_of_nonneg ht, Real.mul_rpow ht (abs_nonneg _)]
   ring
 
-/-- Oszacowanie |a - b|^r z dowolnie małym błędem względnym przez ubytek wypukłości. -/
+/-- Bound |a - b|^r by the convexity gap up to an arbitrarily small relative error. -/
 theorem exists_abs_sub_rpow_le {r η : ℝ} (hr : 1 < r) (hη : 0 < η) :
     ∃ K, 0 < K ∧ ∀ a b : ℝ, |a - b| ^ r ≤ η * (|a| ^ r + |b| ^ r) + K * rpowGap r a b := by
   have h0 : 0 < r := by linarith
@@ -66,7 +66,7 @@ theorem exists_abs_sub_rpow_le {r η : ℝ} (hr : 1 < r) (hη : 0 < η) :
   let S : Set (ℝ × ℝ) := Metric.sphere 0 1 ∩ {z | η * (|z.1| ^ r + |z.2| ^ r) ≤ |z.1 - z.2| ^ r}
   have hS : IsCompact S :=
     (isCompact_sphere _ _).inter_right (isClosed_le (continuous_const.mul hn) hd)
-  -- stała na sferze
+  -- Choose the constant on the unit sphere.
   obtain ⟨K, hK, hKS⟩ : ∃ K, 0 < K ∧ ∀ z ∈ S, |z.1 - z.2| ^ r ≤ K * rpowGap r z.1 z.2 := by
     have hpos : ∀ z ∈ S, 0 < rpowGap r z.1 z.2 := by
       rintro z ⟨hz, hz'⟩
@@ -115,7 +115,7 @@ theorem exists_abs_sub_rpow_le {r η : ℝ} (hr : 1 < r) (hη : 0 < η) :
 
 variable {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
 
-/-- ℓ_p(ι) jest jednostajnie wypukła dla każdego 1 < p < ∞ i dowolnego zbioru indeksów. -/
+/-- The space ℓ_p(ι) is uniformly convex for every 1 < p < ∞ and every index set. -/
 theorem uniformConvexSpace_lp (ι : Type) (h1 : 1 < p) (ht : p ≠ ∞) :
     UniformConvexSpace (lp (fun _ : ι => ℝ) p) := by
   have hr : 1 < p.toReal := by
@@ -161,7 +161,7 @@ theorem uniformConvexSpace_lp (ι : Type) (h1 : 1 < p) (ht : p ≠ ∞) :
 
 variable {ι : Type} {E : ι → Type} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
 
-/-- Lemat 4.8 dla sum ℓ_p, 1 ≤ p < ∞, bez dodatkowych założeń. -/
+/-- Lemma 4.8 for ℓ_p-sums, 1 ≤ p < ∞, without additional assumptions. -/
 theorem hasStar_lpSum (ht : p ≠ ∞) (hs : ∀ i, HasStar (E i)) : HasStar (lp E p) := by
   rcases hp.out.eq_or_lt with h | h
   · subst h
@@ -171,7 +171,7 @@ theorem hasStar_lpSum (ht : p ≠ ∞) (hs : ∀ i, HasStar (E i)) : HasStar (lp
 
 variable [∀ i, CompleteSpace (E i)] {A : Set (lp E p)}
 
-/-- Propozycja 4.9 dla sum ℓ_p, 1 < p < ∞, bez dodatkowych założeń. -/
+/-- Proposition 4.9 for ℓ_p-sums, 1 < p < ∞, without additional assumptions. -/
 theorem normalStructureStar_lpSum (h1 : 1 < p) (ht : p ≠ ∞) (hw : WeaklyCompact A)
     (hc : Convex ℝ A) (hs : ∀ i, HasNormalStructureStar ((fun x : lp E p => x i) '' A)) :
     HasNormalStructureStar A :=

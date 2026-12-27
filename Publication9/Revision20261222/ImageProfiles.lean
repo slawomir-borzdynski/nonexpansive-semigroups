@@ -4,8 +4,8 @@ public import Publication9.Revision20261222.MinimalConvexFamilies
 import Publication9.UltrafilterDistanceProfiles
 import Publication9.ActionReduction
 
-/-! Profil obrazu i przykład z homotetią przed definicją 3.2
-(Main-2026-12-22.tex, wiersze 195–201). -/
+/-! The image profile and the homothety
+example preceding Definition 3.2. -/
 
 @[expose] public section
 noncomputable section
@@ -15,10 +15,10 @@ namespace Publication9.Revision20261222
 variable {S X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {C : Set X}
 
-/-- Zbiór B w przestrzeni docelowej odwzorowania U. -/
+/-- The set B in the target space of U. -/
 def imageHull {I : Type} (U : I → Y) : Set Y := closure (convexHull ℝ (range U))
 
-/-- Założenia o U w §3, łącznie z równością (3.3). -/
+/-- The hypotheses on U in Section 3, including equality (3.3). -/
 structure HasImageProfile (L : S → Set (Ultrafilter C)) (d : S) (k : ℝ) (U : C → Y) : Prop where
   pos : 0 < k
   le_one : k ≤ 1
@@ -32,8 +32,8 @@ variable [Monoid S] {T : NonexpansiveAction S C} {A : S → Set X}
     {L : S → Set (Ultrafilter C)} {d : S} {k : ℝ}
 
 omit [NormedSpace ℝ X] in
-/-- Górne oszacowanie w (3.3) wraz z istnieniem granicy.
-Do konstrukcji profilu wystarcza ograniczoność obrazu. -/
+/-- The upper bound in (3.3) and existence of the limit.
+A bounded image suffices to construct the profile. -/
 theorem image_profile_le (hL : ProfileFamily T A L) (U : C → Y)
     (hlip : ∀ b x : C, ‖U b - U x‖ ≤ k * ‖(b : X) - x‖)
     (hb : Bornology.IsBounded (range U)) {ν : Ultrafilter C} (hν : ν ∈ L d)
@@ -55,11 +55,11 @@ theorem image_profile_le (hL : ProfileFamily T A L) (U : C → Y)
   exact closure_minimal (convexHull_min hsub hc)
     (isClosed_le (F.lipschitz ν).continuous continuous_const) hy
 
-/-- Złożenie działania z homotetią o środku c i skali k. -/
+/-- Compose the action map with the homothety of center c and ratio k. -/
 def homothetyImage (T : NonexpansiveAction S C) (d : S) (c : C) (k : ℝ) (b : C) : X :=
   T.map d (AffineMap.homothety (c : X) k (b : X))
 
-/-- Przykład po (3.3), z kontrolą dziedziny i słabej zwartości B. -/
+/-- The example following (3.3), including the domain conditions and weak compactness of B. -/
 theorem homothety_image_profile (hL : ProfileFamily T A L) (hw : WeaklyCompact C)
     (hc : Convex ℝ C) (c : C) (hk : 0 < k) (hk1 : k ≤ 1) (d : S) :
     imageHull (homothetyImage T d c k) ⊆ C ∧
@@ -79,7 +79,7 @@ theorem homothety_image_profile (hL : ProfileFamily T A L) (hw : WeaklyCompact C
     (convex_convexHull ℝ (range U)).closure hB, ?_⟩
   intro ν hν y hy
   obtain ⟨R, hR, ht⟩ := image_profile_le hL U hlip (hw.isBounded.subset hu) hν hy
-  -- Profil w dν zapisujemy jako granicę w ν.
+  -- Express the profile at dν as a limit along ν.
   have hdν : liftAction (onDomain T) d ν ∈ L 1 :=
     hL.maps 1 d (by rwa [one_mul])
   have hd : Tendsto (fun b : C => ‖T.map d b - y‖) (ν : Filter C)

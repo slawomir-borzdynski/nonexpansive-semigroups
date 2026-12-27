@@ -4,8 +4,8 @@ public import Publication9.Revision20261222.AUSTrees
 public import Publication9.Revision20261222.CZeroSum
 public import Publication9.Revision20261222.NullSimplex
 
-/-! Sumy c₀ przestrzeni z własnością Schura (Main-2026-12-27.tex, wiersze 517–524).
-Takie sumy spełniają (*), podobnie jak przestrzenie izomorficzne z ich podprzestrzeniami. -/
+/-! The c₀-sum of spaces with the Schur property satisfies (*),
+as does every space isomorphic to a subspace of such a sum. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ open Set Filter Topology
 open scoped Classical ENNReal
 namespace Publication9.Revision20261222
 
-/-- Własność Schura: każdy ciąg słabo zbieżny do zera dąży do zera w normie. -/
+/-- The Schur property means that every weakly null sequence converges to zero in norm. -/
 def HasSchur (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop :=
   ∀ u : ℕ → E, WeakTendsto u atTop 0 → Tendsto u atTop (𝓝 0)
 
@@ -36,7 +36,7 @@ theorem HasSchur.of_bounded_below (h : HasSchur X) (J : Y →L[ℝ] X) {c : ℝ}
   rw [norm_zero, mul_zero] at h2
   exact squeeze_zero_norm (fun k => hJ (u k)) h2
 
-/-- Wybór gałęzi dla funkcji Φ(x) = max{1/n, ‖x‖} z wiersza 523, po przeskalowaniu przez n. -/
+/-- Select a branch for Φ(x) = max{1/n, ‖x‖} after rescaling by n. -/
 theorem IsTree.norm_branch {D : Set X} {n : ℕ} {v : List ℕ → X}
     (ht : IsTree D (1 / (n : ℝ)) n v) (hn : 0 < n) {η : ℝ}
     (h : ∀ (x : X) (u : ℕ → X), WeakTendsto u atTop 0 → (∀ k, ‖u k‖ ≤ 1) →
@@ -68,8 +68,8 @@ theorem IsTree.norm_branch {D : Set X} {n : ℕ} {v : List ℕ → X}
     rw [Nat.cast_succ, add_mul, one_mul, ← add_assoc]
     exact add_le_add_left (max_le hbound (le_add_of_nonneg_right (by positivity))) η
 
-/-- Jeżeli mały słabo zerowy krok powiększa max{‖x‖, 1} dowolnie mało, to zachodzi (*).
-Przekrojem jest cały zbiór D. -/
+/-- If a small weakly null step can increase max{‖x‖, 1} by arbitrarily
+little, then (*) holds with the whole set D as the slice. -/
 theorem hasStar_of_norm_step
     (h : ∀ η : ℝ, 0 < η → ∀ (x : X) (u : ℕ → X), WeakTendsto u atTop 0 → (∀ k, ‖u k‖ ≤ 1) →
       ∃ k, ‖x + u k‖ ≤ max ‖x‖ 1 + η) : HasStar X := by
@@ -96,8 +96,8 @@ end Step
 section Sum
 variable {ι : Type} {E : ι → Type} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
 
-/-- Nierówność z wiersza 521 z dowolnie małym błędem. Poza skończonym zbiorem współrzędnych
-x jest małe, a na tym zbiorze współrzędne u_k dążą do zera w normie. -/
+/-- The estimate with an arbitrarily small error. Outside a finite set of
+coordinates x is small. On this set the coordinates of u_k tend to zero in norm. -/
 theorem cZeroSum_eventually_norm_add_le (hs : ∀ i, HasSchur (E i)) (x : CZeroSum E)
     {u : ℕ → CZeroSum E} (hu : WeakTendsto u atTop 0) {η : ℝ} (hη : 0 < η) :
     ∀ᶠ k in atTop, ‖x + u k‖ ≤ max ‖x‖ ‖u k‖ + η := by
@@ -119,7 +119,7 @@ theorem cZeroSum_eventually_norm_add_le (hs : ∀ i, HasSchur (E i)) (x : CZeroS
     exact add_le_add ((cZeroSum_norm_coord_le (u k) i).trans (le_max_right _ _)) hi.le
   · exact add_le_add ((cZeroSum_norm_coord_le x i).trans (le_max_left _ _)) (hk i hi).le
 
-/-- Nierówność z wiersza 521: limsup ‖x + u_k‖ ≤ max{‖x‖, limsup ‖u_k‖}. -/
+/-- The estimate limsup ‖x + u_k‖ ≤ max{‖x‖, limsup ‖u_k‖}. -/
 theorem cZeroSum_limsup_norm_add_le (hs : ∀ i, HasSchur (E i)) (x : CZeroSum E)
     {u : ℕ → CZeroSum E} (hu : WeakTendsto u atTop 0) :
     limsup (fun k => ‖x + u k‖) atTop ≤ max ‖x‖ (limsup (fun k => ‖u k‖) atTop) := by
@@ -138,7 +138,7 @@ theorem cZeroSum_limsup_norm_add_le (hs : ∀ i, HasSchur (E i)) (x : CZeroSum E
       (h2.le.trans (add_le_add_left (le_max_right _ _) _))
   linarith
 
-/-- Wiersze 517–523: c₀-suma dowolnej rodziny przestrzeni z własnością Schura spełnia (*). -/
+/-- The c₀-sum of any family of spaces with the Schur property satisfies (*). -/
 theorem hasStar_cZeroSum_of_schur (hs : ∀ i, HasSchur (E i)) : HasStar (CZeroSum E) := by
   refine hasStar_of_norm_step fun η hη x u hu hb => ?_
   obtain ⟨k, hk⟩ := (cZeroSum_eventually_norm_add_le hs x hu hη).exists
@@ -146,12 +146,12 @@ theorem hasStar_cZeroSum_of_schur (hs : ∀ i, HasSchur (E i)) : HasStar (CZeroS
 
 variable {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Wiersz 524, pierwsza teza: przestrzeń izomorficzna z podprzestrzenią takiej sumy. -/
+/-- The same holds for a space isomorphic to a subspace of such a sum. -/
 theorem hasStar_of_bounded_below_cZeroSum (hs : ∀ i, HasSchur (E i)) (J : Y →L[ℝ] CZeroSum E)
     {c : ℝ} (hc : 0 < c) (hJ : ∀ y, ‖y‖ ≤ c * ‖J y‖) : HasStar Y :=
   hasStar_of_bounded_below (hasStar_cZeroSum_of_schur hs) J hc hJ
 
-/-- Wiersz 524, druga teza: retrakcja dla każdej półgrupy lewostronnie odwracalnej. -/
+/-- The retraction conclusion for every left reversible semigroup. -/
 theorem rf0InvLR_of_bounded_below_cZeroSum [CompleteSpace Y] (hs : ∀ i, HasSchur (E i))
     (J : Y →L[ℝ] CZeroSum E) {c : ℝ} (hc : 0 < c) (hJ : ∀ y, ‖y‖ ≤ c * ‖J y‖)
     {D : Set Y} (hn : D.Nonempty) (hw : WeaklyCompact D) (hcv : Convex ℝ D) : HasRF0InvLR D :=

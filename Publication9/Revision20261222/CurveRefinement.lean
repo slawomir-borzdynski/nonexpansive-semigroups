@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.PiecewiseCurves
 public import Publication9.Revision20261222.SlopeSet
 
-/-! Krok 3 dowodu propozycji 5.2 (Main-2026-12-27.tex, wiersze 759–777): zagęszczenie
-kawałkami afinicznej pętli zachowuje jej wartości w zadanych punktach, pozostaje w zbiorze K
-i ma w pobliżu każdego punktu sieczne o nachyleniach odległych o więcej niż ε. -/
+/-! Step 3 of Proposition 5.2. Refine a piecewise affine loop while
+preserving its values at prescribed points and keeping it inside K.
+Near each point the refined loop has secant slopes more than ε apart. -/
 
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Przeniesienie krzywej z [0,1] na [a,b] zachowuje nachylenia. -/
+/-- Transport a curve from [0,1] to [a,b] while preserving its slopes. -/
 theorem AffinePieces.scale {Q : Set X} {p : ℝ → X} (hp : AffinePieces Q 0 1 p) {a b : ℝ}
     (hab : a < b) (x : X) :
     AffinePieces Q a b fun u => x + (b - a) • p ((u - a) / (b - a)) := by
@@ -38,7 +38,7 @@ theorem AffinePieces.scale {Q : Set X} {p : ℝ → X} (hp : AffinePieces Q 0 1 
   change x + (b - a) • p ((r - a) / (b - a)) = _
   rw [h1, smul_add, smul_smul, h2, add_assoc]
 
-/-- Punkty podziału: każdy punkt leży w kawałku o końcach ze skończonego zbioru. -/
+/-- Breakpoints. Every point belongs to a piece with endpoints in a finite set. -/
 theorem AffinePieces.exists_nodes {Q : Set X} {η : ℝ → X} {a b : ℝ} (h : AffinePieces Q a b η)
     (hab : a < b) : ∃ N : Finset ℝ, ∀ u ∈ Icc a b, ∃ c ∈ N, ∃ d ∈ N, a ≤ c ∧ c ≤ u ∧ u ≤ d ∧
       d ≤ b ∧ c < d ∧ ∃ q ∈ Q, η d = η c + (d - c) • q := by
@@ -63,7 +63,7 @@ theorem AffinePieces.exists_nodes {Q : Set X} {η : ℝ → X} {a b : ℝ} (h : 
 
 variable {K D : Set X} {ε δ : ℝ}
 
-/-- Punkt K można przesunąć o małą wielokrotność całej krzywej o nachyleniach z D. -/
+/-- A point of K can be displaced by a small multiple of an entire curve with slopes in D. -/
 theorem SlopeData.exists_uniform_move (h : SlopeData K D ε) {Q : Set X} (hQ : Q ⊆ D) {p : ℝ → X}
     (hp : AffinePieces Q 0 1 p) {y : X} (hy : y ∈ K) :
     ∃ θ₀ : ℝ, 0 < θ₀ ∧ ∀ θ ∈ Icc (0 : ℝ) θ₀, ∀ u ∈ Icc (0 : ℝ) 1, y + θ • (p u - p 0) ∈ K := by
@@ -92,8 +92,8 @@ theorem SlopeData.exists_uniform_move (h : SlopeData K D ε) {Q : Set X} (hQ : Q
     exact hm _ ⟨mul_nonneg hθ.1 (by linarith [hu.1]),
       (mul_le_of_le_one_right hθ.1 (by linarith [hu.2])).trans hθ.2⟩
 
-/-- Krzywa η zagęszcza krzywą γ na [s,t] w skali δ. Ma te same wartości w punktach N,
-a N' zawiera końce przedziałów I ⊇ J z kroku 4. -/
+/-- The curve η refines γ on [s,t] at scale δ. It agrees with γ on N,
+and N' contains the endpoints of the intervals I ⊇ J used in Step 4. -/
 structure Refines (K D : Set X) (ε δ : ℝ) (N : Finset ℝ) (γ : ℝ → X) (s t : ℝ) (η : ℝ → X)
     (N' : Finset ℝ) : Prop where
   pieces : AffinePieces D s t η
@@ -169,7 +169,7 @@ theorem Refines.trans (hε : 0 ≤ ε) {N N₁ N₂ : Finset ℝ} {γ η₁ η�
             fun u hu => by simp only [he2 hu]]
           exact h2.variation
 
-/-- Zagęszczenie jednego kawałka afinicznego. -/
+/-- Refine a single affine piece. -/
 theorem SlopeData.exists_refines_piece (h : SlopeData K D ε) (hδ : 0 < δ) {N : Finset ℝ}
     {γ : ℝ → X} {s t : ℝ} (hst : s < t) {v : X} (hv : v ∈ D)
     (hl : ∀ r ∈ Icc s t, γ r = γ s + (r - s) • v) (hs : γ s ∈ K) (ht : γ t ∈ K)
@@ -258,7 +258,7 @@ theorem SlopeData.exists_refines_piece (h : SlopeData K D ε) (hδ : 0 < δ) {N 
     rw [h3, norm_smul, Real.norm_of_nonneg (sub_nonneg.mpr hcd.le), mul_comm]
     exact mul_le_mul_of_nonneg_left hq.le (sub_nonneg.mpr hcd.le)
 
-/-- Krok 3: zagęszczenie krzywej na całym [0,1]. -/
+/-- Step 3. Refine the curve on all of [0,1]. -/
 theorem SlopeData.exists_refinement (h : SlopeData K D ε) {γ : ℝ → X}
     (hγ : AffinePieces D 0 1 γ) (hK : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ K) (N : Finset ℝ)
     (hδ : 0 < δ) : ∃ η N', Refines K D ε δ N γ 0 1 η N' := by

@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.PiecewiseCurves
 public import Publication9.Revision20261222.Statements
 
-/-! Lemat 5.1 (Main-2026-12-27.tex, wiersze 679–707): ograniczony zbiór D jest dentowalny
-wtedy i tylko wtedy, gdy rodzina R(D) jest stabilna w wahaniu. Dotyczy pojedynczego zbioru. -/
+/-! Lemma 5.1. A bounded set D is dentable exactly when the family R(D)
+is stable in variation. This criterion applies to an individual set. -/
 
 @[expose] public section
 noncomputable section
@@ -14,20 +14,20 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Wahanie krzywej na [0,1]. -/
+/-- The variation of a curve on [0,1]. -/
 def curveVariation (γ : C(I, X)) : ℝ≥0∞ := eVariationOn γ univ
 
-/-- Rodzina krzywych jest stabilna w wahaniu (wiersze 680–681): dla każdego ε > 0 ma niepusty
-względnie otwarty podzbiór, w którym każde dwie krzywe spełniają Var(η − γ) < ε.
-Topologia pochodzi z metryki jednostajnej na C([0,1], X). -/
+/-- A family of curves is stable in variation if for every ε > 0 it
+has a nonempty relatively open subset in which every pair satisfies
+Var(η − γ) < ε. We use the uniform metric on C([0,1], X). -/
 def StableInVariation (R : Set C(I, X)) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ U : Set C(I, X), IsOpen U ∧ (R ∩ U).Nonempty ∧
     ∀ γ ∈ R ∩ U, ∀ η ∈ R ∩ U, curveVariation (η - γ) < ENNReal.ofReal ε
 
-/-- Zbiór dentowalny: ma przekroje o dowolnie małej średnicy (wiersz 121). -/
+/-- A dentable set has slices of arbitrarily small diameter. -/
 def Dentable (D : Set X) : Prop := ∀ ε : ℝ, 0 < ε → ∃ A, IsSlice D A ∧ Metric.diam A < ε
 
-/-- Rodzina R(D): krzywe kawałkami afiniczne z początkiem w zerze i nachyleniami w D. -/
+/-- R(D) consists of piecewise affine curves starting at zero with slopes in D. -/
 def slopeFamily (D : Set X) : Set C(I, X) :=
   {γ | γ 0 = 0 ∧ AffinePieces D 0 1 (extendUnitCurve γ)}
 
@@ -41,7 +41,7 @@ theorem curveVariation_eq (γ : C(I, X)) :
     curveVariation γ = eVariationOn (extendUnitCurve γ) (Icc 0 1) :=
   (eVariationOn_extend_unit γ).symm
 
-/-- Krzywa na [0,1] jako element C([0,1], X). -/
+/-- A curve on [0,1] as an element of C([0,1], X). -/
 def unitCurve (η : ℝ → X) (h : ContinuousOn η (Icc 0 1)) : C(I, X) :=
   ⟨fun t => η t, continuousOn_iff_continuous_domRestrict.mp h⟩
 
@@ -59,7 +59,7 @@ theorem curveVariation_unitCurve_sub {η : ℝ → X} (h : ContinuousOn η (Icc 
   rw [extendUnitCurve_apply _ ht, extendUnitCurve_apply _ ht]
   rfl
 
-/-- Oddzielanie z wiersza 682: brak dentowalności daje warunek (5.1). -/
+/-- Separation gives (5.1) when dentability fails. -/
 theorem exists_nondentable {D : Set X} (h : ¬ Dentable D) : ∃ ε : ℝ, 0 < ε ∧
     ∀ v ∈ D, v ∈ closure (convexHull ℝ {u ∈ D | ε ≤ ‖u - v‖}) := by
   by_contra! hc
@@ -76,7 +76,7 @@ theorem exists_nondentable {D : Set X} (h : ¬ Dentable D) : ∃ ε : ℝ, 0 < �
   rw [dist_eq_norm, ← sub_sub_sub_cancel_right y z v]
   linarith [norm_sub_le (y - v) (z - v), hs y hy, hs z hz]
 
-/-- Krzywa z R(D) bliska γ, która różni się od γ wahaniem co najmniej ε (wiersze 698–704). -/
+/-- A curve in R(D) uniformly close to γ whose difference from γ has variation at least ε. -/
 theorem exists_oscillating_refinement {D : Set X} {M ε δ : ℝ} (hM : ∀ v ∈ D, ‖v‖ ≤ M)
     (hε : 0 < ε) (hnd : ∀ v ∈ D, v ∈ closure (convexHull ℝ {u ∈ D | ε ≤ ‖u - v‖}))
     {γ : ℝ → X} (hγ : AffinePieces D 0 1 γ) (hδ : 0 < δ) :
@@ -185,7 +185,7 @@ theorem exists_oscillating_refinement {D : Set X} {M ε δ : ℝ} (hM : ∀ v �
   rw [sub_zero, mul_one] at h4
   exact ⟨η, h1, h2, h3, h4⟩
 
-/-- Lemat 5.1, kierunek ze stabilności do dentowalności (wiersze 698–705). -/
+/-- Lemma 5.1. Stability in variation implies dentability. -/
 theorem not_stable_slopeFamily {D : Set X} (hb : Bornology.IsBounded D) (h : ¬ Dentable D) :
     ¬ StableInVariation (slopeFamily D) := by
   intro hst
@@ -213,7 +213,7 @@ theorem not_stable_slopeFamily {D : Set X} (hb : Bornology.IsBounded D) (h : ¬ 
   rw [curveVariation_unitCurve_sub] at h1
   exact h1.not_ge hv
 
-/-- Lemat 5.1, kierunek z dentowalności do stabilności (wiersze 687–696). -/
+/-- Lemma 5.1. Dentability implies stability in variation. -/
 theorem stable_slopeFamily {D : Set X} (hne : D.Nonempty) (hb : Bornology.IsBounded D)
     (h : Dentable D) : StableInVariation (slopeFamily D) := by
   intro ε hε
@@ -228,7 +228,7 @@ theorem stable_slopeFamily {D : Set X} (hne : D.Nonempty) (hb : Bornology.IsBoun
   have hβ (v : X) (hv : v ∈ D) : f v ≤ β := le_csSup hfb (mem_image_of_mem f hv)
   have hρ : 0 < β - α := by linarith [hβ p hp.1, hp.2]
   have hb' : Bornology.IsBounded {x ∈ D | α < f x} := hb.subset fun _ hx => hx.1
-  -- oszacowanie ‖v − p‖ ≤ ε/8 + (1 − h(v))M
+  -- Use the estimate ‖v − p‖ ≤ ε/8 + (1 − h(v))M.
   have hest (v : X) (hv : v ∈ D) :
       ‖v - p‖ ≤ ε / 8 + M / (β - α) * (β - f v) := by
     have hk : 0 ≤ M / (β - α) := div_nonneg hM0 hρ.le
@@ -324,14 +324,14 @@ theorem stable_slopeFamily {D : Set X} (hne : D.Nonempty) (hb : Bornology.IsBoun
       change Φ η 1 + Φ γ 1 - (Φ η 0 + Φ γ 0) < ε
       linarith
 
-/-- Lemat 5.1: niepusty ograniczony zbiór D jest dentowalny wtedy i tylko wtedy, gdy rodzina
-R(D) jest stabilna w wahaniu. -/
+/-- Lemma 5.1. A nonempty bounded set D is dentable
+if and only if R(D) is stable in variation. -/
 theorem dentable_iff_stable_slopeFamily {D : Set X} (hne : D.Nonempty)
     (hb : Bornology.IsBounded D) : Dentable D ↔ StableInVariation (slopeFamily D) :=
   ⟨stable_slopeFamily hne hb, fun h => by_contra fun hD => not_stable_slopeFamily hb hD h⟩
 
-/-- Wiersz 707: X ma RNP wtedy i tylko wtedy, gdy R(D) jest stabilna w wahaniu dla każdego
-niepustego ograniczonego D. -/
+/-- X has the RNP if and only if R(D) is stable
+in variation for every nonempty bounded D. -/
 theorem rnp_iff_stable_slopeFamily [CompleteSpace X] : HasRNP X ↔
     ∀ D : Set X, D.Nonempty → Bornology.IsBounded D → StableInVariation (slopeFamily D) := by
   rw [rnp_iff_small_slices]

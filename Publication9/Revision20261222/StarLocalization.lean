@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.StarDifferenceSpan
 public import Publication9.Revision20261222.StarSeparable
 
-/-! Lokalizacja porażki (*) na ciągu z B, Main-2026-12-22.tex, wiersze 149–151. -/
+/-! Localize the failure of (*) to a sequence in B. -/
 
 @[expose] public section
 noncomputable section
@@ -13,8 +13,8 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {A B : Set X}
 
-/-- Dla ośrodkowego zbioru w domkniętej otoczce liniowej wystarcza
-przeliczalny podzbiór pierwotnych generatorów. -/
+/-- A separable subset of the closed linear span needs
+only countably many of the original generators. -/
 theorem exists_countable_closedSpan (ha : IsSeparable A)
     (h : A ⊆ (Submodule.span ℝ B).topologicalClosure) :
     ∃ C ⊆ B, C.Countable ∧ A ⊆ (Submodule.span ℝ C).topologicalClosure := by
@@ -75,7 +75,7 @@ theorem exists_sequence_not_hasStar (hn : B.Nonempty) (h : ¬ HasStar (differenc
   rw [one_mul]
   exact le_rfl
 
-/-- Wystarczy sprawdzić różnice względem jednego punktu. -/
+/-- It suffices to take differences from one fixed point. -/
 theorem differenceSpan_range_le {x : ℕ → X} {E : Submodule ℝ X}
     (hc : IsClosed (E : Set X)) (hx : ∀ n, x n - x 0 ∈ E) :
     differenceSpan (range x) ≤ E := by
@@ -86,7 +86,7 @@ theorem differenceSpan_range_le {x : ℕ → X} {E : Submodule ℝ X}
   rw [← sub_sub_sub_cancel_right (x i) (x j) (x 0)]
   exact E.sub_mem (hx i) (hx j)
 
-/-- Niezależne skalowanie różnic przez niezerowe liczby nie zmienia V. -/
+/-- Rescaling the differences independently by nonzero scalars leaves V unchanged. -/
 theorem differenceSpan_range_rescale (x : ℕ → X) {θ : ℕ → ℝ} (hθ : ∀ n, θ n ≠ 0) :
     differenceSpan (range (fun n => x 0 + θ n • (x n - x 0))) = differenceSpan (range x) := by
   let y := fun n => x 0 + θ n • (x n - x 0)
@@ -105,8 +105,8 @@ theorem differenceSpan_range_rescale (x : ℕ → X) {θ : ℕ → ℝ} (hθ : �
     rw [← he]
     exact sub_mem_differenceSpan (mem_range_self n) (mem_range_self 0)
 
-/-- W zbiorze wypukłym można zmniejszyć średnicę i wymusić zbieżność do
-pierwszego wyrazu, zachowując dokładnie tę samą przestrzeń różnic. -/
+/-- In a convex set we can shrink the diameter and force convergence
+to the first term while preserving the entire difference space. -/
 theorem exists_small_sequence_same_differenceSpan (hc : Convex ℝ B)
     {x : ℕ → X} (hx : range x ⊆ B) {δ : ℝ} (hδ : 0 < δ) :
     ∃ y : ℕ → X, range y ⊆ B ∧ y 0 = x 0 ∧ Tendsto y atTop (𝓝 (y 0)) ∧

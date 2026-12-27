@@ -2,7 +2,7 @@ module
 
 public import Publication9.Revision20261222.StarRoots
 
-/-! Dwie otwarte półprzestrzenie w lemacie 2.3 z Main-2026-12-22.tex, wiersze 136–138. -/
+/-! The two open half-spaces in Lemma 2.3. -/
 
 @[expose] public section
 noncomputable section
@@ -12,7 +12,7 @@ namespace Publication9.Revision20261222
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {D S : Set X} {ε δ : ℝ} {n : ℕ} {x : X}
 
-/-- W kombinacji wypukłej co najwyżej trzech punktów jedna waga wynosi co najmniej 1/3. -/
+/-- In a convex combination of at most three points some weight is at least 1/3. -/
 theorem exists_weight_ge_third {ι : Type} [Fintype ι] {w : ι → ℝ}
     (hc : Fintype.card ι ≤ 3) (hw : ∀ i, 0 < w i) (hs : ∑ i, w i = 1) :
     ∃ i, 1 / 3 ≤ w i ∧ w i ≤ 1 := by
@@ -28,8 +28,8 @@ theorem exists_weight_ge_third {ι : Type} [Fintype ι] {w : ι → ℝ}
     _ ≤ 3 * w i := mul_le_mul_of_nonneg_right (by exact_mod_cast hc) (hw i).le
   linarith only [h]
 
-/-- Po zastosowaniu twierdzenia Carathéodory’ego w płaszczyźnie wyróżniamy
-jeden składnik. Wstawienie w jego miejsce dowolnego punktu D daje punkt D. -/
+/-- After applying Carathéodory's theorem in the plane, single out one
+term. Replacing it by any point of D leaves the combination in D. -/
 theorem exists_affine_of_plane_convexHull (hc : Convex ℝ D) (hS : S ⊆ D)
     (p : X →ₗ[ℝ] ℝ × ℝ) {y : ℝ × ℝ} (hy : y ∈ convexHull ℝ (p '' S)) :
     ∃ r ∈ S, ∃ t : ℝ, 1 / 3 ≤ t ∧ t ≤ 1 ∧ ∃ c : X,
@@ -63,8 +63,8 @@ theorem exists_affine_of_plane_convexHull (hc : Convex ℝ D) (hS : S ⊆ D)
     rw [he, map_sum]
     simp only [map_smul, hp, hmean]
 
-/-- Przekształcenie afiniczne mnoży przez t zarówno ograniczenie kroku,
-jak i dolne oszacowanie odległości liści od korzenia. -/
+/-- The affine map scales both the step bound and the
+lower bound on leaf distances from the root by t. -/
 theorem HasTree.affine_far (ht : HasTree D {y | ε ≤ ‖y - x‖} δ n x)
     {t : ℝ} (ht₀ : 0 ≤ t) {c : X} (hm : MapsTo (fun u => t • u + c) D D) :
     HasTree D {y | t * ε ≤ ‖y - (t • x + c)‖} (t * δ) n (t • x + c) := by
@@ -85,7 +85,7 @@ theorem HasTree.affine_far (ht : HasTree D {y | ε ≤ ‖y - x‖} δ n x)
     rw [dist]
     exact mul_le_mul_of_nonneg_left (hl τ hτ) ht₀
 
-/-- Druga teza lematu 2.3. Próg N wybieramy przed wyborem wysokości drzewa. -/
+/-- The second assertion of Lemma 2.3. Choose the threshold N before the tree height. -/
 theorem exists_farTree_two_halfSpaces (hd : IsClosed D) (hc : Convex ℝ D)
     (hε : 0 < ε) (hf : ¬ HasStarOn D ε) (f g : StrongDual ℝ X) (a b : ℝ)
     (hne : (D ∩ {y | a < f y ∧ b < g y}).Nonempty) {N : ℕ} (hN : 1 ≤ N) :

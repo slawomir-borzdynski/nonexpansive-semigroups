@@ -5,7 +5,7 @@ public import Publication9.Revision20261222.WeakProducts
 public import Publication9.Revision20261222.FlatProfileChain
 public import Publication9.ActionReduction
 
-/-! Propozycja 4.9, wiersz 526 w Main-2026-12-22.tex. -/
+/-! Flat profiles of coordinate images in Proposition 4.9. -/
 
 @[expose] public section
 noncomputable section
@@ -14,8 +14,8 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Wspólna granica odległości po przejściu do dowolnego ultrafiltru
-zawierającego ogony ciągu. Podajemy również samą funkcję przenoszącą filtr. -/
+/-- The distances have a common limit along any ultrafilter containing the tails
+of the sequence. We also specify the map that pushes the filter forward. -/
 theorem flat_of_dist_sub {B : Set X} (u : ℕ → B) (hb : Bornology.IsBounded B)
     (ht : ∀ y ∈ B, ∀ z ∈ B, Tendsto (fun n => dist y (u n : X) - dist z (u n : X))
       atTop (𝓝 0)) {ω : Ultrafilter ℕ} (hω : (ω : Filter ℕ) ≤ atTop) :
@@ -48,7 +48,7 @@ theorem AbsoluteSum.flat_coordinate (h : AbsoluteSum p g v) (ha : DiametralSeque
   rintro _ ⟨y, hy, rfl⟩ _ ⟨z, hz, rfl⟩
   exact h.tendsto_coordinate_dist_sub ha hy hz i
 
-/-- Lemat 4.2 na obrazie otoczki, dla dowolnej własności podprzestrzeni. -/
+/-- Lemma 4.2 on the image of the hull for an arbitrary property of subspaces. -/
 theorem AbsoluteSum.differenceSpan_coordinate_rel {i : ι} [CompleteSpace (E i)]
     {P : Submodule ℝ (E i) → Prop} (hP : IsSubspaceProperty P)
     (h : AbsoluteSum p g v) (hw : WeaklyCompact A) (hc : Convex ℝ A)

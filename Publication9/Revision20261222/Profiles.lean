@@ -4,8 +4,8 @@ public import Publication9.Revision20261222.Families
 public import Publication9.Revision20261222.Convex
 public import Publication9.SequenceProfileRadius
 
-/-! Lemat 3.1 z Main-2026-12-22.tex i jego wersja dla rodzin ciągów.
-Promień i granice limsup pochodzą z wcześniejszej formalizacji. -/
+/-! Lemma 3.1 for points and families of sequences. We use
+the earlier results on the radius and limsup profiles. -/
 
 @[expose] public section
 noncomputable section
@@ -15,8 +15,8 @@ namespace Publication9.Revision20261222
 variable {S X Y : Type} [Monoid S] [NormedAddCommGroup X] [NormedSpace ℝ X]
     {C : Set X} {T : NonexpansiveAction S C}
 
-/-- Zasada stałości dla profili na rodzinie minimalnej. Wystarczą nierówności
-przesunięcia na odpowiednich składowych, bez niezmienniczości L₁. -/
+/-- Constancy of profiles on a minimal family follows from the shift
+inequalities on the relevant components. No invariance of L₁ is required. -/
 theorem constant_profiles [TopologicalSpace Y] [T2Space Y]
     {a : S → Y → Y} {L : S → Set Y} (hL : MinimalFamily a L)
     (hact : ∀ s, Continuous (a s)) (hone : ∀ y, a 1 y = y)
@@ -30,7 +30,7 @@ theorem constant_profiles [TopologicalSpace Y] [T2Space Y]
   have H : CompactFamily a L := hL.1
   have sub (s : S) : L s ⊆ L 1 := by simpa only [mul_one] using H.subset s 1
   have lift (s : S) : a s '' L s = L 1 := by simpa only [one_mul] using hlift 1 s
-  -- Minimalność dziedziny stosujemy bezpośrednio do podpoziomic maksimum.
+  -- Apply minimality of the domain directly to the sublevel sets of the maximum.
   have propagate (p : X) (hp : p ∈ C) (r : ℝ) (hr : ∀ w ∈ L 1, f w p ≤ r) :
       ∀ q ∈ C, ∀ w ∈ L 1, f w q ≤ r := by
     let V := {q | q ∈ C ∧ ∀ w ∈ L 1, f w q ≤ r}
@@ -65,7 +65,7 @@ theorem constant_profiles [TopologicalSpace Y] [T2Space Y]
       (propagate p hp (f w p) (fun _ hz => h hz) p₀ hp₀ w₀ hw₀)⟩
   obtain ⟨w, hw, hflat⟩ := exists_constant_of_compact_max ⟨p₀, hp₀⟩ (H.compact 1)
     f r (fun p _ => (hcont p).continuousOn) (fun z _ => hconv z) upper att
-  -- Płaskość po przesunięciu definiuje mniejszą rodzinę.
+  -- Flatness after a shift defines a smaller family.
   let M (s : S) := {z | z ∈ L s ∧ ∀ p ∈ C, f (a s z) p = r}
   have hM : CompactFamily a M := by
     refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
@@ -91,7 +91,7 @@ theorem constant_profiles [TopologicalSpace Y] [T2Space Y]
   have hm : z ∈ M 1 := (congrFun heq 1).subset hz
   simpa only [hone] using hm.2 p hp
 
-/-- βA jako domknięto-otwarty podzbiór ultrafiltrów na zbiorze indeksów. -/
+/-- View βA as a clopen subset of the ultrafilters on the index set. -/
 def beta {I : Type} (A : Set I) : Set (Ultrafilter I) := {w | A ∈ w}
 
 variable {I : Type} {b : S → I → I}
@@ -112,8 +112,8 @@ theorem beta_compactFamily {A : S → Set I} (hn : ∀ s, (A s).Nonempty)
     obtain ⟨i, hi⟩ := hn s
     exact ⟨pure i, Ultrafilter.mem_pure.mpr hi⟩
 
-/-- Uogólniona wersja Goebla–Karlovitza. Ta sama rodzina obsługuje wszystkie
-zgodne z działaniem układy ciągów, niezależnie od zbioru indeksów I. -/
+/-- Generalized Goebel–Karlovitz lemma for sequences. For any index set
+I, the same family works for all equivariant systems of sequences. -/
 theorem generalized_goebel [Nonempty I] (hLR : LeftReversible S)
     (hb1 : ∀ i, b 1 i = i) (hbmul : ∀ s t i, b (s * t) i = b s (b t i))
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
@@ -174,12 +174,12 @@ theorem generalized_goebel [Nonempty I] (hLR : LeftReversible S)
     rw [← hr w hw' p hp]
     exact F.tendsto w p
 
-/-- Działanie ograniczone do typu punktów dziedziny. -/
+/-- Restrict the action to the subtype of points in the domain. -/
 def onDomain (T : NonexpansiveAction S C) (s : S) (x : C) : C :=
   ⟨T.map s x, T.mapsTo s x.property⟩
 
-/-- Lemat 3.1 po dołączeniu jedynki, jak na początku §3. Wniosek o profilu
-obowiązuje dla każdej rodziny minimalnej, nawet bez podania ograniczeń A. -/
+/-- Lemma 3.1 for points after adjoining an identity as in Section 3. The conclusion
+holds for every minimal family, even without specifying the constraints A. -/
 theorem flat_distance_profiles (hLR : LeftReversible S)
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (hmin : MinimalInvariant T) (h1 : ∀ x ∈ C, T.map 1 x = x)

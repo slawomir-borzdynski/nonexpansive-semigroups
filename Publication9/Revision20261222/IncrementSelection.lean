@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.UniformWeights
 import Publication9.AdaptiveTools
 
-/-! Lemat 3.5, wiersze 341–342 w Main-2026-12-22.tex. -/
+/-! The final selection in Lemma 3.5. -/
 
 @[expose] public section
 noncomputable section

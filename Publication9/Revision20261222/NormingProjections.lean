@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.SliceApproximation
 
-/-! Lemat 4.8, wiersze 505–507 w Main-2026-12-22.tex.
-Wybór przekroju w argumencie Landesa. -/
+/-! Lemma 4.8. Choosing a slice
+in Landes's argument. -/
 
 @[expose] public section
 noncomputable section
@@ -13,11 +13,11 @@ namespace Publication9.Revision20261222
 variable {X ι : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {D : Set X} {P : ι → X →L[ℝ] X}
 
-/-- Normę każdego wektora można przybliżyć od dołu przez normy jego obrazów. -/
+/-- The norms of the images approximate the norm of each vector from below. -/
 def NormingFamily (P : ι → X →L[ℝ] X) : Prop :=
   ∀ x : X, ∀ a : ℝ, a < ‖x‖ → ∃ i, a < ‖P i x‖
 
-/-- Próg δ jest wspólny dla wszystkich rzutów i wszystkich x z kuli o promieniu M. -/
+/-- The same threshold δ works for all projections and all x in the ball of radius M. -/
 def SmallProjectionTails (P : ι → X →L[ℝ] X) : Prop :=
   ∀ M : ℝ, 0 ≤ M → ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧
     ∀ i x, ‖x‖ ≤ M → M - δ < ‖P i x‖ → ‖x - P i x‖ < ε

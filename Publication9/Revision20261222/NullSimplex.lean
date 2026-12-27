@@ -3,17 +3,17 @@ module
 public import Publication9.Revision20261222.CZeroTrees
 public import Publication9.Revision20261222.WeakProducts
 
-/-! Zbiór H z przykładów 4.10 i 4.11 (Main-2026-12-22.tex, wiersze 558–559).
-Domknięta otoczka wypukła zera i ciągu słabo zbieżnego do zera w dowolnej
-przestrzeni Banacha jest słabo zwarta. Jej punkty to sumy szeregów
-o nieujemnych współczynnikach z sumą co najwyżej jeden. -/
+/-! The set H in Examples 4.10 and 4.11. In a Banach space
+the closed convex hull of zero and a weakly null sequence
+is weakly compact. Its points are sums of series with
+nonnegative coefficients adding up to at most one. -/
 
 @[expose] public section
 noncomputable section
 open Set Filter Topology
 namespace Publication9.Revision20261222
 
-/-- Nieujemne ciągi o sumie co najwyżej jeden. -/
+/-- Nonnegative sequences with sum at most one. -/
 def subWeights : Set (ℕ → ℝ) :=
   {a | (∀ n, 0 ≤ a n) ∧ ∀ s : Finset ℕ, ∑ n ∈ s, a n ≤ 1}
 
@@ -54,7 +54,7 @@ theorem single_mem_subWeights (n : ℕ) : (Pi.single n 1 : ℕ → ℝ) ∈ subW
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Domknięta otoczka wypukła zera i wektorów uₙ. -/
+/-- The closed convex hull of zero and the vectors uₙ. -/
 def nullSimplex (u : ℕ → E) : Set E := closedConvexHull ℝ (insert 0 (range u))
 
 theorem zero_mem_nullSimplex (u : ℕ → E) : (0 : E) ∈ nullSimplex u :=
@@ -71,7 +71,7 @@ theorem weakTendsto_dual {ι : Type} {l : Filter ι} {u : ι → E} {x : E} (h :
     (f : StrongDual ℝ E) : Tendsto (fun i => f (u i)) l (𝓝 (f x)) :=
   ((WeakBilin.eval_continuous (topDualPairing ℝ E).flip f).tendsto _).comp h
 
-/-- Ciąg słabo zbieżny do zera jest ograniczony. -/
+/-- Every weakly null sequence is bounded. -/
 theorem exists_norm_le_of_weakNull {u : ℕ → E} (hu : WeakTendsto u atTop 0) :
     ∃ M : ℝ, 0 ≤ M ∧ ∀ n, ‖u n‖ ≤ M := by
   have hpt (f : StrongDual ℝ E) :
@@ -91,7 +91,7 @@ theorem summable_subWeights_smul [CompleteSpace E] {u : ℕ → E} (hu : WeakTen
   rw [norm_smul, Real.norm_of_nonneg (ha.1 n)]
   exact mul_le_mul_of_nonneg_left (hM n) (ha.1 n)
 
-/-- Ogon szeregu ∑ aₙcₙ szacuje się jednostajnie po wagach a. -/
+/-- A uniform bound on the tail of ∑ aₙcₙ over all weights a. -/
 theorem continuous_weighted_tsum {c : ℕ → ℝ} (hc : Tendsto c atTop (𝓝 0)) :
     Continuous fun a : subWeights => ∑' n, a.1 n * c n := by
   have hu : TendstoUniformly (fun N (a : subWeights) => ∑ n ∈ Finset.range N, a.1 n * c n)
@@ -138,7 +138,7 @@ theorem weaklyCompact_weighted_sums [CompleteSpace E] {u : ℕ → E}
   unfold WeaklyCompact
   rwa [image_image, image_eq_range]
 
-/-- Opis zbioru H przez współczynniki. -/
+/-- Description of H in terms of coefficients. -/
 theorem nullSimplex_eq_image [CompleteSpace E] {u : ℕ → E} (hu : WeakTendsto u atTop 0) :
     nullSimplex u = (fun a : ℕ → ℝ => ∑' n, a n • u n) '' subWeights := by
   apply Subset.antisymm
@@ -170,7 +170,7 @@ theorem nullSimplex_eq_image [CompleteSpace E] {u : ℕ → E} (hu : WeakTendsto
       · exact zero_mem_nullSimplex u
       · exact mem_nullSimplex_self u n
 
-/-- Słaba zwartość H (wiersz 558). -/
+/-- Weak compactness of H. -/
 theorem weaklyCompact_nullSimplex [CompleteSpace E] {u : ℕ → E}
     (hu : WeakTendsto u atTop 0) : WeaklyCompact (nullSimplex u) := by
   rw [nullSimplex_eq_image hu]

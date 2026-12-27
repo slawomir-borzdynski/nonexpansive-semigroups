@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.StarProducts
 
-/-! Lemat 4.8, wiersze 508–510 w Main-2026-12-22.tex.
-Część argumentu Landesa wspólna dla obu typów sum. -/
+/-! Lemma 4.8. The part of Landes's
+argument common to both types of sums. -/
 
 @[expose] public section
 noncomputable section
@@ -49,7 +49,7 @@ theorem hasStarOn_of_slice_approximation (hb : Bornology.IsBounded D)
     exact projected_leaf_lower (htail x ⟨hx.1, hx.2.1⟩)
       (htail _ ⟨hm.1, hm.2.1⟩) (hl τ hτ)
 
-/-- Operator i przekrój można dobierać osobno dla każdego D i każdej tolerancji. -/
+/-- The operator and slice may be chosen separately for each D and each tolerance. -/
 theorem hasStar_of_slice_approximation
     (h : ∀ D : Set X, D.Nonempty → Bornology.IsBounded D → IsClosed D → Convex ℝ D →
       ∀ δ : ℝ, 0 < δ → ∃ (P : X →L[ℝ] X) (A : Set X),

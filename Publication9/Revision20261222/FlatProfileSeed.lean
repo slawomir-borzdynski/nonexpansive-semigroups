@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.NormalStructure
 import Mathlib.Analysis.Convex.TotallyBounded
 
-/-! Lemat 4.2, wiersze 376–379 w Main-2026-12-22.tex. -/
+/-! The initial set for the flat profile construction in Lemma 4.2. -/
 
 @[expose] public section
 noncomputable section
@@ -46,7 +46,7 @@ theorem diam_pos_of_not_hasStar (hb : Bornology.IsBounded B)
     (h : ¬ HasStar (differenceSpan B)) : 0 < Metric.diam B :=
   isSubspaceProperty_star.diam_pos hb h
 
-/-- Własności H₀ wspólne dla obu konstrukcji w lemacie 4.2. -/
+/-- Properties of H₀ shared by both constructions in Lemma 4.2. -/
 structure FlatProfileSeed (P : Submodule ℝ X → Prop) (B : Set X) (r : ℝ) (H : Set X) : Prop where
   subset : H ⊆ B
   nonempty : H.Nonempty

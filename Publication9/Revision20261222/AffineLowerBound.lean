@@ -2,7 +2,7 @@ module
 
 public import Publication9.Basic
 
-/-! Dolne oszacowanie z lematu 2.1(b) w Main-2026-12-22.tex. -/
+/-! The lower bound in Lemma 2.1(b). -/
 
 @[expose] public section
 noncomputable section
@@ -11,8 +11,8 @@ namespace Publication9.Revision20261222
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {K : Set V}
 
-/-- Każdy punkt otoczki afinicznej zbioru wypukłego leży na przedłużeniu
-odcinka o końcach w tym zbiorze. -/
+/-- Every point of the affine hull of a convex set lies on
+an extension of a segment with endpoints in the set. -/
 theorem exists_affine_extrapolation (hK : Convex ℝ K) {y : V} (hy : y ∈ affineSpan ℝ K) :
     ∃ y₁ ∈ K, ∃ y₂ ∈ K, ∃ t : ℝ, 0 ≤ t ∧ y = (1 + t) • y₁ - t • y₂ := by
   have hy' : y ∈ affineSpan ℝ (range (Subtype.val : K → V)) := by
@@ -21,7 +21,7 @@ theorem exists_affine_extrapolation (hK : Convex ℝ K) {y : V} (hy : y ∈ affi
   have hs : s.Nonempty := by
     by_contra! h
     simp [h] at hw
-  -- Zapis w = p - n z obiema sumami dodatnimi, także dla w ≥ 0.
+  -- Write w = p - n with both sums positive, even when w ≥ 0.
   let n (i : K) := |w i| + 1
   let p (i : K) := w i + n i
   have hn (i : K) : 0 < n i := add_pos_of_nonneg_of_pos (abs_nonneg _) one_pos
@@ -40,7 +40,7 @@ theorem exists_affine_extrapolation (hK : Convex ℝ K) {y : V} (hy : y ∈ affi
     ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun i _ => by rw [← sub_smul, show p i - n i = w i from add_sub_cancel_right ..]
 
-/-- Lemat 2.1(b). Do oszacowania na otoczce afinicznej wystarcza wypukłość. -/
+/-- Lemma 2.1(b). Convexity suffices for the bound on the affine hull. -/
 theorem le_on_affineSpan_of_constant (hK : Convex ℝ K) {φ : V → ℝ} {c : ℝ}
     (hφ : ConvexOn ℝ (affineSpan ℝ K : Set V) φ) (hc : ∀ x ∈ K, φ x = c)
     {y : V} (hy : y ∈ affineSpan ℝ K) : c ≤ φ y := by
@@ -56,7 +56,7 @@ theorem le_on_affineSpan_of_constant (hK : Convex ℝ K) {φ : V → ℝ} {c : �
     div_mul_eq_mul_div, one_mul, ← add_div, le_div_iff₀ hd] at h
   linarith
 
-/-- Przejście do domknięcia w zastosowaniu do profilu odległości w §3. -/
+/-- Pass to the closure for the application to distance profiles in Section 3. -/
 theorem le_on_closure_affineSpan_of_constant [TopologicalSpace V] (hK : Convex ℝ K)
     {φ : V → ℝ} {c : ℝ} (hφ : ConvexOn ℝ (affineSpan ℝ K : Set V) φ)
     (hc : ∀ x ∈ K, φ x = c) (hcont : ContinuousOn φ (closure (affineSpan ℝ K : Set V)))

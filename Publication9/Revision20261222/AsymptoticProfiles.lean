@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.Profiles
 public import Publication9.Revision20261222.ShortFacts
 
-/-! Lemat 3.1 w redakcji R115. Wewnętrzny filtr może być dowolnym
-nietrywialnym filtrem, w szczególności filtrem ogonów sieci.
-Rodzina ultrafiltrów na I jest wybrana przed siecią i zbiorem jej indeksów. -/
+/-! Lemma 3.1. The inner filter may be any nontrivial filter,
+in particular the tail filter of a net. The family of
+ultrafilters on I is chosen before the net and its index set. -/
 
 @[expose] public section
 noncomputable section
@@ -14,8 +14,8 @@ namespace Publication9.Revision20261222
 
 variable {X I : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {C : Set X}
 
-/-- Rozszerzenie granic górnych na βI. Słabe granice po obu filtrach
-dają punkt, którego odległości są ograniczone przez profil. -/
+/-- Extend the upper limits to βI. Weak limits along the two filters
+give a point whose distances are bounded above by the profile. -/
 theorem asymptotic_profiles [Nonempty I] {J : Type} (l : Filter J) [l.NeBot]
     (hw : WeaklyCompact C) (u : I → J → X) (hu : ∀ i j, u i j ∈ C) :
     ∃ F : Ultrafilter I → X → ℝ,
@@ -33,7 +33,7 @@ theorem asymptotic_profiles [Nonempty I] {J : Type} (l : Filter J) [l.NeBot]
   have approx (i : I) (p : X) {ε : ℝ} (hε : 0 < ε) :
       ∀ᶠ j in l, dist p (u i j) < d i p + ε :=
     eventually_lt_of_limsup_lt (lt_add_of_pos_right _ hε) (hb i p)
-  -- Słaba granica wewnętrzna daje jednocześnie dolne ograniczenie dla wszystkich p.
+  -- The inner weak limit gives a lower bound simultaneously for all p.
   let η := Ultrafilter.of l
   choose x hx hxw using fun i => hw.exists_weak_ultrafilter_limit (u i) (hu i) η
   have lower (i : I) (p : X) : dist (x i) p ≤ d i p := by
@@ -93,8 +93,8 @@ theorem asymptotic_profiles [Nonempty I] {J : Type} (l : Filter J) [l.NeBot]
 
 variable {S : Type} [Monoid S] {T : NonexpansiveAction S C} {b : S → I → I}
 
-/-- Uogólniony lemat Goebla–Karlovitza. Ta sama minimalna rodzina działa
-dla wszystkich asymptotycznie ekwiwariantnych sieci odwzorowań. -/
+/-- Generalized Goebel–Karlovitz lemma. The same minimal family
+works for all asymptotically equivariant nets of maps. -/
 theorem generalized_goebel_karlovitz [Nonempty I] (hLR : LeftReversible S)
     (hb1 : ∀ i, b 1 i = i) (hbmul : ∀ s t i, b (s * t) i = b s (b t i))
     (hne : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)

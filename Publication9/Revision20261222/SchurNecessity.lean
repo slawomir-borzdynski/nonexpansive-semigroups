@@ -4,9 +4,9 @@ public import Publication9.Revision20261222.ExampleRows
 public import Publication9.Revision20261222.CZeroBox
 public import Publication9.Revision20261222.LoneStar
 
-/-! Przestrzeń c₀(ℓ₁(c₀)) nie spełnia (*) (Main-2026-12-27.tex, wiersze 547–554),
-choć spełnia go każdy jej składnik ℓ₁(c₀). Uzupełnianie wierszy zerami zanurza w niej
-izometrycznie przestrzeń X z `ExampleRows`. -/
+/-! The space c₀(ℓ₁(c₀)) fails (*) although every summand
+ℓ₁(c₀) satisfies it. Extending each row by zeros embeds
+the space X from ExampleRows isometrically into this sum. -/
 
 @[expose] public section
 noncomputable section
@@ -18,7 +18,7 @@ section Map
 variable {ι : Type} {E F : ι → Type} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
   [∀ i, NormedAddCommGroup (F i)] [∀ i, NormedSpace ℝ (F i)]
 
-/-- Suma c₀ rodziny izometrii liniowych. -/
+/-- The c₀-sum of a family of linear isometries. -/
 def cZeroSumMap (J : ∀ i, E i →ₗᵢ[ℝ] F i) : CZeroSum E →ₗᵢ[ℝ] CZeroSum F where
   toFun x := cZeroMk (fun i => J i (x.1 i)) (fun i => ‖x.1 i‖) x.2
     fun i => ((J i).norm_map _).le
@@ -34,7 +34,7 @@ def cZeroSumMap (J : ∀ i, E i →ₗᵢ[ℝ] F i) : CZeroSum E →ₗᵢ[ℝ] 
 
 end Map
 
-/-- Uzupełnienie wiersza ℓ₁ⁿ(c₀) zerami do elementu ℓ₁(c₀). -/
+/-- Extend a row of ℓ₁ⁿ(c₀) by zeros to an element of ℓ₁(c₀). -/
 def loneRowExtend (n : ℕ) : LoneRow n →ₗᵢ[ℝ] LoneCZero where
   toFun x := ∑ i : Fin n, lp.single (E := fun _ : ℕ => C₀(ℕ, ℝ)) 1 (i : ℕ) (x i)
   map_add' x y := by
@@ -56,14 +56,14 @@ def loneRowExtend (n : ℕ) : LoneRow n →ₗᵢ[ℝ] LoneCZero where
     simp only [hf] at h1
     rw [h1, PiLp.norm_eq_of_L1]
 
-/-- Każdy składnik ℓ₁ⁿ(c₀) przestrzeni X spełnia (*). -/
+/-- Each summand ℓ₁ⁿ(c₀) of X satisfies (*). -/
 theorem hasStar_loneRow (n : ℕ) : HasStar (LoneRow n) := by
   refine hasStar_of_bounded_below hasStar_lone_cZero (loneRowExtend n).toContinuousLinearMap
     (c := 1) one_pos fun y => ?_
   rw [one_mul]
   exact ((loneRowExtend n).norm_map y).ge
 
-/-- Wiersz 554: przestrzeń c₀(ℓ₁(c₀)) nie spełnia (*). -/
+/-- The space c₀(ℓ₁(c₀)) fails (*). -/
 theorem not_hasStar_cZeroSum_lone : ¬ HasStar (CZeroSum fun _ : ℕ => LoneCZero) := by
   intro h
   let J := cZeroSumMap fun m => loneRowExtend (m + 1)

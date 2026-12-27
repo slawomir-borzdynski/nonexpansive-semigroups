@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.ConvexCore
 public import Publication9.Revision20261222.SubspaceProperty
 
-/-! Zbiór nachyleń D z kroku 2 dowodu propozycji 5.2 (Main-2026-12-27.tex, wiersze 740–757). -/
+/-! The set D of slopes in Step 2 of the proof of Proposition 5.2. -/
 
 @[expose] public section
 noncomputable section
@@ -13,9 +13,9 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Dane kroków 3–4: zbiór wypukły K, w którym można wykonywać małe ruchy w kierunkach z
-span D, oraz zbiór D w kuli jednostkowej, zawierający zero, którego każdy punkt jest dokładną
-kombinacją wypukłą punktów D odległych o więcej niż ε (wzór (5.2)). -/
+/-- The data for Steps 3 and 4 consist of a convex set K admitting small displacements
+along span D and a subset D of the unit ball containing zero. Each point of D is an
+exact convex combination of points of D at distance greater than ε from it, as in (5.2). -/
 structure SlopeData (K D : Set X) (ε : ℝ) : Prop where
   convex : Convex ℝ K
   move : ∀ y ∈ K, ∀ z ∈ Submodule.span ℝ D, ∃ θ₀ : ℝ, 0 < θ₀ ∧
@@ -25,8 +25,8 @@ structure SlopeData (K D : Set X) (ε : ℝ) : Prop where
   split : ∀ v ∈ D, v ∈ convexHull ℝ {q ∈ D | ε < ‖q - v‖}
   pos : 0 < ε
 
-/-- Niedentowalny zbiór w podprzestrzeni bez RNP, po przesunięciu i przeskalowaniu
-(wiersze 743–744). -/
+/-- A translated and rescaled nondentable
+set in a subspace without the RNP. -/
 theorem exists_normalized_nondentable {V : Submodule ℝ X} [CompleteSpace V] (h : ¬ HasRNP V) :
     ∃ (A : Set X) (ε : ℝ), 0 < ε ∧ ε ≤ 1 / 2 ∧ A ⊆ V ∧ (0 : X) ∈ A ∧ (∀ a ∈ A, ‖a‖ ≤ 1 / 2) ∧
       ∀ a ∈ A, a ∈ closure (convexHull ℝ {u ∈ A | 3 * ε ≤ ‖u - a‖}) := by
@@ -79,8 +79,8 @@ theorem exists_normalized_nondentable {V : Submodule ℝ X} [CompleteSpace V] (h
         rwa [h2]
     exact hsub (hB x hx)
 
-/-- Dokładna kombinacja wypukła (5.2) po zagęszczeniu w gęstej podprzestrzeni
-(wiersze 745–757). -/
+/-- Obtain the exact convex combination in (5.2)
+by thickening the set in a dense subspace. -/
 theorem mem_convexHull_thickening {A : Set X} {Z : Submodule ℝ X} {ε : ℝ}
     (hAZ : A ⊆ closure (Z : Set X))
     (hA : ∀ a ∈ A, a ∈ closure (convexHull ℝ {u ∈ A | 3 * ε ≤ ‖u - a‖})) {v : X} (hv : v ∈ Z)
@@ -125,7 +125,7 @@ theorem mem_convexHull_thickening {A : Set X} {Z : Submodule ℝ X} {ε : ℝ}
     rw [Finset.sum_add_distrib, ← Finset.sum_smul, hs, one_smul]
     exact add_sub_cancel _ _
 
-/-- Krok 2: gdy V(C) nie ma RNP, istnieją dane kroków 3–4 ze zbiorem K ⊆ C. -/
+/-- Step 2. If V(C) lacks the RNP, the data for Steps 3 and 4 exist with K ⊆ C. -/
 theorem exists_slopeData [CompleteSpace X] {C : Set X} (hn : C.Nonempty) (hcl : IsClosed C)
     (hC : Convex ℝ C) (h : ¬ HasRNP (differenceSpan C)) :
     ∃ (K D : Set X) (ε : ℝ), K ⊆ C ∧ K.Nonempty ∧ SlopeData K D ε := by

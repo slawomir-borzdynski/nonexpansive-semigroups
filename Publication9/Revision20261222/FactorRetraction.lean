@@ -7,7 +7,7 @@ public import Publication9.Revision20261222.FactorClosure
 public import Publication9.Revision20261222.FactorProfile
 public import Publication9.Revision20261222.ProjectedProfile
 
-/-! Twierdzenie 4.3 w Main-2026-12-22.tex, wiersze 409–438. -/
+/-! Theorem 4.3 for factorizations through finite powers. -/
 
 @[expose] public section
 noncomputable section
@@ -18,8 +18,8 @@ variable {S X Y : Type} [Semigroup S] [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {C E A : Set X} {B : Set Y}
     {T : NonexpansiveAction S C}
 
-/-- Dane faktoryzacji jednej części pokrycia. Warunki dotyczą wyłącznie
-wskazanych dziedzin, w szczególności L jest afiniczne na Bᵐ. -/
+/-- Factorization data for one piece of the cover. The conditions apply
+only on the indicated domains. In particular L is affine on Bᵐ. -/
 def FactorsThroughPower (T : NonexpansiveAction S C) (A : Set X) (B : Set Y) : Prop :=
   ∃ (d : S) (m : ℕ), 0 < m ∧ ∃ (W : X → Fin m → Y) (L : (Fin m → Y) → X),
     LipschitzOnWith 1 W A ∧ MapsTo W A (univ.pi fun _ => B) ∧
@@ -36,8 +36,8 @@ theorem FactorsThroughPower.closure (h : FactorsThroughPower T A B)
   obtain ⟨F, _, hf, hfB, hEq⟩ := action_factor_closure T d hC ha hW hmap hd.isClosed hL he
   exact ⟨d, m, hm, F, L, hf, hfB, hL, haf, hEq⟩
 
-/-- Działanie zawężamy do E. Faktoryzacja nadal dotyczy działania na C,
-więc nie wymaga ani niezmienniczości A, ani zawierania A w E. -/
+/-- Restrict the action to E. The factorization still concerns
+the action on C, so A need neither be invariant nor lie in E. -/
 theorem FactorsThroughPower.subsingleton (h : FactorsThroughPower T A B)
     (hLR : LeftReversible S) (hb : WeaklyCompact B) (hcv : Convex ℝ B)
     (hs : HasNormalStructureStar B)
@@ -59,7 +59,7 @@ theorem FactorsThroughPower.subsingleton (h : FactorsThroughPower T A B)
     c hk hk1 hh
   exact subsingleton_of_product_profile hr hn hw hc h₀ h₁ hF hU (fun _ => hb) (fun _ => hs) hu
 
-/-- Twierdzenie 4.3. Wybory d, m, W i L zależą od części pokrycia. -/
+/-- Theorem 4.3. The choices of d, m, W and L depend on the piece of the cover. -/
 theorem factor_retraction [CompleteSpace X] {ι : Type} [Countable ι]
     (T : NonexpansiveAction S C) (hLR : LeftReversible S)
     (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)

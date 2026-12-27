@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.StarLocalization
 
-/-! Własności domkniętych podprzestrzeni używane w dowodzie lematu 4.2.
-Wspólny zapis dla (*) i RNP, Main-2026-12-22.tex, wiersze 147–151 i 537. -/
+/-! Properties of closed subspaces used in Lemma 4.2.
+The same formulation covers both (*) and the RNP. -/
 
 @[expose] public section
 noncomputable section
@@ -12,7 +12,7 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Dowód lematu 4.2 korzysta z (*) tylko przez te cztery warunki. -/
+/-- The proof of Lemma 4.2 uses (*) only through these four conditions. -/
 structure IsSubspaceProperty (P : Submodule ℝ X → Prop) : Prop where
   finiteDimensional : ∀ (Y : Submodule ℝ X) [FiniteDimensional ℝ Y], P Y
   mono : ∀ {E F : Submodule ℝ X}, IsClosed (E : Set X) → IsClosed (F : Set X) →
@@ -32,7 +32,7 @@ theorem IsSubspaceProperty.differenceSpan_mono {P : Submodule ℝ X → Prop}
   hP.mono (isClosed_differenceSpan B) (isClosed_differenceSpan C)
     (Revision20261222.differenceSpan_mono h) hC
 
-/-- Własność (*) rozważana na podprzestrzeniach X. -/
+/-- Property (*) on subspaces of X. -/
 abbrev starProperty (E : Submodule ℝ X) : Prop := HasStar E
 
 theorem hasStar_finiteDimensional (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]

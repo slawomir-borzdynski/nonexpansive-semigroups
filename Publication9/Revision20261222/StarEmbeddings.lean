@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.Trees
 
-/-! Początek lematu 2.3 z Main-2026-12-22.tex.
-Dziedziczenie przez podprzestrzenie i niezmienniczość przy izomorfizmach. -/
+/-! Lemma 2.3. Inheritance by subspaces
+and invariance under isomorphisms. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ namespace Publication9.Revision20261222
 variable {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Przekrój obrazu wyznacza przekrój dziedziny przez złożenie funkcjonału z J. -/
+/-- Pull a slice of the image back to the domain by composing its functional with J. -/
 theorem IsSlice.pullback {D : Set Y} {A : Set X} {J : Y →L[ℝ] X}
     (hs : IsSlice (J '' D) A) : IsSlice D (D ∩ J ⁻¹' A) := by
   obtain ⟨hne, f, a, rfl⟩ := hs
@@ -22,8 +22,8 @@ theorem IsSlice.pullback {D : Set Y} {A : Set X} {J : Y →L[ℝ] X}
   ext z
   exact ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, mem_image_of_mem J h.1, h.2⟩⟩
 
-/-- Operator nie zwiększa kroków drzewa. Dolne oszacowanie normy pozwala
-wrócić od bliskiego liścia w obrazie do tego samego liścia w dziedzinie. -/
+/-- The operator does not enlarge the steps. A lower norm bound
+transfers the estimate on a nearby leaf back to the domain. -/
 theorem hasStar_of_embedding (hX : HasStar X) (J : Y →L[ℝ] X) (hJ : ‖J‖ ≤ 1)
     {c : ℝ} (hc : 0 < c) (hlower : ∀ y, ‖y‖ ≤ c * ‖J y‖) : HasStar Y := by
   intro D hn hb ε hε
@@ -41,10 +41,10 @@ theorem hasStar_of_embedding (hX : HasStar X) (J : Y →L[ℝ] X) (hJ : ‖J‖ 
   rw [map_sub]
   exact (lt_div_iff₀' hc).mp hlt
 
-/-- Usunięcie ograniczenia na normę operatora przez dodatnie przeskalowanie. -/
+/-- Positive rescaling removes the restriction on the operator norm. -/
 theorem hasStar_of_bounded_below (hX : HasStar X) (J : Y →L[ℝ] X)
     {c : ℝ} (hc : 0 < c) (hlower : ∀ y, ‖y‖ ≤ c * ‖J y‖) : HasStar Y := by
-  -- Wybór b działa również dla przestrzeni zerowej.
+  -- This choice of b also works for the zero space.
   let b := 1 + ‖J‖
   have hb : 0 < b := add_pos_of_pos_of_nonneg zero_lt_one (norm_nonneg _)
   have hn : ‖b⁻¹ • J‖ ≤ 1 := by
@@ -56,7 +56,7 @@ theorem hasStar_of_bounded_below (hX : HasStar X) (J : Y →L[ℝ] X)
     mul_assoc, mul_inv_cancel_left₀ hb.ne']
   exact hlower y
 
-/-- Wersja dla przestrzeni unormowanych obejmuje także podprzestrzenie niedomknięte. -/
+/-- The normed space version also covers nonclosed subspaces. -/
 theorem HasStar.submodule (hX : HasStar X) (E : Submodule ℝ X) : HasStar E := by
   apply hasStar_of_embedding hX E.subtypeL E.norm_subtypeL_le (c := 1) zero_lt_one
   intro y

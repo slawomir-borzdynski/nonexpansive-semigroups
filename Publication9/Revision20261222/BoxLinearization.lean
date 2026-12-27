@@ -5,8 +5,8 @@ public import Publication9.Revision20261222.NullSimplex
 public import Publication9.Revision20261222.StarEmbeddings
 public import Publication9.WeakCurveLimits
 
-/-! Linearyzacja odwzorowania nierozszerzającego na pudełku przez słabe granice
-średnich przyrostów (Main-2026-12-22.tex, wiersze 588–594 w przykładzie 4.11, część ogólna). -/
+/-! Linearize a nonexpansive map on a box via weak limits of mean increments.
+This is the general part of the alternative proof of Example 4.11. -/
 
 @[expose] public section
 noncomputable section
@@ -18,7 +18,7 @@ variable {X Z κ : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Z] [NormedSpace ℝ Z]
     {e : κ → X} {a : κ → ℝ} {S : Set X} {U : X → Z} {Q : Set Z}
 
-/-- Punkt pudełka o współrzędnych t_k a_k. -/
+/-- The point of the box with coordinates t_k a_k. -/
 def boxPoint (e : κ → X) (a : κ → ℝ) (F : Finset κ) (t : F → ℝ) : X :=
   ∑ k : F, (t k * a k) • e k
 
@@ -26,7 +26,7 @@ theorem boxPoint_sub (F : Finset κ) (t u : F → ℝ) :
     boxPoint e a F t - boxPoint e a F u = ∑ k : F, ((t k - u k) * a k) • e k := by
   simp only [boxPoint, ← Finset.sum_sub_distrib, sub_mul, sub_smul]
 
-/-- Ułamek ⌊uN⌋/N. -/
+/-- The fraction ⌊uN⌋/N. -/
 def gridFloor (N : ℕ) (u : ℝ) : ℝ := (⌊u * N⌋₊ : ℝ) / N
 
 theorem tendsto_gridFloor {u : ℝ} (hu : 0 ≤ u) :
@@ -38,7 +38,7 @@ theorem gridFloor_zero (N : ℕ) : gridFloor N 0 = 0 := by simp [gridFloor]
 theorem floor_mul_le {N : ℕ} {u : ℝ} (hu : u ≤ 1) : ⌊u * N⌋₊ ≤ N :=
   Nat.floor_le_of_le (mul_le_of_le_one_left (Nat.cast_nonneg N) hu)
 
-/-- Średnie przyrosty na pudełku o skończenie wielu współrzędnych (wiersze 590–594). -/
+/-- Mean increments on a box with finitely many coordinates. -/
 theorem exists_grid_differences (ha : ∀ k, 0 < a k)
     (hS : ∀ (F : Finset κ) (t : F → ℝ), (∀ k, 0 ≤ t k ∧ t k ≤ 2) → boxPoint e a F t ∈ S)
     (hU : ∀ x ∈ S, ∀ y ∈ S, ‖U x - U y‖ ≤ ‖x - y‖) (hc : Convex ℝ Q) (hm : MapsTo U S Q)
@@ -125,8 +125,8 @@ theorem exists_grid_differences (ha : ∀ k, 0 < a k)
     refine (hV1 _ _ (hr u hu j) (hr u' hu' j)).trans_eq ?_
     simp only [Pi.add_apply, add_sub_add_left_eq_sub]
 
-/-- Linearyzacja U na pudełku: wektory z_k są słabymi granicami średnich przyrostów,
-a e_k ↦ z_k jest operatorem o normie co najwyżej jeden (wiersze 590–594). -/
+/-- Linearization of U on the box. The vectors z_k are weak limits of
+mean increments, and the operator e_k ↦ z_k has norm at most one. -/
 theorem exists_box_linearization (ha : ∀ k, 0 < a k)
     (hS : ∀ (F : Finset κ) (t : F → ℝ), (∀ k, 0 ≤ t k ∧ t k ≤ 2) → boxPoint e a F t ∈ S)
     (hU : ∀ x ∈ S, ∀ y ∈ S, ‖U x - U y‖ ≤ ‖x - y‖) (hc : Convex ℝ Q) (hw : WeaklyCompact Q)
@@ -161,7 +161,7 @@ theorem exists_box_linearization (ha : ∀ k, 0 < a k)
       filter_upwards [hF {k}] with i hi
       exact (hφ i φ ψ h k (hi (Finset.mem_singleton_self k))).symm
     rw [map_smul, h2, smul_eq_mul, inv_mul_cancel_left₀ (ha k).ne']
-  · -- Krok dla małego s: oszacowanie z błędem rzędu s².
+  · -- For small s the error is of order s².
     let A := ∑ k ∈ F₀, |c k| / a k
     let B := ∑ k ∈ F₀, |c k| / a k * (a k * ‖e k‖)
     have hv (k) : 0 ≤ |c k| / a k := div_nonneg (abs_nonneg _) (ha k).le
@@ -281,8 +281,8 @@ theorem HasStar.of_le {E F : Submodule ℝ X} (hF : HasStar F) (h : E ≤ F) : H
     (ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun _ => (one_mul _).ge)
     zero_lt_one fun _ => (one_mul _).ge
 
-/-- Jeżeli Λ odwraca U na pudełku, to przestrzeń rozpięta przez e_k zanurza się izomorficznie
-w dziedzinę Λ i dziedziczy z niej (*) (wiersze 593–594). -/
+/-- If Λ inverts U on the box, the span of the e_k embeds
+isomorphically into the domain of Λ and inherits (*) from it. -/
 theorem hasStar_of_box_lift [CompleteSpace X] [CompleteSpace Z] (ha : ∀ k, 0 < a k)
     (hS : ∀ (F : Finset κ) (t : F → ℝ), (∀ k, 0 ≤ t k ∧ t k ≤ 2) → boxPoint e a F t ∈ S)
     (hU : ∀ x ∈ S, ∀ y ∈ S, ‖U x - U y‖ ≤ ‖x - y‖) (hc : Convex ℝ Q) (hw : WeaklyCompact Q)

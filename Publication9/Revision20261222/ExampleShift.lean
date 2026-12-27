@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.NullSimplex
 
-/-! Przekształcenie G z przykładu 4.11 (Main-2026-12-22.tex, wiersze 596–604).
-Współrzędne c₀ numerujemy od zera. -/
+/-! The map G in Example 4.11.
+Coordinates in c₀ start at zero. -/
 
 @[expose] public section
 noncomputable section
@@ -17,7 +17,7 @@ theorem cZero_tendsto (v : C₀(ℕ, ℝ)) : Tendsto v atTop (𝓝 0) := by
   have h := v.zero_at_infty'
   rwa [cocompact_eq_cofinite, Nat.cofinite_eq_atTop] at h
 
-/-- Supremum współrzędnych v o numerach różnych od i. -/
+/-- The supremum of the coordinates of v other than the i-th. -/
 def otherSup (v : C₀(ℕ, ℝ)) (i : ℕ) : ℝ := ⨆ k : {k // k ≠ i}, v k
 
 instance (i : ℕ) : Nonempty {k // k ≠ i} := ⟨⟨i + 1, Nat.succ_ne_self i⟩⟩
@@ -44,7 +44,7 @@ theorem otherSup_sub_le (v w : C₀(ℕ, ℝ)) (i : ℕ) :
   · linarith [h v w]
   · linarith [h w v, norm_sub_rev v w]
 
-/-- Wartość ¼(vᵢ₊₁ − sup_{k≠i+1} vₖ)₊ (wiersz 600). -/
+/-- The value ¼(vᵢ₊₁ − sup_{k≠i+1} vₖ)₊. -/
 def shiftValue (v : C₀(ℕ, ℝ)) (i : ℕ) : ℝ := 1 / 4 * max (v (i + 1) - otherSup v (i + 1)) 0
 
 theorem shiftValue_nonneg (v : C₀(ℕ, ℝ)) (i : ℕ) : 0 ≤ shiftValue v i :=
@@ -54,7 +54,7 @@ theorem shiftValue_le (v : C₀(ℕ, ℝ)) (i : ℕ) : shiftValue v i ≤ 1 / 4 
   refine mul_le_mul_of_nonneg_left (max_le ?_ (abs_nonneg _)) (by norm_num)
   linarith [le_abs_self (v (i + 1)), otherSup_nonneg v (i + 1)]
 
-/-- Przekształcenie G. -/
+/-- The map G. -/
 def shiftMap (v : C₀(ℕ, ℝ)) : C₀(ℕ, ℝ) where
   toFun := shiftValue v
   continuous_toFun := continuous_of_discreteTopology
@@ -67,7 +67,7 @@ def shiftMap (v : C₀(ℕ, ℝ)) : C₀(ℕ, ℝ) where
 theorem shiftMap_apply (v : C₀(ℕ, ℝ)) (i : ℕ) :
     shiftMap v i = 1 / 4 * max (v (i + 1) - otherSup v (i + 1)) 0 := rfl
 
-/-- G ma stałą Lipschitza ½ (wiersz 603). -/
+/-- G is ½-Lipschitz. -/
 theorem norm_shiftMap_sub_le (v w : C₀(ℕ, ℝ)) :
     ‖shiftMap v - shiftMap w‖ ≤ 1 / 2 * ‖v - w‖ := by
   refine cZero_norm_le (by positivity) fun i => ?_
@@ -84,7 +84,7 @@ theorem norm_shiftMap_sub_le (v w : C₀(ℕ, ℝ)) :
     exact abs_sub _ _
   linarith
 
-/-- Co najwyżej jedna współrzędna G(v) jest niezerowa (wiersz 604). -/
+/-- At most one coordinate of G(v) is nonzero. -/
 theorem shiftMap_support {v : C₀(ℕ, ℝ)} {i j : ℕ} (hi : shiftMap v i ≠ 0) (hj : shiftMap v j ≠ 0) :
     i = j := by
   have h {i : ℕ} (hi : shiftMap v i ≠ 0) : otherSup v (i + 1) < v (i + 1) := by
@@ -95,7 +95,7 @@ theorem shiftMap_support {v : C₀(ℕ, ℝ)} {i j : ℕ} (hi : shiftMap v i ≠
   have h2 := le_otherSup v (i := j + 1) (k := i + 1) (by omega)
   linarith [h hi, h hj]
 
-/-- G(v) jest nieujemną wielokrotnością jednego wektora jednostkowego. -/
+/-- G(v) is a nonnegative multiple of a single unit vector. -/
 theorem exists_shiftMap_eq (v : C₀(ℕ, ℝ)) :
     ∃ (c : ℝ) (i : ℕ), 0 ≤ c ∧ c ≤ 1 / 4 * ‖v‖ ∧ shiftMap v = c • cZeroUnit i := by
   by_cases h : ∃ i, shiftMap v i ≠ 0
@@ -119,7 +119,7 @@ theorem otherSup_smul_unit_same (c : ℝ) (i : ℕ) : otherSup (c • cZeroUnit 
     rw [smul_apply, cZeroUnit_apply, ite_eq_right hk, smul_zero])
     (otherSup_nonneg _ _)
 
-/-- Niezerowa współrzędna przesuwa się w lewo (wiersz 604). -/
+/-- The nonzero coordinate moves to the left. -/
 theorem shiftMap_smul_unit_succ {c : ℝ} (hc : 0 ≤ c) (i : ℕ) :
     shiftMap (c • cZeroUnit (i + 1)) = (c / 4) • cZeroUnit i := by
   ext j
@@ -150,7 +150,7 @@ theorem shiftMap_iterate_unit {c : ℝ} (hc : 0 ≤ c) (n k : ℕ) :
     rw [Function.iterate_succ_apply, ← add_assoc, shiftMap_smul_unit_succ hc, ih (by positivity),
       div_div, ← pow_succ']
 
-/-- Każda orbita G trafia w zero (wiersz 604). -/
+/-- Every orbit of G reaches zero. -/
 theorem exists_shiftMap_iterate_eq_zero (v : C₀(ℕ, ℝ)) : ∃ n, shiftMap^[n] v = 0 := by
   obtain ⟨c, i, hc, -, he⟩ := exists_shiftMap_eq v
   refine ⟨i + 1 + 1, ?_⟩
@@ -159,7 +159,7 @@ theorem exists_shiftMap_iterate_eq_zero (v : C₀(ℕ, ℝ)) : ∃ n, shiftMap^[
   rw [zero_add] at h
   rw [h, shiftMap_smul_unit_zero]
 
-/-- Sympleks H₀ w c₀ (wiersz 596). -/
+/-- The simplex H₀ in c₀. -/
 def exampleHZero : Set C₀(ℕ, ℝ) := nullSimplex cZeroUnit
 
 theorem weaklyCompact_exampleHZero : WeaklyCompact exampleHZero :=

@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.Trees
 public import Publication9.ApproximateBush
 
-/-! Implikacja z RNP po definicji 2.2 w Main-2026-12-22.tex. -/
+/-! The implication from the RNP following Definition 2.2. -/
 
 @[expose] public section
 noncomputable section
@@ -29,7 +29,7 @@ theorem hasStar_of_boundedSetDentability (h : HasBoundedSetDentability X) : HasS
     _ < ε / 2 + ε / 2 := add_lt_add (hball v hv.1 hv.2) (hball u hu.1 hu.2)
     _ = ε := add_halves ε
 
-/-- RNP w sensie gęstości miar wektorowych wystarcza do własności (*). -/
+/-- The RNP formulated via vector measure densities implies property (*). -/
 theorem hasStar_of_rnp [CompleteSpace X] (h : HasRNP X) : HasStar X := by
   exact hasStar_of_boundedSetDentability (boundedSetDentability_of_rnp h)
 

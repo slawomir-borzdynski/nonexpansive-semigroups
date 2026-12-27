@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.ExampleCoverMap
 public import Publication9.Revision20261222.ProductFactors
 
-/-! Półgrupa dodatnich potęg jednego odwzorowania i zbiory K₀ z przykładów 4.10–4.11
-(Main-2026-12-27.tex, wiersze 582 i 589–608). Istnienie pary (K₀, f) jest tu założeniem.
-W tekście daje ją przykład Alspacha w L₁[0,1]. -/
+/-! The semigroup of positive powers of a single map and the sets
+K₀ in Examples 4.10 and 4.11. The pair (K₀, f) is an input
+here. In the paper Alspach's example supplies it in L₁[0,1]. -/
 
 @[expose] public section
 noncomputable section
@@ -25,7 +25,7 @@ theorem IsNonexpansiveOn.iterate (hf : IsNonexpansiveOn K f) (hm : MapsTo f K K)
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
     exact (hf _ (hm.iterate n hx) _ (hm.iterate n hy)).trans (ih x hx y hy)
 
-/-- Działanie półgrupy dodatnich liczb całkowitych przez potęgi odwzorowania f. -/
+/-- The action of the positive integers by powers of f. -/
 def powerAction (hf : IsNonexpansiveOn K f) (hm : MapsTo f K K) :
     NonexpansiveAction (Multiplicative ℕ+) K where
   map n := f^[(n.toAdd : ℕ)]
@@ -44,8 +44,8 @@ theorem fixed_of_mem_commonFixed {hf : IsNonexpansiveOn K f} {hm : MapsTo f K K}
     (hx : x ∈ CommonFixed (powerAction hf hm)) : f x = x :=
   hx.2 (Multiplicative.ofAdd 1)
 
-/-- Niepusty słabo zwarty zbiór wypukły K z nieoddalającym odwzorowaniem f w siebie
-bez punktu stałego. Taką parę buduje Alspach w L₁[0,1]. -/
+/-- A nonempty weakly compact convex set K with a fixed point free
+nonexpansive self-map f. Alspach constructs such a pair in L₁[0,1]. -/
 structure FixedPointFree (K : Set E) (f : E → E) : Prop where
   nonempty : K.Nonempty
   weaklyCompact : WeaklyCompact K
@@ -66,8 +66,8 @@ theorem not_rf0InvLR (h : FixedPointFree K f) : ¬ HasRF0InvLR K := by
   obtain ⟨x, hx⟩ := h.nonempty
   exact h.not_commonFixed ⟨R x, hR.2.1 hx⟩
 
-/-- Przesunięcie i przeskalowanie (wiersz 590): można założyć, że zbiór zawiera zero
-i leży w kuli jednostkowej. -/
+/-- Translate and rescale to make the set
+contain zero and lie in the unit ball. -/
 theorem exists_normalized (h : FixedPointFree K f) : ∃ (x₀ : E) (c : ℝ), x₀ ∈ K ∧ 0 < c ∧
     (∀ y ∈ (fun x => c • (x - x₀)) '' K, ‖y‖ ≤ 1) ∧ 0 ∈ (fun x => c • (x - x₀)) '' K ∧
     FixedPointFree ((fun x => c • (x - x₀)) '' K) (fun y => c • (f (x₀ + c⁻¹ • y) - x₀)) := by
@@ -121,13 +121,13 @@ variable [CompleteSpace E]
 theorem not_normalStructureStar (h : FixedPointFree K f) : ¬ HasNormalStructureStar K :=
   fun hs => h.not_rf0InvLR (rf0InvLR_of_normalStructureStar h.nonempty h.weaklyCompact h.convex hs)
 
-/-- Wiersz 582: przestrzeń zawierająca taki zbiór nie spełnia (*). -/
+/-- A space containing such a set fails (*). -/
 theorem not_hasStar (h : FixedPointFree K f) : ¬ HasStar E :=
   fun hs => h.not_normalStructureStar (hs.normalStructureStar K)
 
-/-- Wiersze 605–607: włączenie K ⊆ E nie rozkłada się przez skończony iloczyn słabo zwartych
-zbiorów wypukłych z NS_*. Gdyby id = LW na K, to f = L(Wf) i twierdzenie 4.3 dla potęg f
-z jedną częścią K dałoby punkt stały. -/
+/-- The inclusion K ⊆ E cannot factor through a finite product of weakly compact
+convex sets with NS_*. If id = LW on K, then f = L(Wf), and Theorem 4.3
+for the powers of f with the single piece K would give a fixed point. -/
 theorem not_exists_factorization (h : FixedPointFree K f) {κ : Type} [Fintype κ] [Nonempty κ]
     {Y : κ → Type} [∀ j, NormedAddCommGroup (Y j)] [∀ j, NormedSpace ℝ (Y j)]
     [∀ j, CompleteSpace (Y j)] {B : ∀ j, Set (Y j)} (hw : ∀ j, WeaklyCompact (B j))

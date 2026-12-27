@@ -2,8 +2,8 @@ module
 
 public import Publication9.Basic
 
-/-! Rodziny z warunkami (3.1) z Main-2026-12-22.tex.
-Ogólna przestrzeń parametrów pozwala później użyć też działania diagonalnego. -/
+/-! Families satisfying (3.1). An arbitrary parameter space
+lets us apply the result to the diagonal action as well. -/
 
 @[expose] public section
 noncomputable section
@@ -12,7 +12,7 @@ namespace Publication9.Revision20261222
 
 variable {S Y : Type} [Semigroup S]
 
-/-- Warunki (3.1) dla działania na dowolnym zbiorze. -/
+/-- Conditions (3.1) for an action on an arbitrary set. -/
 structure FamilyLaws (a : S → Y → Y) (L : S → Set Y) : Prop where
   subset : ∀ s t, L (s * t) ⊆ L t
   maps : ∀ s t, MapsTo (a t) (L (s * t)) (L s)
@@ -24,13 +24,13 @@ structure CompactFamily (a : S → Y → Y) (L : S → Set Y) : Prop
   nonempty : ∀ s, (L s).Nonempty
   compact : ∀ s, IsCompact (L s)
 
-/-- Minimalność względem jednoczesnego zawierania we wszystkich składowych. -/
+/-- Minimality under simultaneous inclusion in every component. -/
 def MinimalFamily (a : S → Y → Y) (L : S → Set Y) : Prop :=
   Minimal (CompactFamily a) L
 
 variable [T2Space Y] {a : S → Y → Y} {L : S → Set Y}
 
-/-- Wybór rodziny minimalnej wewnątrz zadanych ograniczeń. -/
+/-- Choose a minimal family within the prescribed constraints. -/
 theorem exists_minimalFamily (hL : CompactFamily a L) :
     ∃ M ≤ L, MinimalFamily a M := by
   refine zorn_ge_nonempty₀ {M | CompactFamily a M} ?_ L hL
@@ -56,7 +56,7 @@ theorem exists_minimalFamily (hL : CompactFamily a L) :
     exact ((hp ⟨M, hM⟩).compact s).of_isClosed_subset
       (isClosed_iInter fun P : D => ((hp P).compact s).isClosed) (hsub ⟨M, hM⟩ s)
 
-/-- Lewa odwracalność daje podnoszenie do składowej indeksowanej iloczynem. -/
+/-- Left reversibility gives a lift to the component indexed by the product. -/
 theorem MinimalFamily.image_eq [Nonempty S] (hL : MinimalFamily a L)
     (hLR : LeftReversible S) (hcont : ∀ t, Continuous (a t))
     (hmul : ∀ s t y, a (s * t) y = a s (a t y)) :

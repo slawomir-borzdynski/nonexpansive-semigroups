@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.StarEmbeddings
 
-/-! Lemat 3.5, wiersze 317–319 w Main-2026-12-22.tex.
-Przeskalowanie (*) i normalizacja przekroju bez osiągania supremum. -/
+/-! Lemma 3.5. Rescale (*) and normalize a slice
+without assuming that the supremum is attained. -/
 
 @[expose] public section
 noncomputable section
@@ -13,8 +13,8 @@ namespace Publication9.Revision20261222
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {D A : Set E} {d ε : ℝ}
 
-/-- Przy skali d próg wysokości N dostarcza w szczególności drzewa testowane
-przy n = N. Wniosek zapisujemy jako zakaz oddalenia wszystkich liści. -/
+/-- At scale d, the height threshold N applies in particular
+to n = N. Thus the leaves cannot all be far from the root. -/
 theorem HasStar.exists_scaled_slice (h : HasStar E)
     (hn : D.Nonempty) (hb : Bornology.IsBounded D) (hd : 0 < d) (he : 0 < ε) :
     ∃ A, IsSlice D A ∧ ∃ n : ℕ, 1 ≤ n ∧
@@ -41,7 +41,7 @@ theorem HasStar.exists_scaled_slice (h : HasStar E)
     refine (mul_le_mul_of_nonneg_right hj (by positivity : 0 ≤ d / (n : ℝ))).trans ?_
     rw [← mul_div_assoc, inv_mul_cancel₀ hd.ne']
 
-/-- Słabo ciągła funkcja afiniczna wyznaczająca przekrój. -/
+/-- A weakly continuous affine function defining the slice. -/
 structure SliceScore (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] where
   lin : StrongDual ℝ E
   level : ℝ
@@ -81,7 +81,7 @@ theorem IsSlice.normalize (h : IsSlice D A) (hb : Bornology.IsBounded D) :
     rw [mul_one]
     exact sub_le_iff_le_add.mpr hu
 
-/-- Postać gotowa do przycinania w kroku 3. -/
+/-- The form needed for pruning in Step 3. -/
 structure TreeSlice (D : Set E) (d ε : ℝ) (g : SliceScore E) (n : ℕ) : Prop where
   normalized : IsLUB (g '' D) 1
   positive : 1 ≤ n
@@ -94,8 +94,8 @@ theorem HasStar.exists_treeSlice (h : HasStar E)
   obtain ⟨g, rfl, hg⟩ := hs.normalize hb
   exact ⟨g, n, hg, hn', hf⟩
 
-/-- Równoważne zastosowanie zakazu do drzewa z korzeniem w dodatniej
-półprzestrzeni i wszystkimi wierzchołkami w D. -/
+/-- Equivalently, rule out such a tree with root
+in the positive half-space and all nodes in D. -/
 theorem TreeSlice.nonpos {g : SliceScore E} {n : ℕ} (h : TreeSlice D d ε g n)
     {x : E} (ht : HasTree D {y | ε ≤ ‖y - x‖} (d / n) n x) : g x ≤ 0 := by
   by_contra! hpos

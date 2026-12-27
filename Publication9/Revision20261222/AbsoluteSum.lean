@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.SumCoordinates
 
-/-! Lemat 4.8 dla sumy względem jednostajnie wypukłej normy absolutnej,
-wiersze 497–511 w Main-2026-12-22.tex. -/
+/-! Lemma 4.8 for sums with respect to
+a uniformly convex absolute norm. -/
 
 @[expose] public section
 noncomputable section
@@ -13,12 +13,12 @@ variable {ι X G : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup G] [NormedSpace ℝ G] {E : ι → Type}
     [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
 
-/-- G ma znormalizowane wektory bazowe i zbieżny rozkład z SumCoordinates.
-Absolutność wyrażamy przez niezmienniczość normy przy zmianach znaków. -/
+/-- G has normalized unit vectors and a convergent expansion given by
+SumCoordinates. The norm is absolute if it is invariant under sign changes. -/
 def AbsoluteNorm (g : SumCoordinates G (fun _ : ι => ℝ)) : Prop :=
   ∀ x y, (∀ i, ‖g.coord i x‖ = ‖g.coord i y‖) → ‖x‖ = ‖y‖
 
-/-- Suma opisana przez rzuty i włożenia, z normą wyznaczoną przez G. -/
+/-- A sum specified by projections and injections, with norm determined by G. -/
 structure AbsoluteSum (p : SumCoordinates X E) (g : SumCoordinates G (fun _ : ι => ℝ))
     (v : X → G) : Prop where
   absolute : AbsoluteNorm g
@@ -63,7 +63,7 @@ theorem tail (h : AbsoluteSum p g v) (s : Finset ι) (x : X) :
 theorem projectionNorms (h : AbsoluteSum p g v) : ProjectionNorms p.cut v g.cut := by
   exact ⟨h.norm, h.tail, h.project, p.cut_idem, h.absolute.cut_le⟩
 
-/-- Lemat 4.8 dla G. -/
+/-- Lemma 4.8 for G. -/
 theorem hasStar [UniformConvexSpace G] (h : AbsoluteSum p g v)
     (hs : ∀ i, HasStar (E i)) : HasStar X := by
   exact h.projectionNorms.hasStar p.norming (p.hasStar_cut_range hs)

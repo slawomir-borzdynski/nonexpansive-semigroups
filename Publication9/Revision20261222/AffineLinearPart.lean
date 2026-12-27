@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.FactorProfile
 public import Publication9.Revision20261222.StarProjection
 
-/-! Część liniowa odwzorowania afinicznego na zbiorze wypukłym
-(Main-2026-12-22.tex, wiersze 575–577 w przykładzie 4.11). -/
+/-! The linear part of an affine map on a convex set
+in the alternative argument for Example 4.11. -/
 
 @[expose] public section
 noncomputable section
@@ -15,8 +15,8 @@ namespace Publication9.Revision20261222
 variable {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {D : Set Y} {B : Set Y} {L : Y → X}
 
-/-- Każdy wektor z otoczki liniowej różnic zbioru wypukłego jest wielokrotnością
-jednej różnicy (wiersz 576). -/
+/-- Every vector in the span of differences of a convex
+set is a scalar multiple of a single difference. -/
 theorem exists_smul_sub_of_mem_span (hc : Convex ℝ D) (hn : D.Nonempty) {z : Y}
     (hz : z ∈ Submodule.span ℝ (D - D)) :
     ∃ c : ℝ, 0 ≤ c ∧ ∃ x ∈ D, ∃ y ∈ D, z = c • (x - y) := by
@@ -49,8 +49,8 @@ theorem exists_smul_sub_of_mem_span (hc : Convex ℝ D) (hn : D.Nonempty) {z : Y
     · refine ⟨-a * c, mul_nonneg (neg_nonneg.mpr ha) hc0, y, hy, x, hx, ?_⟩
       rw [smul_smul, ← neg_sub x y, smul_neg, neg_mul, neg_smul, neg_neg]
 
-/-- Część liniowa odwzorowania afinicznego i nierozszerzającego na zbiorze wypukłym D
-jest określona na V(D) i ma normę co najwyżej jeden. -/
+/-- An affine nonexpansive map on a convex set D
+has a linear part on V(D) of norm at most one. -/
 theorem exists_linearPart [CompleteSpace X] [CompleteSpace Y] (hc : Convex ℝ D)
     (hn : D.Nonempty) (hL : LipschitzOnWith 1 L D) (ha : IsAffineOn D L) :
     ∃ A : differenceSpan D →L[ℝ] X, ‖A‖ ≤ 1 ∧
@@ -102,11 +102,11 @@ theorem exists_linearPart [CompleteSpace X] [CompleteSpace Y] (hc : Convex ℝ D
   refine ⟨A.mkContinuous 1 fun v => (hG _ (hf v)).trans_eq (one_mul _).symm,
     A.mkContinuous_norm_le zero_le_one _, fun x hx y hy => huniq (hf _) (hm x hx y hy)⟩
 
-/-- Różnica w przestrzeni V(B)ᵐ. -/
+/-- A difference in the space V(B)ᵐ. -/
 def powerSub {ι : Type} {B : Set Y} (u v : ι → B) : ι → differenceSpan B :=
   fun i => ⟨(u i : Y) - v i, sub_mem_differenceSpan (u i).2 (v i).2⟩
 
-/-- Część liniowa L na V(B)ᵐ z normą maksimum (wiersze 575–576). -/
+/-- The linear part of L on V(B)ᵐ with the maximum norm. -/
 theorem exists_power_linearPart {ι : Type} [Fintype ι] [CompleteSpace X] [CompleteSpace Y]
     {L : (ι → Y) → X} (hc : Convex ℝ B) (hn : B.Nonempty)
     (hL : LipschitzOnWith 1 L (univ.pi fun _ => B)) (ha : IsAffineOn (univ.pi fun _ => B) L) :

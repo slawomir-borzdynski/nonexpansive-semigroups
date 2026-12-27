@@ -7,8 +7,8 @@ public import Publication9.RNPFromDentability
 public import Publication9.Revision20261222.SzlenkTrees
 public import Publication9.Revision20261222.NormalStructureEquivalences
 
-/-! Krótkie wnioski z Main-2026-12-22.tex, w tekście bez osobnego numeru:
-teza abstraktu oraz wiersze 37, 49–51, 81 i 103. -/
+/-! Consequences for the abstract and other unnumbered statements in the paper,
+including the fixed point results and the slice criterion for the RNP. -/
 
 @[expose] public section
 noncomputable section
@@ -19,8 +19,8 @@ namespace Publication9.Revision20261222
 variable {X Y S : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
   [NormedAddCommGroup Y] [NormedSpace ℝ Y]
 
-/-- Abstrakt, wiersz 32: dla każdego słabo zbieżnego ciągu diametralnego osobno
-RNP albo Sz ≤ ω domkniętej otoczki liniowej. -/
+/-- The closed span of each weakly convergent diametral sequence has the RNP
+or Szlenk index at most ω. The alternative may depend on the sequence. -/
 theorem normalStructureStar_of_rnp_or_szlenk [CompleteSpace Y] {B : Set Y} (hw : WeaklyCompact B)
     (hc : Convex ℝ B)
     (h : ∀ x : ℕ → Y, range x ⊆ B → DiametralSequence x → ∀ u, WeakTendsto x atTop u →
@@ -33,7 +33,7 @@ theorem normalStructureStar_of_rnp_or_szlenk [CompleteSpace Y] {B : Set Y} (hw :
     (Submodule.isClosed_topologicalClosure _).completeSpace_coe
   exact (h x hx hd u hu).elim hasStar_of_rnp SzlenkLEOmega.hasStar
 
-/-- Teza abstraktu, wiersze 31–35. -/
+/-- The factorization result in the abstract. -/
 theorem factor_retraction_of_rnp_or_szlenk [Semigroup S] [CompleteSpace X] [CompleteSpace Y] {ι : Type} [Countable ι]
     {C : Set X} {B : Set Y} (T : NonexpansiveAction S C) (hLR : LeftReversible S)
     (hn : C.Nonempty) (hw : WeaklyCompact C) (hc : Convex ℝ C)
@@ -46,22 +46,22 @@ theorem factor_retraction_of_rnp_or_szlenk [Semigroup S] [CompleteSpace X] [Comp
       ∀ V ⊆ C, IsClosed V → Convex ℝ V → Invariant T V → MapsTo R V V :=
   factor_retraction T hLR hn hw hc hb hcv (normalStructureStar_of_rnp_or_szlenk hb hcv h) A hcov ha
 
-/-- Wiersz 49: wniosek 4.4 dla przestrzeni z RNP. -/
+/-- Corollary 4.4 for spaces with the RNP. -/
 theorem rf0InvLR_of_rnp [CompleteSpace X] (h : HasRNP X) {C : Set X} (hn : C.Nonempty)
     (hw : WeaklyCompact C) (hc : Convex ℝ C) : HasRF0InvLR C :=
   rf0InvLR_of_hasStar hn hw hc (hasStar_of_rnp h)
 
-/-- Wiersz 50: grupa jest lewostronnie odwracalna. -/
+/-- Every group is left reversible. -/
 theorem group_leftReversible (G : Type) [Group G] : LeftReversible G :=
   fun a b => ⟨a⁻¹, b⁻¹, by simp⟩
 
-/-- Wiersze 37 i 51: przestrzenie izomorficzne z podprzestrzenią c₀. -/
+/-- Spaces isomorphic to a subspace of c₀. -/
 theorem rf0InvLR_of_bounded_below_cZero [CompleteSpace X] (J : X →L[ℝ] C₀(ℕ, ℝ)) {c : ℝ} (hc0 : 0 < c)
     (hJ : ∀ x, ‖x‖ ≤ c * ‖J x‖) {C : Set X} (hn : C.Nonempty)
     (hw : WeaklyCompact C) (hc : Convex ℝ C) : HasRF0InvLR C :=
   rf0InvLR_of_hasStar hn hw hc (hasStar_of_bounded_below hasStar_cZero J hc0 hJ)
 
-/-- Wiersz 81: stałość na zbiorze minimalnym. -/
+/-- Constancy on a minimal set. -/
 theorem constant_of_continuous_convex [Semigroup S] {C : Set X} {T : NonexpansiveAction S C}
     (hcl : IsClosed C) (hmin : MinimalInvariant T) {f : X → ℝ}
     (hf : ContinuousOn f C) (hv : ConvexOn ℝ C f)
@@ -74,7 +74,7 @@ theorem constant_of_continuous_convex [Semigroup S] {C : Set X} {T : Nonexpansiv
     exact (h.symm ▸ hy : y ∈ {z ∈ C | f z ≤ f x}).2
   exact fun x hx y hy => le_antisymm (key y hy x hx) (key x hx y hy)
 
-/-- Wiersz 103: RNP a przekroje o dowolnie małej średnicy. -/
+/-- The RNP and slices of arbitrarily small diameter. -/
 theorem rnp_iff_small_slices [CompleteSpace X] : HasRNP X ↔ ∀ D : Set X, D.Nonempty →
     Bornology.IsBounded D → ∀ ε : ℝ, 0 < ε → ∃ A, IsSlice D A ∧ Metric.diam A < ε := by
   rw [rnp_iff_boundedSetDentability]

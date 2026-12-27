@@ -5,8 +5,8 @@ public import Publication9.Revision20261222.MinimalConvexFamilies
 public import Publication9.Revision20261222.Trees
 public import Publication9.WeakCurveLimits
 
-/-! Lemat 3.5, krok 1, wiersze 293–307 w Main-2026-12-22.tex.
-Konstrukcja rodziny par przy założeniu własności drzew dla ustalonego n. -/
+/-! Lemma 3.5, Step 1. Construct the family of pairs
+from the tree property at a fixed height n. -/
 
 @[expose] public section
 noncomputable section
@@ -16,7 +16,7 @@ namespace Publication9.Revision20261222
 variable {X E : Type} [NormedAddCommGroup X] {C : Set X}
   [NormedAddCommGroup E] [NormedSpace ℝ E] {n k m : ℕ}
 
-/-- Test z wiersza 293. Słabo zwarty zbiór K zawiera cały obraz funkcji. -/
+/-- A test whose entire range lies in a weakly compact set K. -/
 structure TreeTest (C : Set X) (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (k : ℕ) where
   f : C → E
@@ -34,7 +34,7 @@ theorem limit (F : TreeTest C E k) (ν : Ultrafilter C) :
     WeakTendsto F.f (ν : Filter C) (F.value ν) := by
   exact (F.compact.exists_weak_ultrafilter_limit F.f F.values ν).choose_spec.2
 
-/-- Wysokość drzewa i stała Lipschitza testu mogą się różnić. -/
+/-- The tree height and the Lipschitz constant of the test may differ. -/
 def roots (F : TreeTest C E k) (n : ℕ) (ν : Ultrafilter C) : Prop :=
   ∀ H ∈ ν, HasTree univ (F.f '' H) (3 * Metric.diam C) n (F.value ν)
 
@@ -70,12 +70,12 @@ end TreeTest
 
 variable {S : Type} {A : S → Set X} {L : S → Set (Ultrafilter C)}
 
-/-- Hipoteza dla ustalonej wysokości z wierszy 293–298. -/
+/-- The hypothesis for a fixed height. -/
 def TreesAlong (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℕ)
     (L : S → Set (Ultrafilter C)) : Prop :=
   ∀ s, ∀ l : List (TreeTest C E n), ∃ ν ∈ L s, ∀ F ∈ l, F.roots n ν
 
-/-- Zbiór Π_s(ℓ) przed domknięciem. -/
+/-- The set Π_s(ℓ) before taking its closure. -/
 def TreePairTests (A : S → Set X) (L : S → Set (Ultrafilter C)) (n : ℕ) (s : S)
     (l : List (TreeTest C E (n + 1))) : Set (Ultrafilter C × Ultrafilter C) :=
   {p | p.1 ∈ beta (Subtype.val ⁻¹' A s) ∧ p.2 ∈ L s ∧
@@ -83,7 +83,7 @@ def TreePairTests (A : S → Set X) (L : S → Set (Ultrafilter C)) (n : ℕ) (s
 
 variable [NormedSpace ℝ X]
 
-/-- Obie nierówności w postaci pomnożonej przez n+1, także gdy n = 0. -/
+/-- Both inequalities multiplied by n+1, including the case n = 0. -/
 theorem exists_tree_contraction (n : ℕ) (hc : Convex ℝ C) (hb : Bornology.IsBounded C)
     {D : Set X} (hd : D ⊆ C) (hne : D.Nonempty) (hD : Convex ℝ D) :
     ∃ g : C → C, MapsTo g (Subtype.val ⁻¹' D) (Subtype.val ⁻¹' D) ∧
@@ -169,7 +169,7 @@ theorem TreePairTests.family (hc : Convex ℝ C) (hb : Bornology.IsBounded C)
     rw [F.value_map g hg, F.value_map g hg]
     exact hd
 
-/-- Pierwszy rzut z wiersza 307 i wspólne podniesienie dla wszystkich list. -/
+/-- The first projection and a simultaneous lift for all lists. -/
 theorem exists_treePairFamily (hc : Convex ℝ C) (hb : Bornology.IsBounded C)
     (hA : ClosedConvexFamily T A) (hs : L ≤ fun s => beta (Subtype.val ⁻¹' A s))
     (hL : MinimalFamily (liftAction (onDomain T)) L) (ht : TreesAlong E n L) :

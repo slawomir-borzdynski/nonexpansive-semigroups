@@ -2,9 +2,9 @@ module
 
 public import Publication9.Basic
 
-/-! Lemat 3.4 z Main-2026-12-22.tex (wiersze 267–281).
-Motywacja wyboru adaptacyjnego jak w artykule (OpenAI2026, ExactRNP2026).
-Historia ma porządek chronologiczny, pierwszy punkt ma indeks 0. -/
+/-! Adaptive selection in Lemma 3.4, motivated by OpenAI2026
+and ExactRNP2026 as in the paper. Histories are
+in chronological order, starting at index zero. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ namespace Publication9.Revision20261222
 
 variable {X ι : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Skończona rodzina z kuli dualnej normująca V z dokładnością do czynnika 2. -/
+/-- A finite family in the dual unit ball that norms V up to a factor of two. -/
 theorem exists_finite_norming (V : Submodule ℝ X) [FiniteDimensional ℝ V] :
     ∃ Γ : Finset (StrongDual ℝ X), (∀ f ∈ Γ, ‖f‖ ≤ 1) ∧
       ∀ v ∈ V, ∃ f ∈ Γ, ‖v‖ ≤ 2 * ‖f v‖ := by
@@ -67,7 +67,7 @@ instance (u : ι → X) (x : X) (l : List ι) : FiniteDimensional ℝ (span u x 
 
 variable {u : ι → X} {x : X} {p : Filter ι} {K : Set X}
 
-/-- Przy wyborze pamiętamy funkcjonały ze wszystkich prefiksów. -/
+/-- Retain the functionals chosen for all prefixes of the history. -/
 theorem choose_sequence [p.NeBot] (hx : WeakTendsto u p x)
     (H : List ι → Set ι) (hH : ∀ l, H l ∈ p) (Γ : List ι → Finset (StrongDual ℝ X)) :
     ∃ b : ℕ → ι, (∀ n, b n ∈ H ((List.range n).map b)) ∧
@@ -110,8 +110,8 @@ theorem choose_sequence [p.NeBot] (hx : WeakTendsto u p x)
   apply (step n).2 k (Finset.mem_range.mpr (Nat.lt_succ_of_le hn)) f
   rwa [← List.map_take, List.take_range, min_eq_left hn]
 
-/-- Każdy słaby punkt skupienia różnic należy do domknięcia sumy rosnących
-rozpiętości i zeruje wszystkie funkcjonały wybrane na tych rozpiętościach. -/
+/-- Every weak cluster point of the differences lies in the closure of the union
+of the increasing spans and annihilates all functionals chosen on those spans. -/
 theorem converge (hK : WeaklyCompact K) (hu : ∀ i, u i ∈ K) (b : ℕ → ι)
     (Γ : List ι → Finset (StrongDual ℝ X)) (hΓ : ∀ l, ∀ f ∈ Γ l, ‖f‖ ≤ 1)
     (hn : ∀ l, ∀ v ∈ span u x l, ∃ f ∈ Γ l, ‖v‖ ≤ 2 * ‖f v‖)
@@ -167,8 +167,8 @@ theorem converge (hK : WeaklyCompact K) (hu : ∀ i, u i ∈ K) (b : ℕ → ι)
 
 end Selection
 
-/-- Lemat 3.4 dla obrazu dowolnego filtru właściwego. Warunki dotyczą
-indeksów, więc wybór zachowuje także dane niewidoczne w obrazie. -/
+/-- Lemma 3.4 for the image of any proper filter. Conditions
+on indices let us retain information lost under the map. -/
 theorem weakly_convergent_selection {u : ι → X} {K : Set X} {x : X} {p : Filter ι}
     [p.NeBot] (hK : WeaklyCompact K) (hu : ∀ i, u i ∈ K) (hx : WeakTendsto u p x)
     (H : List ι → Set ι) (hH : ∀ l, H l ∈ p) :
@@ -177,7 +177,7 @@ theorem weakly_convergent_selection {u : ι → X} {K : Set X} {x : X} {p : Filt
   obtain ⟨b, hb, ht⟩ := Selection.choose_sequence hx H hH Γ
   exact ⟨b, hb, Selection.converge hK hu b Γ hΓ hn ht⟩
 
-/-- Lemat 3.4 w sformułowaniu z artykułu. -/
+/-- Lemma 3.4 as stated in the paper. -/
 theorem adaptive_selection {K : Set X} {x : X} (hK : WeaklyCompact K) (ν : Ultrafilter K)
     (hx : WeakTendsto (fun a : K => (a : X)) (ν : Filter K) x)
     (H : List K → Set K) (hH : ∀ l, H l ∈ ν) :

@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.ConverseSet
 
-/-! Rzuty zbioru A z kierunku odwrotnego propozycji 4.12 mają NS_*
-(Main-2026-12-27.tex, wiersze 644–651). -/
+/-! The projections of A in the converse
+of Proposition 4.12 have NS_*. -/
 
 @[expose] public section
 noncomputable section
@@ -11,7 +11,7 @@ open Set Filter Topology
 open scoped ZeroAtInfty BoundedContinuousFunction Pointwise
 namespace Publication9.Revision20261222
 
-/-- Podzbiór domkniętej podprzestrzeni spełniającej (*) ma NS_*. -/
+/-- A subset of a closed subspace satisfying (*) has NS_*. -/
 theorem hasNormalStructureStar_of_subset {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {V : Submodule ℝ X} (h : HasStar V) (hcl : IsClosed (V : Set X)) {A : Set X}
     (hA : A ⊆ V) : HasNormalStructureStar A := by
@@ -25,13 +25,13 @@ namespace AbsoluteConverse
 variable {L : Type} [NormedAddCommGroup L] [NormedSpace ℝ L] {τ : L →L[ℝ] ℝ} {K : Set L}
     {m : ℕ} {N : AbsNorm m} {a b : Fin m → ℝ}
 
-/-- Izometryczne włożenie c₀ ⊕ 0 w F. -/
+/-- The isometric embedding of c₀ ⊕ 0 into F. -/
 def cZeroPart (L : Type) [NormedAddCommGroup L] [NormedSpace ℝ L] :
     C₀(ℕ, ℝ) →ₗᵢ[ℝ] Factor L where
   toLinearMap := ((inl L).comp cZeroIncl.toContinuousLinearMap).toLinearMap
   norm_map' y := (norm_inl _).trans (cZeroIncl.norm_map y)
 
-/-- Podprzestrzeń c ⊕ 0 w F, czyli c₀ ⊕ 0 z dołączonym punktem (1, 0). -/
+/-- The subspace c ⊕ 0 of F is obtained by adjoining (1, 0) to c₀ ⊕ 0. -/
 def convergentPart (L : Type) [NormedAddCommGroup L] [NormedSpace ℝ L] :
     Submodule ℝ (Factor L) :=
   LinearMap.range (cZeroPart L).toLinearMap ⊔ Submodule.span ℝ {inl L 1}
@@ -43,13 +43,13 @@ theorem isClosed_range_cZeroPart :
 theorem isClosed_convergentPart : IsClosed (convergentPart L : Set (Factor L)) :=
   Submodule.isClosed_sup_finiteDimensional _ _ isClosed_range_cZeroPart
 
-/-- Przestrzeń c spełnia (*) (wiersz 644). -/
+/-- The space c satisfies (*). -/
 theorem hasStar_convergentPart : HasStar (convergentPart L) :=
   (hasStar_cZero.of_equiv (cZeroPart L).equivRange.symm.toContinuousLinearEquiv).sup_singleton
     isClosed_range_cZeroPart _
 
-/-- Dla z' → z₀ po współrzędnych i z₀ − z ∈ c₀ granica ‖z' − z‖ nie jest mniejsza niż
-granica ‖z' − z₀‖ (wiersze 648–650). -/
+/-- If z' tends to z₀ coordinatewise and z₀ − z ∈ c₀, then
+the limit of ‖z' − z‖ is at least the limit of ‖z' − z₀‖. -/
 theorem eventually_norm_sub_le {ι : Type} {ω : Filter ι} {g : ι → ℕ →ᵇ ℝ} {z₀ z : ℕ →ᵇ ℝ}
     (hg : ∀ n, Tendsto (fun i => g i n) ω (𝓝 (z₀ n)))
     (hz : Tendsto (fun n => z₀ n - z n) atTop (𝓝 0)) {ε : ℝ} (hε : 0 < ε) :
@@ -71,13 +71,13 @@ theorem eventually_norm_sub_le {ι : Type} {ω : Filter ι} {g : ι → ℕ →�
     rw [sub_add_sub_cancel] at h4
     linarith
 
-/-- Przypadek b > 0: druga współrzędna jest stała na każdym zbiorze B ⊆ aH × bK z płaskim
-profilem, więc V(B) zawiera się w c₀ (wiersze 645–651). -/
+/-- For b > 0 the second coordinate is constant on every set B ⊆
+aH × bK with a flat profile, so V(B) lies in a copy of c₀. -/
 theorem snd_eq_of_flat {a : ℝ} {K' : Set L} (hK' : IsCompact K') {D : Set (Factor L)}
     (hD : ∀ x ∈ D, (∃ y : C₀(ℕ, ℝ), fst x = a • cZeroIncl y) ∧ snd x ∈ K')
     (hw : WeaklyCompact D) {ω : Ultrafilter D} {r : ℝ} (hω : FlatDistanceProfile D ω r) :
     ∃ u₀ : L, ∀ x ∈ D, snd x = u₀ := by
-  -- słaba granica d₀ ∈ D i granica w normie drugiej współrzędnej
+  -- The weak limit d₀ ∈ D and the norm limit of the second coordinate.
   obtain ⟨_, ⟨d₀, hd₀, rfl⟩, hlim⟩ := hw.ultrafilter_le_nhds
     (ω.map fun x : D => toWeakSpace ℝ (Factor L) (x : Factor L))
     (tendsto_principal.mpr (Eventually.of_forall fun x : D => mem_image_of_mem _ x.2))
@@ -120,7 +120,7 @@ theorem snd_eq_of_flat {a : ℝ} {K' : Set L} (hK' : IsCompact K') {D : Set (Fac
     linarith)
   linarith
 
-/-- Zbiór punktów i-tej współrzędnej. -/
+/-- The set of possible values of the i-th coordinate. -/
 def slice (τ : L →L[ℝ] ℝ) (K : Set L) (a b : ℝ) : Set (Factor L) :=
   {x | ∃ w ∈ K, ∃ y ∈ exampleHZero, x = point τ a b w y}
 
@@ -143,7 +143,7 @@ theorem slice_of_pos {a b : ℝ} (hb : 0 < b) {x : Factor L} (hx : x ∈ slice �
   rw [h2]
   exact ⟨⟨y, rfl⟩, smul_mem_smul_set hw⟩
 
-/-- Każdy słabo zwarty podzbiór zbioru z wierszy 633–638 ma NS_* (wiersze 644–651). -/
+/-- Every weakly compact subset of this coordinate set has NS_*. -/
 theorem hasNormalStructureStar_slice (hK : ConeBase τ K) {a b : ℝ} {P : Set (Factor L)}
     (hP : P ⊆ slice τ K a b) (hwP : WeaklyCompact P) : HasNormalStructureStar P := by
   rcases le_or_gt b 0 with hb | hb

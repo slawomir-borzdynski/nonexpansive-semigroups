@@ -5,9 +5,9 @@ public import Publication9.Revision20261222.SumNormalStructure
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 
-/-! Propozycja 4.9 dla dwóch składników (Main-2026-12-22.tex, wiersze 516–519),
-w postaci używanej w przykładzie 4.10. Suma E ⊕₂ F to WithLp 2 (E × F),
-a suma z normą maksimum to E × F. -/
+/-! Proposition 4.9 for two summands in the form used
+in Example 4.10. We represent E ⊕₂ F by WithLp 2 (E
+× F) and the sum with the maximum norm by E × F. -/
 
 @[expose] public section
 noncomputable section
@@ -18,7 +18,7 @@ namespace Publication9.Revision20261222
 variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Rodzina dwóch przestrzeni indeksowana typem Bool. -/
+/-- A pair of spaces indexed by Bool. -/
 def PairFamily (E F : Type) : Bool → Type
   | false => E
   | true => F
@@ -35,13 +35,13 @@ instance [CompleteSpace E] [CompleteSpace F] : ∀ b, CompleteSpace (PairFamily 
   | false => inferInstanceAs (CompleteSpace E)
   | true => inferInstanceAs (CompleteSpace F)
 
-/-- Włożenie pierwszego składnika w E ⊕₂ F. -/
+/-- The injection of the first summand into E ⊕₂ F. -/
 def pairInl (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] : E →L[ℝ] WithLp 2 (E × F) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ E F).symm.toContinuousLinearMap.comp
     (ContinuousLinearMap.inl ℝ E F)
 
-/-- Włożenie drugiego składnika w E ⊕₂ F. -/
+/-- The injection of the second summand into E ⊕₂ F. -/
 def pairInr (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] : F →L[ℝ] WithLp 2 (E × F) :=
   (WithLp.prodContinuousLinearEquiv 2 ℝ E F).symm.toContinuousLinearMap.comp
@@ -55,7 +55,7 @@ theorem norm_pairInl (x : E) : ‖pairInl E F x‖ = ‖x‖ := WithLp.norm_toLp
 
 theorem norm_pairInr (x : F) : ‖pairInr E F x‖ = ‖x‖ := WithLp.norm_toLp_snd 2 E F x
 
-/-- Rozkład E ⊕₂ F na dwa składniki. -/
+/-- Decomposition of E ⊕₂ F into its two summands. -/
 def pairCoordinates (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] :
     SumCoordinates (WithLp 2 (E × F)) (PairFamily E F) where
@@ -84,7 +84,7 @@ def pairCoordinates (E F : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     refine h.congr_fun fun b => ?_
     cases b <;> rfl
 
-/-- Płaszczyzna euklidesowa jako przestrzeń G z wiersza 497. -/
+/-- The Euclidean plane as the scalar space G. -/
 def planeCoordinates : SumCoordinates (EuclideanSpace ℝ Bool) (fun _ : Bool => ℝ) where
   coord i := EuclideanSpace.proj i
   put i := ContinuousLinearMap.toSpanSingleton ℝ (EuclideanSpace.single i 1)
@@ -100,7 +100,7 @@ def planeCoordinates : SumCoordinates (EuclideanSpace ℝ Bool) (fun _ : Bool =>
       cases i <;> simp
     rwa [he] at h
 
-/-- Wektor norm składników. -/
+/-- The vector of the two component norms. -/
 def pairNorms (x : WithLp 2 (E × F)) : EuclideanSpace ℝ Bool :=
   WithLp.toLp 2 fun b => ‖(pairCoordinates E F).coord b x‖
 
@@ -114,14 +114,14 @@ theorem pair_absoluteSum : AbsoluteSum (pairCoordinates E F) planeCoordinates pa
     change √(‖‖x.fst‖‖ ^ 2 + ‖‖x.snd‖‖ ^ 2) = _
     rw [norm_norm, norm_norm]
 
-/-- Suma dwóch zbiorów słabo zwartych. -/
+/-- The sum of two weakly compact sets. -/
 theorem weaklyCompact_add {A B : Set E} (hA : WeaklyCompact A) (hB : WeaklyCompact B) :
     WeaklyCompact (A + B) := by
   unfold WeaklyCompact at *
   rw [Set.image_add]
   exact IsCompact.add hA hB
 
-/-- Iloczyn A × B w sumie E ⊕₂ F. -/
+/-- The product A × B in the sum E ⊕₂ F. -/
 def pairSet (A : Set E) (B : Set F) : Set (WithLp 2 (E × F)) :=
   {x | x.fst ∈ A ∧ x.snd ∈ B}
 
@@ -157,7 +157,7 @@ theorem weaklyCompact_prod {A : Set E} {B : Set F} (hA : WeaklyCompact A)
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- Propozycja 4.9 dla podzbiorów E ⊕₂ F. -/
+/-- Proposition 4.9 for subsets of E ⊕₂ F. -/
 theorem normalStructureStar_pair {A : Set (WithLp 2 (E × F))} (hw : WeaklyCompact A)
     (hc : Convex ℝ A) (hE : HasStar E ∨ HasWeakNormalStructure E)
     (hF : HasStar F ∨ HasWeakNormalStructure F) : HasNormalStructureStar A :=
@@ -165,7 +165,7 @@ theorem normalStructureStar_pair {A : Set (WithLp 2 (E × F))} (hw : WeaklyCompa
     | false => hE
     | true => hF
 
-/-- Ostatnie zdanie propozycji 4.9 dla E × F z normą maksimum. -/
+/-- The final assertion of Proposition 4.9 for E × F with the maximum norm. -/
 theorem rf0InvLR_prod {K : Set (E × F)} (hn : K.Nonempty) (hw : WeaklyCompact K)
     (hc : Convex ℝ K) (hE : HasStar E ∨ HasWeakNormalStructure E)
     (hF : HasStar F ∨ HasWeakNormalStructure F) : HasRF0InvLR K := by

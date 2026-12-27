@@ -2,8 +2,8 @@ module
 
 public import Publication9.Basic
 
-/-! Twierdzenie 4.3, wiersz 427 w Main-2026-12-22.tex.
-Przedłużenie pierwszego odwzorowania faktoryzacji do domknięcia. -/
+/-! Extend the first map in the factorization
+of Theorem 4.3 to the closure. -/
 
 @[expose] public section
 noncomputable section

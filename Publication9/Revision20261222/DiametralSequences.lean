@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.NormalStructure
 
-/-! Lemat 4.2, wiersze 358–361 i 372–374 w Main-2026-12-22.tex.
-Definicja ciągu diametralnego jak w artykule za Landesem (NS3). -/
+/-! Lemma 4.2. We use the definition of a diametral
+sequence from Landes (NS3), as in the paper. -/
 
 @[expose] public section
 noncomputable section
@@ -13,10 +13,10 @@ namespace Publication9.Revision20261222
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {A : Set X} {x : ℕ → X}
     {P : Submodule ℝ X → Prop}
 
-/-- Otoczka punktów o indeksach mniejszych od n. -/
+/-- The convex hull of the points with indices below n. -/
 def prefixHull (x : ℕ → X) (n : ℕ) : Set X := convexHull ℝ (x '' Set.Iio n)
 
-/-- Indeks początkowy 0 nie wpływa na granicę. -/
+/-- Starting at index zero does not affect the limit. -/
 structure DiametralSequence (x : ℕ → X) : Prop where
   bounded : Bornology.IsBounded (range x)
   nonconstant : ∃ i j, x i ≠ x j
@@ -37,7 +37,7 @@ def DiametralSequenceCriterion (A : Set X) : Prop :=
 def WeakDiametralSequenceCriterion (A : Set X) : Prop :=
   WeakDiametralSequenceCriterionRel starProperty A
 
-/-- Każda kombinacja wypukła należy do otoczki pewnego prefiksu. -/
+/-- Every convex combination belongs to the convex hull of some initial segment. -/
 theorem eventually_mem_prefixHull {z : X} (hz : z ∈ convexHull ℝ (range x)) :
     ∀ᶠ n in atTop, z ∈ prefixHull x n := by
   have hm : Monotone (prefixHull x) := fun _ _ h =>

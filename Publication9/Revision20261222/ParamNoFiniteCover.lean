@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.ParamCover
 public import Publication9.Revision20261222.ProductCover
 
-/-! Brak skończonego pokrycia w przykładzie 4.11 (Main-2026-12-27.tex, wiersze 601–608)
-dla K₀ z nieoddalającym odwzorowaniem bez punktu stałego. Każda część pokrycia może mieć
-własne czynniki. Punkt e_{N+1} z tekstu to `cZeroUnit N`, a składowa w_{2N} ma numer 2N − 1. -/
+/-! Failure of finite covers in Example 4.11 when K₀ admits a fixed point free
+nonexpansive map. Each piece may have its own factors. The point e_{N+1} in
+the paper is cZeroUnit N here, and the coordinate w_{2N} has index 2N − 1. -/
 
 @[expose] public section
 noncomputable section
@@ -16,7 +16,7 @@ namespace ParamCover
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E}
 
-/-- Potęgi Tᵏ z k ≤ N zachowują składową w_{2N} nad punktem e_{N+1} (wiersz 602). -/
+/-- For k ≤ N the powers Tᵏ preserve the coordinate w_{2N} over the point e_{N+1}. -/
 theorem map_iterate_snd {N k : ℕ} (hk : k ≤ N) {x : Space E} (hx : x.fst = cZeroUnit N) :
     (map^[k] x).snd.1 (2 * N - 1) = x.snd.1 (2 * N - 1) := by
   induction k with
@@ -38,7 +38,7 @@ theorem map_iterate_snd {N k : ℕ} (hk : k ≤ N) {x : Space E} (hx : x.fst = c
       exact pow_le_pow_right₀ (by norm_num) hk
     rw [h2, one_smul]
 
-/-- Włókno {e_{N+1}} × 2^{-2N}K₀ w C, sparametryzowane przez K₀. -/
+/-- The fiber {e_{N+1}} × 2^{-2N}K₀ in C, parametrized by K₀. -/
 def fibre (N : ℕ) (x : E) : Space E :=
   WithLp.toLp 1 (cZeroUnit N, cZeroPut (2 * N - 1) ((1 / 2 : ℝ) ^ (2 * N - 1 + 1) • x))
 
@@ -64,7 +64,7 @@ theorem continuous_fibre (N : ℕ) : Continuous (fibre (E := E) N) :=
   (LipschitzWith.of_dist_le_mul (K := (1 / 2) ^ (2 * N - 1 + 1)) fun x y => by
     rw [dist_fibre]; simp).continuous
 
-/-- Rzut na składową w_j. -/
+/-- Projection onto the component w_j. -/
 def coord (j : ℕ) : Space E → E := fun x => x.snd.1 j
 
 theorem dist_coord_le (j : ℕ) (x y : Space E) : dist (coord j x) (coord j y) ≤ dist x y := by
@@ -73,9 +73,9 @@ theorem dist_coord_le (j : ℕ) (x y : Space E) : dist (coord j x) (coord j y) �
 
 variable [CompleteSpace E] {f : E → E}
 
-/-- Żadna część z potęgą Tᵏ, k ≤ N, nie zawiera kopii zbioru K₀ we włóknie nad e_{N+1}
-(wiersze 603–607). Rozkład takiej kopii dawałby rozkład włączenia K₀ ⊆ E, a z nim punkt
-stały odwzorowania f. -/
+/-- No piece using a power Tᵏ with k ≤ N contains a copy of K₀ in
+the fiber over e_{N+1}. A factorization on such a copy would
+yield a factorization of K₀ ⊆ E and hence a fixed point of f. -/
 theorem not_mapsTo_fibre (h : FixedPointFree K f) {Y : Type} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] [CompleteSpace Y] {B : Set Y} (hw : WeaklyCompact B) (hc : Convex ℝ B)
     (hs : HasNormalStructureStar B) {A : Set (Space E)} {N m : ℕ} (hm0 : 0 < m) {d : ℕ+}
@@ -139,8 +139,8 @@ theorem not_mapsTo_fibre (h : FixedPointFree K f) {Y : Type} [NormedAddCommGroup
     have h1 : L (W (q x)) = map^[d] (q x) := (he (hm hx)).symm
     rw [h1, h, hqb, add_sub_cancel_left, inv_smul_smul₀ hρ.ne']
 
-/-- Zbiór C nie ma skończonego pokrycia jak w twierdzeniu 4.3 (wiersze 601–608).
-Każda część może mieć własne czynniki B₁, …, B_m. -/
+/-- No finite cover of C satisfies Theorem 4.3, even
+if each piece has its own factors B₁, …, B_m. -/
 theorem not_exists_finite_cover (hK : UnitSet K) (h : FixedPointFree K f) {ι : Type} [Finite ι]
     {κ : ι → Type} [∀ i, Fintype (κ i)] [∀ i, Nonempty (κ i)] {Y : ∀ i, κ i → Type}
     [∀ i j, NormedAddCommGroup (Y i j)] [∀ i j, NormedSpace ℝ (Y i j)]
@@ -166,10 +166,10 @@ theorem not_exists_finite_cover (hK : UnitSet K) (h : FixedPointFree K f) {ι : 
 
 end ParamCover
 
-/-- Przykład 4.11 w całości, dla dowolnej przestrzeni Banacha E zawierającej niepusty słabo
-zwarty zbiór wypukły K₀ z nieoddalającym odwzorowaniem f bez punktu stałego. Po przesunięciu
-i przeskalowaniu K₀ do K zbiór C ⊆ c₀ ⊕₁ c₀(E) ma przeliczalne pokrycie jak w twierdzeniu 4.3
-z jednym czynnikiem {0}, ale nie ma żadnego pokrycia skończonego. -/
+/-- Example 4.11 for any Banach space E containing a nonempty weakly compact
+convex set K₀ with a fixed point free nonexpansive self-map f. After
+translating and rescaling K₀ to K, the set C ⊆ c₀ ⊕₁ c₀(E) has a countable
+cover as in Theorem 4.3 with a single factor {0}, but no such finite cover. -/
 theorem example_cover_of_fixedPointFree {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {K₀ : Set E} {f : E → E} (h : FixedPointFree K₀ f) :
     LeftReversible (Multiplicative ℕ+) ∧ ∃ (x₀ : E) (c : ℝ), x₀ ∈ K₀ ∧ 0 < c ∧

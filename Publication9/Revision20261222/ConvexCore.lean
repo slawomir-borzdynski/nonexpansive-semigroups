@@ -2,10 +2,10 @@ module
 
 public import Publication9.Revision20261222.RNPPermanence
 
-/-! Krok 2 dowodu propozycji 5.2 (Main-2026-12-27.tex, wiersze 740–757) i zbiór, w którym
-leżą pętle kroku 3. Zamiast C₊ (sum ∑aₙxₙ z aₙ > 0) bierzemy większy zbiór punktów y ∈ C,
-które można przesunąć w C o mały odcinek w każdym kierunku z Z. Ma on własności C₊
-używane w dowodzie. -/
+/-! Step 2 of Proposition 5.2 and the set containing the loops in Step 3. We
+enlarge C₊, the set of sums ∑aₙxₙ with positive coefficients, to the
+points of C that admit a short displacement within C in every direction
+in Z. This larger set has all the properties of C₊ used in the proof. -/
 
 @[expose] public section
 noncomputable section
@@ -14,7 +14,7 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- Punkty y, dla których y + θz ∈ C przy każdym z ∈ Z i małych θ ≥ 0. -/
+/-- Points y for which y + θz ∈ C for each z ∈ Z and all sufficiently small θ ≥ 0. -/
 def movableCore (C : Set X) (Z : Submodule ℝ X) : Set X :=
   {y | ∀ z ∈ Z, ∃ θ₀ : ℝ, 0 < θ₀ ∧ ∀ θ ∈ Icc (0 : ℝ) θ₀, y + θ • z ∈ C}
 
@@ -36,7 +36,7 @@ theorem convex_movableCore (hC : Convex ℝ C) : Convex ℝ (movableCore C Z) :=
       _ = _ := by rw [hst, one_smul]
   rwa [h4] at h3
 
-/-- Małe przesunięcia w kierunkach z Z nie wyprowadzają poza ten zbiór (wiersz 762). -/
+/-- Small displacements in directions from Z stay in this set. -/
 theorem exists_move_mem (hC : Convex ℝ C) {y z : X} (hy : y ∈ movableCore C Z) (hz : z ∈ Z) :
     ∃ θ₀ : ℝ, 0 < θ₀ ∧ ∀ θ ∈ Icc (0 : ℝ) θ₀, y + θ • z ∈ movableCore C Z := by
   obtain ⟨θ₁, h1, hy1⟩ := hy z hz
@@ -50,7 +50,7 @@ theorem exists_move_mem (hC : Convex ℝ C) {y z : X} (hy : y ∈ movableCore C 
       y + θ • z + θ' • z' := by module
   rwa [h4] at h3
 
-/-- Suma ∑aₙxₙ z wagami nieujemnymi o sumie 1 leży w zbiorze domkniętym wypukłym. -/
+/-- A sum ∑aₙxₙ with nonnegative weights adding up to one stays in the closed convex set. -/
 theorem mem_of_hasSum_weights (hcl : IsClosed C) (hC : Convex ℝ C) {x : ℕ → X}
     (hx : ∀ n, x n ∈ C) {a : ℕ → ℝ} (ha : ∀ n, 0 ≤ a n) (h1 : HasSum a 1) {y : X}
     (hy : HasSum (fun n => a n • x n) y) : y ∈ C := by
@@ -73,7 +73,7 @@ theorem mem_of_hasSum_weights (hcl : IsClosed C) (hC : Convex ℝ C) {x : ℕ �
       · exact hx n)
   rwa [Finset.sum_insertNone] at h3
 
-/-- Punkt y = ∑2^{-(n+1)}xₙ można przesuwać w C w kierunkach z span{xₙ − x₀} (wiersze 760–762). -/
+/-- The point y = ∑2^{-(n+1)}xₙ admits displacements in C along directions in span{xₙ − x₀}. -/
 theorem movableCore_nonempty [CompleteSpace X] (hcl : IsClosed C) (hC : Convex ℝ C) {x : ℕ → X}
     (hx : ∀ n, x n ∈ C) (hb : ∃ M, ∀ n, ‖x n‖ ≤ M) :
     (movableCore C (Submodule.span ℝ (range fun n => x n - x 0))).Nonempty := by
@@ -92,7 +92,7 @@ theorem movableCore_nonempty [CompleteSpace X] (hcl : IsClosed C) (hC : Convex �
     rw [norm_smul, Real.norm_of_nonneg (ha n).le]
     exact mul_le_mul_of_nonneg_left (hM n) (ha n).le
   obtain ⟨y, hy⟩ := hs
-  -- przesunięcie wagi θ z punktu x_k do punktu x_n
+  -- Transfer weight θ from x_k to x_n.
   have hswap (n k : ℕ) (θ : ℝ) (hθ : θ ∈ Icc 0 (a k)) : y + θ • (x n - x k) ∈ C := by
     have h2 : HasSum (fun i => a i + ((if i = n then θ else 0) - if i = k then θ else 0))
         (1 + (θ - θ)) :=

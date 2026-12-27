@@ -8,8 +8,8 @@ public import Publication9.Revision20261222.NormalRetraction
 public import Publication9.Revision20261222.PairSums
 public import Mathlib.Data.PNat.Basic
 
-/-! Zbiór C i przekształcenie T z przykładu 4.11 (Main-2026-12-22.tex, wiersze 596–605).
-Współrzędne j ≥ 1 z tekstu mają tu numery od zera, więc 2^{-j} to 2^{-(j+1)}. -/
+/-! The set C and map T in the earlier construction for Example 4.11. The paper indexes
+coordinates from one. Here they start at zero, so the weight at j is 2^{-(j+1)}. -/
 
 @[expose] public section
 noncomputable section
@@ -17,14 +17,14 @@ open Set Filter Topology
 open scoped ZeroAtInfty Pointwise
 namespace Publication9.Revision20261222
 
-/-- Przestrzeń c₀ ⊕₁ c₀(X). -/
+/-- The space c₀ ⊕₁ c₀(X). -/
 abbrev CoverSpace := WithLp 1 (C₀(ℕ, ℝ) × CZeroSum fun _ : ℕ => ExampleX)
 
-/-- Iloczyn ∏ 2^{-j}H w c₀(X). -/
+/-- The product ∏ 2^{-j}H in c₀(X). -/
 def coverBox : Set (CZeroSum fun _ : ℕ => ExampleX) :=
   cZeroBox fun j => (1 / 2 : ℝ) ^ (j + 1) • exampleHX
 
-/-- C = H₀ × ∏ 2^{-j}H (wiersz 596). -/
+/-- The set C = H₀ × ∏ 2^{-j}H. -/
 def coverSet : Set CoverSpace := {x | x.fst ∈ exampleHZero ∧ x.snd ∈ coverBox}
 
 theorem norm_le_of_mem_coverFactor (j : ℕ) {x : ExampleX}
@@ -44,12 +44,12 @@ theorem weaklyCompact_coverBox : WeaklyCompact coverBox := by
     exact (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).comp
       (tendsto_add_atTop_nat 1)
 
-/-- C jest wypukły. -/
+/-- C is convex. -/
 theorem convex_coverSet : Convex ℝ coverSet := fun _ hx _ hy _ _ hs ht hst =>
   ⟨convex_nullSimplex _ hx.1 hy.1 hs ht hst,
     convex_cZeroBox (fun _ => (convex_nullSimplex _).smul _) hx.2 hy.2 hs ht hst⟩
 
-/-- C jest słabo zwarty (wiersz 597). -/
+/-- C is weakly compact. -/
 theorem weaklyCompact_coverSet : WeaklyCompact coverSet := by
   have h := weaklyCompact_linear_image
     (weaklyCompact_prod weaklyCompact_exampleHZero weaklyCompact_coverBox)
@@ -64,7 +64,7 @@ theorem zero_mem_coverFactor (j : ℕ) : (0 : ExampleX) ∈ (1 / 2 : ℝ) ^ (j +
 
 theorem zero_mem_coverSet : 0 ∈ coverSet := ⟨zero_mem_nullSimplex _, zero_mem_coverFactor⟩
 
-/-- Współczynnik min{1, 2ʲt}. -/
+/-- The coefficient min{1, 2ʲt}. -/
 def dampFactor (t : ℝ) (j : ℕ) : ℝ := min 1 (2 ^ (j + 1) * |t|)
 
 theorem dampFactor_mem (t : ℝ) (j : ℕ) : dampFactor t j ∈ Icc 0 1 :=
@@ -76,7 +76,7 @@ theorem dampFactor_sub_le (s t : ℝ) (j : ℕ) :
   rw [← mul_sub, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 ^ (j + 1))]
   exact mul_le_mul_of_nonneg_left (abs_abs_sub_abs_le_abs_sub s t) (by positivity)
 
-/-- Rodzina (min{1, 2ʲt} wⱼ)ⱼ. -/
+/-- The family (min{1, 2ʲt} wⱼ)ⱼ. -/
 def damp (t : ℝ) (w : CZeroSum fun _ : ℕ => ExampleX) : CZeroSum fun _ : ℕ => ExampleX :=
   cZeroMk (fun j => dampFactor t j • w.1 j) (fun j => ‖w.1 j‖) w.2 fun j => by
     rw [norm_smul, Real.norm_of_nonneg (dampFactor_mem t j).1]
@@ -96,7 +96,7 @@ theorem damp_mem {t : ℝ} {w : CZeroSum fun _ : ℕ => ExampleX} (hw : w ∈ co
   ((convex_nullSimplex _).smul _).smul_mem_of_zero_mem (zero_mem_coverFactor j) (hw j)
     (dampFactor_mem t j)
 
-/-- Zmiana drugiej składowej (wiersz 603). -/
+/-- A bound on the change in the second component. -/
 theorem norm_damp_sub_le (s t : ℝ) (w : CZeroSum fun _ : ℕ => ExampleX)
     {w' : CZeroSum fun _ : ℕ => ExampleX} (hw' : w' ∈ coverBox) :
     ‖damp s w - damp t w'‖ ≤ ‖w - w'‖ + |s - t| := by
@@ -118,7 +118,7 @@ theorem norm_damp_sub_le (s t : ℝ) (w : CZeroSum fun _ : ℕ => ExampleX)
           rw [mul_right_comm, ← mul_pow]
           norm_num
 
-/-- Przekształcenie T(v, w) = (G(v), (min{1, 2ʲ‖G(v)‖} wⱼ)ⱼ) (wiersze 599–602). -/
+/-- The map T(v, w) = (G(v), (min{1, 2ʲ‖G(v)‖} wⱼ)ⱼ). -/
 def coverMap (x : CoverSpace) : CoverSpace :=
   WithLp.toLp 1 (shiftMap x.fst, damp ‖shiftMap x.fst‖ x.snd)
 
@@ -126,7 +126,7 @@ theorem coverMap_mapsTo : MapsTo coverMap coverSet coverSet := fun _ hx =>
   ⟨shiftMap_mem_exampleHZero (norm_le_one_of_mem_nullSimplex (fun n => (norm_cZeroUnit n).le) hx.1),
     damp_mem hx.2⟩
 
-/-- T jest nierozszerzające (wiersz 603). -/
+/-- T is nonexpansive. -/
 theorem coverMap_nonexpansive : IsNonexpansiveOn coverSet coverMap := by
   intro x _ y hy
   rw [WithLp.prod_norm_eq_of_L1, WithLp.prod_norm_eq_of_L1]
@@ -146,7 +146,7 @@ theorem coverMap_iterate_fst (n : ℕ) (x : CoverSpace) :
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← ih]
     rfl
 
-/-- Każda orbita T trafia w zero po dodatniej liczbie kroków (wiersz 604). -/
+/-- Every orbit of T reaches zero after a positive number of steps. -/
 theorem exists_coverMap_iterate_eq_zero (x : CoverSpace) :
     ∃ n : ℕ+, coverMap^[n] x = 0 := by
   obtain ⟨n, hn⟩ := exists_shiftMap_iterate_eq_zero x.fst
@@ -158,7 +158,7 @@ theorem exists_coverMap_iterate_eq_zero (x : CoverSpace) :
   rw [h, norm_zero, damp_zero_left]
   rfl
 
-/-- Półgrupa dodatnich potęg T (wiersz 598). -/
+/-- The semigroup of positive powers of T. -/
 def coverAction : NonexpansiveAction (Multiplicative ℕ+) coverSet where
   map n := coverMap^[(n.toAdd : ℕ)]
   mapsTo n := coverMap_mapsTo.iterate _
@@ -181,10 +181,10 @@ theorem coverAction_map (n : ℕ+) : coverAction.map (Multiplicative.ofAdd n) = 
 theorem leftReversible_coverAction : LeftReversible (Multiplicative ℕ+) :=
   fun a b => ⟨b, a, mul_comm a b⟩
 
-/-- Część (Tⁿ)⁻¹({0}) pokrycia zbioru C. -/
+/-- The piece (Tⁿ)⁻¹({0}) of the cover of C. -/
 def coverPart (n : ℕ+) : Set CoverSpace := {x ∈ coverSet | coverMap^[n] x = 0}
 
-/-- C = ⋃ₙ (Tⁿ)⁻¹({0}) (wiersz 604). -/
+/-- The cover C = ⋃ₙ (Tⁿ)⁻¹({0}). -/
 theorem coverSet_eq_iUnion : coverSet = ⋃ n, coverPart n := by
   ext x
   rw [mem_iUnion]
@@ -192,7 +192,7 @@ theorem coverSet_eq_iUnion : coverSet = ⋃ n, coverPart n := by
   obtain ⟨n, hn⟩ := exists_coverMap_iterate_eq_zero x
   exact ⟨n, hx, hn⟩
 
-/-- Każda część pokrycia ma rozkład z twierdzenia 4.3 z d = Tⁿ, m = 1 i B = {0} (wiersz 605). -/
+/-- Each piece admits the factorization of Theorem 4.3 with d = Tⁿ, m = 1 and B = {0}. -/
 theorem coverPart_factorization (n : ℕ+) :
     ∃ (W : CoverSpace → Fin 1 → ℝ) (L : (Fin 1 → ℝ) → CoverSpace),
       LipschitzOnWith 1 W (coverPart n) ∧ MapsTo W (coverPart n) (univ.pi fun _ => {0}) ∧
@@ -213,8 +213,8 @@ theorem hasNormalStructureStar_singleton {Y : Type} [NormedAddCommGroup Y] [Norm
   rw [Metric.diam_subsingleton (subsingleton_singleton.anti hD)]
   exact lt_irrefl _
 
-/-- Przeliczalne pokrycie C z dodatnimi potęgami T, m = 1 i B = {0} spełnia
-założenia twierdzenia 4.3 (wiersze 598–605). -/
+/-- The countable cover of C using positive powers of T, m =
+1 and B = {0} satisfies the hypotheses of Theorem 4.3. -/
 theorem coverSet_countable_cover :
     LeftReversible (Multiplicative ℕ+) ∧ WeaklyCompact ({0} : Set ℝ) ∧
       Convex ℝ ({0} : Set ℝ) ∧ HasNormalStructureStar ({0} : Set ℝ) ∧

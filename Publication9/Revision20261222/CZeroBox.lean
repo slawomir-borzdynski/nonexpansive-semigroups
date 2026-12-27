@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.CZeroTrees
 public import Publication9.Revision20261222.CZeroSum
 
-/-! Iloczyny zbiorów w sumie c₀ (Main-2026-12-22.tex, wiersze 596–597).
-Jeżeli zbiory Dᵢ są słabo zwarte, a ich promienie dążą do zera, to iloczyn ∏ Dᵢ
-jest słabo zwarty w sumie c₀. -/
+/-! Products in a c₀-sum. If the sets Dᵢ are weakly
+compact and their radii tend to zero, then the
+product ∏ Dᵢ is weakly compact in the c₀-sum. -/
 
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ namespace Publication9.Revision20261222
 
 variable {ι : Type} {E : ι → Type} [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)]
 
-/-- Rodzina zdominowana przez ciąg dążący do zera, jako wektor sumy c₀. -/
+/-- A family dominated by a null sequence as a vector in the c₀-sum. -/
 def cZeroMk (x : ∀ i, E i) (r : ι → ℝ) (hr : Tendsto r cofinite (𝓝 0))
     (hx : ∀ i, ‖x i‖ ≤ r i) : CZeroSum E :=
   ⟨⟨x, by
@@ -31,14 +31,14 @@ def cZeroMk (x : ∀ i, E i) (r : ι → ℝ) (hr : Tendsto r cofinite (𝓝 0))
     · exact (hM (mem_image_of_mem _ hi)).trans (le_max_left _ _)⟩,
     squeeze_zero (fun _ => norm_nonneg _) hx hr⟩
 
-/-- Iloczyn zbiorów Dᵢ w sumie c₀. -/
+/-- The product of the sets Dᵢ inside the c₀-sum. -/
 def cZeroBox (D : ∀ i, Set (E i)) : Set (CZeroSum E) := {x | ∀ i, x.1 i ∈ D i}
 
 theorem convex_cZeroBox {D : ∀ i, Set (E i)} (h : ∀ i, Convex ℝ (D i)) :
     Convex ℝ (cZeroBox D) :=
   fun _ hx _ hy _ _ hs ht hst i => h i (hx i) (hy i) hs ht hst
 
-/-- Jednostajne oszacowanie ogona z wiersza 597. -/
+/-- The uniform tail estimate. -/
 theorem norm_sub_cut_le (x : CZeroSum E) (s : Finset ι) {ε : ℝ} (hε : 0 ≤ ε)
     (h : ∀ i ∉ s, ‖x.1 i‖ ≤ ε) : ‖x - (cZeroCoordinates E).cut s x‖ ≤ ε := by
   refine (cZeroSum_norm_le_iff hε).mpr fun i => ?_

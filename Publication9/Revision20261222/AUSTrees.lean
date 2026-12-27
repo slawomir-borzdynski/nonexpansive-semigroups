@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.AUSStep
 public import Publication9.Revision20261222.NormalRetraction
 
-/-! Propozycja 4.7 w Main-2026-12-22.tex, wiersze 481 i 487–491.
-Przesłanką jest istnienie równoważnej normy AUS. Charakteryzacja
-KOS–Raja z wiersza 472 pozostaje wynikiem zewnętrznym. -/
+/-! Alternative proof of Proposition 4.7 assuming an equivalent
+asymptotically uniformly smooth norm. The KOS–Raja
+characterization is an external result in this approach. -/
 
 @[expose] public section
 noncomputable section
@@ -70,7 +70,7 @@ theorem hasStar_of_ausRadius (h : ∀ η : ℝ, 0 < η → ∃ R : ℝ, 0 < R �
 theorem IsAUS.hasStar (h : IsAUS X) : HasStar X := by
   exact hasStar_of_ausRadius fun _ hη => h.radius hη
 
-/-- Przestrzeń z równoważną normą AUS zapisana za pomocą izomorfizmu. -/
+/-- Express the existence of an equivalent AUS norm by an isomorphism. -/
 def AdmitsAUSRenorming (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] : Prop :=
   ∃ (Y : Type) (_ : NormedAddCommGroup Y) (_ : NormedSpace ℝ Y),
     Nonempty (X ≃L[ℝ] Y) ∧ IsAUS Y

@@ -2,8 +2,8 @@ module
 
 public import Publication9.Revision20261222.Profiles
 
-/-! Lemat 3.5, krok 1, wiersze 305–307 w Main-2026-12-22.tex.
-Przecięcia domknięć rodzin par i wybór minimalny przed indukcją po wysokości. -/
+/-! Lemma 3.5, Step 1. Intersect the closures of families of pairs
+and choose a minimal family before induction on the height. -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ namespace Publication9.Revision20261222
 variable {S Y Z : Type} [Semigroup S] [TopologicalSpace Y] [TopologicalSpace Z]
   {a : S → Y → Y} {b : S → Z → Z} {L : S → Set Y}
 
-/-- Mniejszą rodzinę w obrazie można cofnąć i przeciąć z rodziną wyjściową. -/
+/-- Pull back a smaller family in the image and intersect it with the original family. -/
 theorem MinimalFamily.image_of_equivariant [T2Space Z] (hL : MinimalFamily a L)
     {f : Y → Z} (hf : Continuous f) (he : ∀ t y, f (a t y) = b t (f y)) :
     MinimalFamily b (fun s => f '' L s) := by
@@ -41,7 +41,7 @@ theorem MinimalFamily.image_of_equivariant [T2Space Z] (hL : MinimalFamily a L)
   rintro s _ ⟨y, hy, rfl⟩
   exact (hle s hy).2
 
-/-- Działanie diagonalne z wiersza 305. -/
+/-- The diagonal action on pairs. -/
 def diagonalAction (a : S → Y → Y) (t : S) : Y × Y → Y × Y :=
   Prod.map (a t) (a t)
 
@@ -55,8 +55,8 @@ theorem MinimalFamily.projections (hM : MinimalFamily (diagonalAction a) M) :
 
 variable {ι : Type}
 
-/-- Każde dwa testy mają wspólne wzmocnienie. Dla testu docelowego
-wolno wybrać inny test przed zastosowaniem działania. -/
+/-- Any two tests have a common refinement. A given target test
+may require a different test before applying the action. -/
 structure FamilyTests (a : S → Y → Y) (K : S → Set Y) (P : S → ι → Set Y) : Prop where
   nonempty : ∀ s i, (P s i).Nonempty
   bounded : ∀ s i, P s i ⊆ K s
@@ -94,8 +94,8 @@ theorem FamilyTests.compactFamily {K : S → Set Y} {P : S → ι → Set Y}
     exact ⟨k, closure_mono hi, closure_mono hj⟩
   · exact fun s => (hK s).of_isClosed_subset (isClosed_iInter fun _ => isClosed_closure) (hlim s)
 
-/-- Ustalone ograniczenie na pierwszą współrzędną i zadana minimalna
-rodzina na drugiej. Jedna rodzina par działa dla wszystkich testów. -/
+/-- Fix a constraint on the first coordinate and a minimal family
+on the second. One family of pairs works for all tests. -/
 theorem exists_minimalPairFamily {K : S → Set Y} {P : S → ι → Set (Y × Y)}
     (hc : ∀ t, Continuous (a t)) (hK : ∀ s, IsCompact (K s)) (hL : MinimalFamily a L)
     (h : FamilyTests (diagonalAction a) (fun s => K s ×ˢ L s) P) :
@@ -116,8 +116,8 @@ theorem exists_minimalPairFamily {K : S → Set Y} {P : S → ι → Set (Y × Y
 variable {I : Type} {u : S → I → I} {A : S → Set I}
   {U : S → Set (Ultrafilter I)} {Q : S → ι → Set (Ultrafilter I × Ultrafilter I)}
 
-/-- Wersja dla βA. Każdy punkt starej rodziny można podnieść tak,
-by jedna para należała do domknięć dla wszystkich testów naraz. -/
+/-- The version for βA. Each point of the original family lifts to
+a pair belonging to the closures for all tests simultaneously. -/
 theorem exists_ultrafilterPairFamily (hU : MinimalFamily (liftAction u) U)
     (h : FamilyTests (diagonalAction (liftAction u)) (fun s => beta (A s) ×ˢ U s) Q) :
     ∃ V ≤ (fun s => beta (A s)), MinimalFamily (liftAction u) V ∧

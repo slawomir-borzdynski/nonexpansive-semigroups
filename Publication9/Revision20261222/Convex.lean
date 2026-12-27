@@ -2,15 +2,15 @@ module
 
 public import Publication9.Basic
 
-/-! Wspólny maksymizator z lematu 2.1(a) w Main-2026-12-22.tex. -/
+/-! The common maximizer in Lemma 2.1(a). -/
 
 @[expose] public section
 noncomputable section
 open Set
 namespace Publication9.Revision20261222
 
-/-- Lemat 2.1(a) w postaci parametrycznej. Ciągłość w parametrze odpowiada
-topologii zbieżności punktowej. Argument ze środkami pochodzi z RcProfiles. -/
+/-- Parametric form of Lemma 2.1(a). Continuity in the parameter corresponds
+to pointwise convergence. The midpoint argument comes from RcProfiles. -/
 theorem exists_constant_of_compact_max {V Y : Type} [AddCommGroup V] [Module ℝ V]
     [TopologicalSpace Y] {K : Set V} {L : Set Y} (hne : K.Nonempty)
     (hk : IsCompact L) (f : Y → V → ℝ) (r : ℝ)
@@ -23,7 +23,7 @@ theorem exists_constant_of_compact_max {V Y : Type} [AddCommGroup V] [Module ℝ
   obtain ⟨p₀, hp₀⟩ := hne
   obtain ⟨w₀, hw₀, _⟩ := hatt p₀ hp₀
   have hc := (hconv w₀ hw₀).1
-  -- Dla skończonego zbioru punktów wystarczy jeden test w K.
+  -- For a finite set of points, one test in K suffices.
   have test (B : Finset K) : ∃ z ∈ K, ∀ w ∈ L, f w z = r → ∀ p ∈ B, f w p = r := by
     induction B using Finset.induction_on with
     | empty => exact ⟨p₀, hp₀, fun _ _ _ p hp => by simp at hp⟩

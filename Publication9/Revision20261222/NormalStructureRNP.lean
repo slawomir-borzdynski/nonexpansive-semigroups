@@ -4,7 +4,7 @@ public import Publication9.Revision20261222.NormalStructureEquivalences
 public import Publication9.Revision20261222.RNPPermanence
 public import Publication9.Revision20261222.RNPStar
 
-/-! NS_RNP i wersja lematu 4.2 z RNP w miejsce (*), Main-2026-12-22.tex, wiersz 537. -/
+/-! Normal structure relative to the RNP and the variant of Lemma 4.2 with the RNP in place of (*). -/
 
 @[expose] public section
 noncomputable section
@@ -13,7 +13,7 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {A : Set X}
 
-/-- RNP rozważana na podprzestrzeniach X. -/
+/-- The RNP as a property of subspaces of X. -/
 abbrev rnpProperty (E : Submodule ℝ X) : Prop := HasRNP E
 
 theorem isSubspaceProperty_rnp [CompleteSpace X] :
@@ -26,7 +26,7 @@ theorem isSubspaceProperty_rnp [CompleteSpace X] :
   closedSpan_iff := hasRNP_closedSpan_iff_differenceSpan
   localize hn hc h _ hδ := exists_small_sequence_not_hasRNP hn hc h hδ
 
-/-- NS_RNP: definicja 4.1 z RNP w miejsce (*). -/
+/-- NS_RNP is Definition 4.1 with the RNP in place of (*). -/
 def HasNormalStructureRNP (A : Set X) : Prop :=
   ∀ B ⊆ A, B.Nonempty → IsClosed B → Convex ℝ B →
     (∀ x ∈ B, IsDiametral B x) → HasRNP (differenceSpan B)
@@ -34,7 +34,7 @@ def HasNormalStructureRNP (A : Set X) : Prop :=
 theorem hasNormalStructureRNP_iff_rel :
     HasNormalStructureRNP A ↔ HasNormalStructureRel rnpProperty A := Iff.rfl
 
-/-- Lemat 4.2 dla NS_RNP, z rozpisanymi wszystkimi warunkami. -/
+/-- Lemma 4.2 for NS_RNP with all conditions spelled out. -/
 theorem flat_profile_equivalences_rnp [CompleteSpace X] (hb : Bornology.IsBounded A)
     (hc : Convex ℝ A) :
     (HasNormalStructureRNP A ↔
@@ -49,14 +49,14 @@ theorem flat_profile_equivalences_rnp [CompleteSpace X] (hb : Bornology.IsBounde
           HasRNP (Submodule.span ℝ (range x)).topologicalClosure)) :=
   flat_profile_equivalences isSubspaceProperty_rnp hb hc
 
-/-- Ponieważ RNP daje (*), NS_RNP daje NS_*. -/
+/-- Since the RNP implies (*), NS_RNP implies NS_*. -/
 theorem HasNormalStructureRNP.star [CompleteSpace X] (h : HasNormalStructureRNP A) :
     HasNormalStructureStar A := by
   intro B hB hn hcl hc hd
   have := (isClosed_differenceSpan B).completeSpace_coe
   exact hasStar_of_rnp (h B hB hn hcl hc hd)
 
-/-- W przestrzeni z RNP każdy zbiór ma NS_RNP. -/
+/-- In a space with the RNP every set has NS_RNP. -/
 theorem HasNormalStructureRNP.of_hasRNP [CompleteSpace X] (h : HasRNP X) (A : Set X) :
     HasNormalStructureRNP A := by
   intro B _ _ _ _ _

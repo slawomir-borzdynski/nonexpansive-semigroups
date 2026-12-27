@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.TreeTestContinuity
 public import Publication9.Revision20261222.AdaptiveSelection
 
-/-! Lemat 3.5, koniec kroku 1 (Main-2026-12-22.tex, wiersze 293–313). -/
+/-! Lemma 3.5, end of Step 1. -/
 
 @[expose] public section
 noncomputable section
@@ -14,8 +14,8 @@ variable {S X E : Type} [NormedAddCommGroup X] {C : Set X}
   [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
   {A : S → Set X} {L : S → Set (Ultrafilter C)}
 
-/-- Filtr otoczeń względem Π_s(ℓ) zachowuje równocześnie obie współrzędne.
-Dla każdego H wybieramy ciąg osobno. -/
+/-- The neighborhood filter relative to Π_s(ℓ) keeps track of
+both coordinates. Choose a sequence separately for each H. -/
 theorem TreeTest.roots_of_closure {s : S} {η ν : Ultrafilter C}
     {l : List (TreeTest C E (n + 1))} {F : TreeTest C E (n + 1)}
     (hf : F ∈ l) (hp : (η, ν) ∈ closure (TreePairTests A L n s l))
@@ -80,7 +80,7 @@ theorem TreesAlong.succ (ht : TreesAlong E n L)
   obtain ⟨η, hη, hp⟩ := hl s ν hν
   exact ⟨η, hη, fun F hf => TreeTest.roots_of_closure hf (hp l) (hw.mono fun _ h => h F hf)⟩
 
-/-- Dla każdego n rodzina jest wybierana przed składową i listą testów. -/
+/-- For each n, choose the family before the component and the list of tests. -/
 theorem exists_treesAlong (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (hc : Convex ℝ C) (hb : Bornology.IsBounded C) (hδ : 0 < Metric.diam C)
     (hA : ClosedConvexFamily T A) (n : ℕ) :

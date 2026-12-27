@@ -2,9 +2,9 @@ module
 
 public import Publication9.Revision20261222.PowerAction
 
-/-! Zbiór C i odwzorowanie T z przykładu 4.11 w Main-2026-12-27.tex, wiersze 589–600,
-dla dowolnego słabo zwartego wypukłego K₀ ⊆ E zawierającego zero i zawartego w kuli
-jednostkowej. Współrzędne j ≥ 1 z tekstu mają tu numery od zera, więc 2^{-j} to 2^{-(j+1)}. -/
+/-! The set C and map T in Example 4.11 for any weakly compact convex K₀ ⊆ E
+containing zero and contained in the unit ball. The paper indexes coordinates
+from one. Here they start at zero, so the weight at j is 2^{-(j+1)}. -/
 
 @[expose] public section
 noncomputable section
@@ -12,7 +12,7 @@ open Set Filter Topology
 open scoped ZeroAtInfty Pointwise
 namespace Publication9.Revision20261222
 
-/-- Słabo zwarty wypukły zbiór zawierający zero i zawarty w kuli jednostkowej. -/
+/-- A weakly compact convex set containing zero and contained in the unit ball. -/
 structure UnitSet {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (K : Set E) : Prop where
   zero_mem : (0 : E) ∈ K
   norm_le : ∀ x ∈ K, ‖x‖ ≤ 1
@@ -23,15 +23,15 @@ namespace ParamCover
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : Set E}
 
-/-- Przestrzeń c₀ ⊕₁ c₀(E). -/
+/-- The space c₀ ⊕₁ c₀(E). -/
 abbrev Space (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
   WithLp 1 (C₀(ℕ, ℝ) × CZeroSum fun _ : ℕ => E)
 
-/-- Iloczyn ∏ 2^{-j}K₀ w c₀(E). -/
+/-- The product ∏ 2^{-j}K₀ in c₀(E). -/
 def box (K : Set E) : Set (CZeroSum fun _ : ℕ => E) :=
   cZeroBox fun j => (1 / 2 : ℝ) ^ (j + 1) • K
 
-/-- C = H × ∏ 2^{-j}K₀ (wiersz 590). -/
+/-- The set C = H × ∏ 2^{-j}K₀. -/
 def carrier (K : Set E) : Set (Space E) := {x | x.fst ∈ exampleHZero ∧ x.snd ∈ box K}
 
 theorem norm_le_of_mem_factor (hK : UnitSet K) (j : ℕ) {x : E}
@@ -54,7 +54,7 @@ theorem convex_carrier (hK : UnitSet K) : Convex ℝ (carrier K) := fun _ hx _ h
   ⟨convex_nullSimplex _ hx.1 hy.1 hs ht hst,
     convex_cZeroBox (fun _ => hK.convex.smul _) hx.2 hy.2 hs ht hst⟩
 
-/-- C jest słabo zwarty (wiersz 591). -/
+/-- C is weakly compact. -/
 theorem weaklyCompact_carrier (hK : UnitSet K) : WeaklyCompact (carrier K) := by
   have h := weaklyCompact_linear_image
     (weaklyCompact_prod weaklyCompact_exampleHZero (weaklyCompact_box hK))
@@ -70,7 +70,7 @@ theorem zero_mem_factor (hK : UnitSet K) (j : ℕ) : (0 : E) ∈ (1 / 2 : ℝ) ^
 theorem zero_mem_carrier (hK : UnitSet K) : 0 ∈ carrier K :=
   ⟨zero_mem_nullSimplex _, zero_mem_factor hK⟩
 
-/-- Rodzina (min{1, 2ʲt} wⱼ)ⱼ. -/
+/-- The family (min{1, 2ʲt} wⱼ)ⱼ. -/
 def damp (t : ℝ) (w : CZeroSum fun _ : ℕ => E) : CZeroSum fun _ : ℕ => E :=
   cZeroMk (fun j => dampFactor t j • w.1 j) (fun j => ‖w.1 j‖) w.2 fun j => by
     rw [norm_smul, Real.norm_of_nonneg (dampFactor_mem t j).1]
@@ -89,7 +89,7 @@ theorem damp_mem (hK : UnitSet K) {t : ℝ} {w : CZeroSum fun _ : ℕ => E} (hw 
     damp t w ∈ box K := fun j =>
   (hK.convex.smul _).smul_mem_of_zero_mem (zero_mem_factor hK j) (hw j) (dampFactor_mem t j)
 
-/-- Zmiana drugiej składowej (wiersz 597). -/
+/-- A bound on the change in the second component. -/
 theorem norm_damp_sub_le (hK : UnitSet K) (s t : ℝ) (w : CZeroSum fun _ : ℕ => E)
     {w' : CZeroSum fun _ : ℕ => E} (hw' : w' ∈ box K) :
     ‖damp s w - damp t w'‖ ≤ ‖w - w'‖ + |s - t| := by
@@ -111,7 +111,7 @@ theorem norm_damp_sub_le (hK : UnitSet K) (s t : ℝ) (w : CZeroSum fun _ : ℕ 
           rw [mul_right_comm, ← mul_pow]
           norm_num
 
-/-- Odwzorowanie T(v, w) = (G(v), (min{1, 2ʲ‖G(v)‖} wⱼ)ⱼ) (wiersze 593–596). -/
+/-- The map T(v, w) = (G(v), (min{1, 2ʲ‖G(v)‖} wⱼ)ⱼ). -/
 def map (x : Space E) : Space E :=
   WithLp.toLp 1 (shiftMap x.fst, damp ‖shiftMap x.fst‖ x.snd)
 
@@ -119,7 +119,7 @@ theorem map_mapsTo (hK : UnitSet K) : MapsTo map (carrier K) (carrier K) := fun 
   ⟨shiftMap_mem_exampleHZero (norm_le_one_of_mem_nullSimplex (fun n => (norm_cZeroUnit n).le) hx.1),
     damp_mem hK hx.2⟩
 
-/-- T jest nieoddalające (wiersz 597). -/
+/-- T is nonexpansive. -/
 theorem map_nonexpansive (hK : UnitSet K) : IsNonexpansiveOn (carrier K) map := by
   intro x _ y hy
   rw [WithLp.prod_norm_eq_of_L1, WithLp.prod_norm_eq_of_L1]
@@ -138,7 +138,7 @@ theorem map_iterate_fst (n : ℕ) (x : Space E) : (map^[n] x).fst = shiftMap^[n]
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← ih]
     rfl
 
-/-- Każda orbita T trafia w zero po dodatniej liczbie kroków (wiersz 598). -/
+/-- Every orbit of T reaches zero after a positive number of steps. -/
 theorem exists_map_iterate_eq_zero (x : Space E) : ∃ n : ℕ+, map^[n] x = 0 := by
   obtain ⟨n, hn⟩ := exists_shiftMap_iterate_eq_zero x.fst
   refine ⟨n.succPNat, ?_⟩
@@ -149,14 +149,14 @@ theorem exists_map_iterate_eq_zero (x : Space E) : ∃ n : ℕ+, map^[n] x = 0 :
   rw [h, norm_zero, damp_zero_left]
   rfl
 
-/-- Półgrupa dodatnich potęg T (wiersz 592). -/
+/-- The semigroup of positive powers of T. -/
 def action (hK : UnitSet K) : NonexpansiveAction (Multiplicative ℕ+) (carrier K) :=
   powerAction (map_nonexpansive hK) (map_mapsTo hK)
 
-/-- Część (Tⁿ)⁻¹({0}) pokrycia zbioru C. -/
+/-- The piece (Tⁿ)⁻¹({0}) of the cover of C. -/
 def part (K : Set E) (n : ℕ+) : Set (Space E) := {x ∈ carrier K | map^[n] x = 0}
 
-/-- C = ⋃ₙ (Tⁿ)⁻¹({0}) (wiersz 598). -/
+/-- The cover C = ⋃ₙ (Tⁿ)⁻¹({0}). -/
 theorem carrier_eq_iUnion : carrier K = ⋃ n, part K n := by
   ext x
   rw [mem_iUnion]
@@ -164,7 +164,7 @@ theorem carrier_eq_iUnion : carrier K = ⋃ n, part K n := by
   obtain ⟨n, hn⟩ := exists_map_iterate_eq_zero x
   exact ⟨n, hx, hn⟩
 
-/-- Każda część pokrycia ma rozkład z twierdzenia 4.3 z d = Tⁿ, m = 1 i B₁ = {0} (wiersz 599). -/
+/-- Each piece admits the factorization of Theorem 4.3 with d = Tⁿ, m = 1 and B₁ = {0}. -/
 theorem part_factorsThroughProduct (hK : UnitSet K) (n : ℕ+) :
     FactorsThroughProduct (action hK) (part K n) (fun _ : Fin 1 => ({0} : Set ℝ)) := by
   refine ⟨Multiplicative.ofAdd n, fun _ => 0, fun _ => 0,

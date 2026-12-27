@@ -3,7 +3,7 @@ module
 public import Publication9.Revision20261222.NormingProjections
 public import Mathlib.Analysis.Convex.Uniform
 
-/-! Lemat 4.8, wiersz 507 w Main-2026-12-22.tex. -/
+/-! Tail estimates for coordinate projections in Lemma 4.8. -/
 
 @[expose] public section
 noncomputable section
@@ -29,7 +29,7 @@ theorem NormingFamily.hasStar_of_additive (h : NormingFamily P)
   rw [one_mul]
   exact (le_add_of_nonneg_right (norm_nonneg _)).trans_eq (ha i x)
 
-/-- Wektor norm współrzędnych v i odpowiadające rzuty Q w G. -/
+/-- The vector v of coordinate norms and the corresponding projections Q in G. -/
 structure ProjectionNorms (P : ι → X →L[ℝ] X) (v : X → G) (Q : ι → G →L[ℝ] G) : Prop where
   norm : ∀ x, ‖v x‖ = ‖x‖
   tail : ∀ i x, v (x - P i x) = v x - v (P i x)

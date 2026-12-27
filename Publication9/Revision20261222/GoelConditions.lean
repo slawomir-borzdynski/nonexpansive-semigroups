@@ -7,9 +7,9 @@ public import Publication9.Revision20261222.MinimalLoops
 public import Publication9.Revision20261222.RetractFactor
 public import Publication9.Revision20261222.CZeroStar
 
-/-! Porównanie z warunkami (a)–(d) Goela, wersja autorska v3 z 24 XII 2026
-(Main-2026-12-27.tex, akapity po propozycji 5.2). Z oznacza domkniętą rzeczywistą otoczkę
-liniową C. Warunki (b), (c) i (d) są równoważne RNP przestrzeni V(C), a (a) daje (c). -/
+/-! Comparison with conditions (a)–(d) in version 3 of Goel's paper, dated 24
+December 2026. Write Z for the closed real linear span of C. Conditions (b),
+(c) and (d) are each equivalent to the RNP of V(C), and (a) implies (c). -/
 
 @[expose] public section
 noncomputable section
@@ -19,10 +19,10 @@ namespace Publication9.Revision20261222
 
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {C : Set X}
 
-/-- Domknięta rzeczywista otoczka liniowa zbioru C, u Goela Z. -/
+/-- The closed real linear span of C, denoted by Z in Goel's paper. -/
 abbrev closedRealSpan (C : Set X) : Submodule ℝ X := (Submodule.span ℝ C).topologicalClosure
 
-/-- Różniczkowalność prawie wszędzie daje warunek (d) Goela. -/
+/-- Almost everywhere differentiability implies Goel's condition (d). -/
 theorem lipschitzCurveCondition_of_ae
     (h : ∀ (M : ℝ≥0) (γ : C(I, X)), LipschitzWith M γ → (∀ t, γ t ∈ C) →
       ∀ᵐ t ∂volume.restrict (Icc (0 : ℝ) 1),
@@ -40,7 +40,7 @@ theorem lipschitzCurveCondition_of_ae
     filter_upwards [h2] with t ht hI using ⟨hI, ht hI⟩
   exact lt_of_lt_of_le (by simp) h3
 
-/-- Warunki (b), (c) i (d) Goela są równoważne RNP przestrzeni V(C). -/
+/-- Goel's conditions (b), (c) and (d) are each equivalent to the RNP of V(C). -/
 theorem goel_conditions_tfae [CompleteSpace X] (hn : C.Nonempty) (hcl : IsClosed C)
     (hc : Convex ℝ C) : List.TFAE [
       HasRNP (differenceSpan C),
@@ -63,14 +63,14 @@ theorem goel_conditions_tfae [CompleteSpace X] (hn : C.Nonempty) (hcl : IsClosed
     exact ⟨t, ht, hd⟩
   tfae_finish
 
-/-- Warunek (a) Goela daje warunek (c). W tekście cytowanie [Pisier, Corollary 2.11]. -/
+/-- Goel's condition (a) implies (c). The paper cites Pisier, Corollary 2.11. -/
 theorem hasRNP_closedRealSpan_of_reflexive [CompleteSpace X]
     (h : BanachReflexive (closedRealSpan C)) : HasRNP (closedRealSpan C) := by
   have : CompleteSpace (closedRealSpan C) :=
     (Submodule.isClosed_topologicalClosure _).completeSpace_coe
   exact hasRNP_of_reflexive h
 
-/-- Którykolwiek z warunków (a)–(d) Goela dla zbioru C. -/
+/-- At least one of Goel's conditions (a)–(d) holds for C. -/
 def GoelCondition (C : Set X) : Prop :=
   BanachReflexive (closedRealSpan C) ∨
   (∀ B : Set (closedRealSpan C), B.Nonempty → Bornology.IsBounded B → Dentable B) ∨
@@ -92,7 +92,7 @@ theorem GoelCondition.normalStructureStar [CompleteSpace X] (h : GoelCondition C
   exact fun D hD _ _ _ _ =>
     (hasStar_of_rnp ((goelCondition_iff hn hcl hc).mp h)).of_submodule_le (differenceSpan_mono hD)
 
-/-- Proposition B.1 Goela, także dla nieograniczonego C, z pętlami w dowolnym punkcie. -/
+/-- Goel's Proposition B.1, also for unbounded C, with loops based at any point. -/
 theorem goel_proposition_B1 [CompleteSpace X] (hcl : IsClosed C) (hc : Convex ℝ C) :
     (HasRNP X ∨ HasRNP (closedRealSpan C) →
       ∀ (M : ℝ≥0) (γ : C(I, X)), LipschitzWith M γ → (∀ t, γ t ∈ C) →
@@ -113,8 +113,8 @@ theorem goel_proposition_B1 [CompleteSpace X] (hcl : IsClosed C) (hc : Convex �
 
 variable {S : Type} [Semigroup S] [Nonempty S]
 
-/-- Twierdzenie 1.1 Goela przy każdym z warunków (a)–(d), rzeczywista przestrzeń X. Część (3)
-dotyczy działania na retrakcie D i zawiera części (1) i (2) dla D = C. -/
+/-- Goel's Theorem 1.1 under each of (a)–(d) for real X. Part (3) concerns
+an action on a retract D and includes parts (1) and (2) when D = C. -/
 theorem goel_theorem_1_1 [CompleteSpace X] (h : GoelCondition C) (hn : C.Nonempty)
     (hw : WeaklyCompact C) (hc : Convex ℝ C) (hLR : LeftReversible S) :
     (∀ T : NonexpansiveAction S C, (CommonFixed T).Nonempty ∧ ∃ P : X → X,
@@ -133,7 +133,7 @@ theorem goel_theorem_1_1 [CompleteSpace X] (h : GoelCondition C) (hn : C.Nonempt
     fun _ => factorsThroughPower_one T d ((T.mapsTo d).mono_right hR.1)
   exact ⟨hf, P, hP.ambient, hP.preserves⟩
 
-/-- Twierdzenie 1.4(2) Goela: prawostronna średnia niezmiennicza daje QT_s = T_sQ = Q. -/
+/-- Goel's Theorem 1.4(2). A right invariant mean gives QT_s = T_sQ = Q. -/
 theorem goel_theorem_1_4 [CompleteSpace X] (h : GoelCondition C) (hn : C.Nonempty)
     (hw : WeaklyCompact C) (hc : Convex ℝ C) (hLR : LeftReversible S) (hr : RightAmenable S)
     (T : NonexpansiveAction S C) : ∃ Q : X → X, IsRetraction C (CommonFixed T) Q ∧
@@ -149,8 +149,8 @@ theorem goel_theorem_1_4 [CompleteSpace X] (h : GoelCondition C) (hn : C.Nonempt
     fun _ => factorsThroughPower_one T d (T.mapsTo d)
   exact ⟨Q, hQ.ambient, hid, hQ.preserves⟩
 
-/-- Pytanie 10.2 Goela dla c₀: odpowiedź twierdząca, także z retrakcją zachowującą zbiory
-niezmiennicze. -/
+/-- An affirmative answer to Goel's Question 10.2 for c₀,
+including a retraction preserving invariant sets. -/
 theorem goel_question_10_2 {C : Set C₀(ℕ, ℝ)} (hn : C.Nonempty) (hw : WeaklyCompact C)
     (hc : Convex ℝ C) (hLR : LeftReversible S) (T : NonexpansiveAction S C) :
     (CommonFixed T).Nonempty ∧ ∃ P : C₀(ℕ, ℝ) → C₀(ℕ, ℝ), IsRetraction C (CommonFixed T) P ∧
@@ -159,7 +159,7 @@ theorem goel_question_10_2 {C : Set C₀(ℕ, ℝ)} (hn : C.Nonempty) (hw : Weak
   obtain ⟨x, hx⟩ := hn
   exact ⟨⟨P x, hP.2.1 hx⟩, P, hP, hM⟩
 
-/-- Sympleks H nie spełnia żadnego z warunków (a)–(d), choć c₀ spełnia (*). -/
+/-- The simplex H fails all four conditions (a)–(d) although c₀ satisfies (*). -/
 theorem goel_conditions_fail_exampleHZero :
     ¬ BanachReflexive (closedRealSpan exampleHZero) ∧
     ¬ (∀ B : Set (closedRealSpan exampleHZero), B.Nonempty → Bornology.IsBounded B →
@@ -177,7 +177,7 @@ section Complex
 
 variable {Y : Type} [NormedAddCommGroup Y] [NormedSpace ℂ Y]
 
-/-- Słabe topologie przestrzeni zespolonej i jej urzeczywistnienia są równe. -/
+/-- The weak topologies on a complex space and its realification coincide. -/
 def weakSpaceRealification : WeakSpace ℂ Y ≃ₜ WeakSpace ℝ Y where
   toFun x := toWeakSpace ℝ Y ((toWeakSpace ℂ Y).symm x)
   invFun x := toWeakSpace ℂ Y ((toWeakSpace ℝ Y).symm x)
@@ -198,13 +198,13 @@ def weakSpaceRealification : WeakSpace ℂ Y ≃ₜ WeakSpace ℝ Y where
       ((Complex.continuous_ofReal.comp h2).mul_const Complex.I)).congr fun x => ?_
     exact Complex.re_add_im _
 
-/-- Słaba zwartość nad ℂ i nad ℝ oznacza to samo. -/
+/-- Weak compactness over ℂ is equivalent to weak compactness over ℝ. -/
 theorem weaklyCompact_iff_complex {C : Set Y} :
     IsCompact (toWeakSpace ℂ Y '' C) ↔ WeaklyCompact C := by
   rw [WeaklyCompact, ← weakSpaceRealification.isCompact_image, image_image]
   rfl
 
-/-- Twierdzenie 1.1 Goela dla zespolonej przestrzeni Banacha. -/
+/-- Goel's Theorem 1.1 for complex Banach spaces. -/
 theorem goel_theorem_1_1_complex [CompleteSpace Y] {C : Set Y} (h : GoelCondition C)
     (hn : C.Nonempty) (hw : IsCompact (toWeakSpace ℂ Y '' C)) (hc : Convex ℝ C)
     (hLR : LeftReversible S) :

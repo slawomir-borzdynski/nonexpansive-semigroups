@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.SzlenkDerivation
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 
-/-! Lemat o jednym kroku dla skończonych pochodnych Szlenka, na potrzeby
-bezpośredniego dowodu propozycji 4.7 (Main-2026-12-22.tex, wiersze 471–492).
-Dowód matematyczny w codex/R97-szlenk-star-2026-12-22.md. -/
+/-! The one-step estimate for finite Szlenk derivatives in the
+direct proof of Proposition 4.7. A single bound on all derivative
+levels controls the change along a weakly null sequence. -/
 
 @[expose] public section
 noncomputable section
@@ -15,8 +15,8 @@ namespace Publication9.Revision20261222
 variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {δ γ M : ℝ} {x : X} {r : ℕ} {u : ℕ → X}
 
-/-- Wspólne ograniczenie f(x) + j na wszystkich skończonych pochodnych.
-Odpowiada nierówności Φ(x) ≤ M z R97, bez wprowadzania maksimum Φ. -/
+/-- A common bound for f(x) + j over all finite derivatives. This
+expresses Φ(x) ≤ M without explicitly taking the maximum Φ. -/
 def SzlenkBound (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X]
     (δ : ℝ) (x : X) (M : ℝ) : Prop :=
   ∀ j : ℕ, ∀ f ∈ szlenkIter X δ j, f x + (j : ℝ) ≤ M
@@ -35,8 +35,8 @@ theorem szlenkBound_zero (hr : szlenkIter X δ r = ∅) : SzlenkBound X δ 0 (r 
   rw [map_zero, zero_add]
   exact_mod_cast hj.le
 
-/-- Jeden poziom pochodnych. Skończone podpokrycie daje próg k wspólny
-dla wszystkich funkcjonałów z tego poziomu. -/
+/-- At a single derivative level, a finite subcover gives a
+common threshold k for all functionals at that level. -/
 theorem SzlenkBound.eventually_level (h : SzlenkBound X δ x M) (hδ : 0 ≤ δ) (hγ : 0 < γ)
     (hw : WeakTendsto u atTop 0) (hb : ∀ k, ‖u k‖ ≤ 1) (j : ℕ) :
     ∀ᶠ k in atTop, ∀ g ∈ szlenkIter X δ j, g (x + u k) + (j : ℝ) ≤ M + δ + γ := by
@@ -48,7 +48,7 @@ theorem SzlenkBound.eventually_level (h : SzlenkBound X δ x M) (hδ : 0 ≤ δ)
     exact hg.elim (hks g) (hkt g)
   intro f hf
   by_cases hd : f ∈ szlenkIter X δ (j + 1)
-  · -- Punkt przechodzi do następnej pochodnej: zapas 1 pokrywa przyrost.
+  · -- If the point survives to the next derivative, the extra unit covers the increment.
     have hfM := h (j + 1) f hd
     rw [Nat.cast_succ] at hfM
     refine ⟨{g | g x < M - 1 - j + γ} ∩ szlenkIter X δ j,
@@ -59,7 +59,7 @@ theorem SzlenkBound.eventually_level (h : SzlenkBound X δ x M) (hδ : 0 ≤ δ)
       have h2 : g x < M - 1 - j + γ := hg.1
       rw [map_add]
       linarith
-  · -- Punkt usunięty: blisko niego funkcjonały różnią się w normie o co najwyżej δ.
+  · -- Near a removed point the functionals differ in norm by at most δ.
     obtain ⟨U, hU, hfU, hs⟩ := exists_small_of_notMem_szlenkDeriv hf hd
     refine ⟨U ∩ szlenkIter X δ j, inter_mem (mem_nhdsWithin_of_mem_nhds (hU.mem_nhds hfU))
       self_mem_nhdsWithin, ?_⟩
@@ -77,8 +77,8 @@ theorem SzlenkBound.eventually_level (h : SzlenkBound X δ x M) (hδ : 0 ≤ δ)
     rw [map_add]
     linarith
 
-/-- Lemat o jednym kroku z R97: od pewnego k ograniczenie rośnie o co najwyżej
-δ + γ, jednocześnie na wszystkich poziomach. -/
+/-- From some k onward the bound increases by at
+most δ + γ simultaneously at every level. -/
 theorem SzlenkBound.eventually_add (h : SzlenkBound X δ x M) (hr : szlenkIter X δ r = ∅)
     (hδ : 0 ≤ δ) (hγ : 0 < γ) (hw : WeakTendsto u atTop 0) (hb : ∀ k, ‖u k‖ ≤ 1) :
     ∀ᶠ k in atTop, SzlenkBound X δ (x + u k) (M + δ + γ) := by

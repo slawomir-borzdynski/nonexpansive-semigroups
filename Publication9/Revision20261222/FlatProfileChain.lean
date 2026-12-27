@@ -3,8 +3,8 @@ module
 public import Publication9.Revision20261222.FlatProfileStep
 public import Publication9.Revision20261222.DiametralSequences
 
-/-! Lemat 4.2, wiersze 390–393 w Main-2026-12-22.tex.
-Wnioski o diametralności stosują się również do wyboru adaptacyjnego. -/
+/-! Lemma 4.2. The conclusions about diametral
+points also apply to the adaptive selection. -/
 
 @[expose] public section
 noncomputable section
@@ -15,7 +15,7 @@ variable {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {A B K : Set X} {ω : Ultrafilter B} {r : ℝ} {H : ℕ → Set X} {x : ℕ → X} {t : ℕ → ℝ}
     {P : Submodule ℝ X → Prop}
 
-/-- Punkt x n dołączamy do H n, zaczynając od n = 0. -/
+/-- Adjoin x n to H n, starting at n = 0. -/
 structure FlatProfileChain (P : Submodule ℝ X → Prop) (B : Set X) (r : ℝ) (H : ℕ → Set X) (x : ℕ → X)
     (t : ℕ → ℝ) : Prop where
   good : ∀ n, FlatProfileSeed P B r (H n)
@@ -150,7 +150,7 @@ theorem normalStructureRel_iff_flatProfile [CompleteSpace X] (hP : IsSubspacePro
     HasNormalStructureRel P A ↔ FlatProfileCriterionRel P A :=
   ⟨fun h => h.flatProfileCriterion hP hb, fun h => h.normalStructure hb⟩
 
-/-- Pierwsza równoważność lematu 4.2. -/
+/-- The first equivalence in Lemma 4.2. -/
 theorem normalStructureStar_iff_flatProfile [CompleteSpace X] (hb : Bornology.IsBounded A) :
     HasNormalStructureStar A ↔ FlatProfileCriterion A := by
   exact ⟨fun h => h.flatProfileCriterion hb, fun h => h.normalStructureStar hb⟩

@@ -7,10 +7,10 @@ public import Publication9.Revision20261222.NormalStructureEquivalences
 public import Publication9.Revision20261222.ProjectedProfile
 public import Publication9.Revision20261222.RNPStar
 
-/-! Wniosek 5.3 (Main-2026-12-27.tex, wiersze 803–819). Dla C' = cl co T_d(W), gdzie W jest
-niepustym względnie otwartym w normie podzbiorem zbioru minimalnego C o więcej niż jednym
-punkcie, C' nie ma NS_*, V(C') nie ma (*), a przez każdy punkt C' przechodzi nigdzie
-nieróżniczkowalna pętla 1-lipschitzowska w C'. -/
+/-! Corollary 5.3. Let C' = cl co T_d(W) for a nonempty relatively
+norm-open subset W of a nonsingleton minimal set C. Then C'
+lacks NS_*, V(C') fails (*), and every point of C' is the
+base of a nowhere differentiable 1-Lipschitz loop in C'. -/
 
 @[expose] public section
 noncomputable section
@@ -21,7 +21,7 @@ namespace Publication9.Revision20261222
 variable {X S : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] {C : Set X}
 
 omit [NormedSpace ℝ X] in
-/-- Obraz profilu z §3 jest płaskim profilem odległości na B = cl co U(C). -/
+/-- The image profile from Section 3 is a flat distance profile on B = cl co U(C). -/
 theorem HasImageProfile.not_normalStructureStar {Y : Type} [NormedAddCommGroup Y]
     [NormedSpace ℝ Y] [CompleteSpace Y] {L : S → Set (Ultrafilter C)} {d : S} {k : ℝ} {U : C → Y}
     (hU : HasImageProfile L d k U) (hr : 0 ≤ relativeChebyshevRadius C)
@@ -39,7 +39,7 @@ theorem HasImageProfile.not_normalStructureStar {Y : Type} [NormedAddCommGroup Y
   refine (hU.profile ν hν y hy).congr fun b => ?_
   rw [Function.comp_apply, dist_comm, dist_eq_norm]
 
-/-- Wniosek 5.3, gdy S ma jedynkę działającą identycznościowo. -/
+/-- Corollary 5.3 when S has an identity acting as the identity map. -/
 theorem minimal_loops_of_one [CompleteSpace X] [Monoid S] (hLR : LeftReversible S)
     {T : NonexpansiveAction S C} (h1 : ∀ x ∈ C, T.map 1 x = x) (hw : WeaklyCompact C)
     (hc : Convex ℝ C) (hmin : MinimalInvariant T) (hnt : C.Nontrivial) (d : S) {W O : Set X}
@@ -78,8 +78,8 @@ theorem minimal_loops_of_one [CompleteSpace X] [Monoid S] (hLR : LeftReversible 
   exact (exists_loops_of_not_rnp isClosed_closure (convex_convexHull ℝ _).closure
     (fun h => hstar (hasStar_of_rnp h)) hp).1
 
-/-- Wniosek 5.3. Reprezentacja półgrupy lewostronnie odwracalnej na minimalnym słabo zwartym
-wypukłym C o więcej niż jednym punkcie, d ∈ S i niepusty względnie otwarty w normie W ⊆ C. -/
+/-- Corollary 5.3 for a left reversible semigroup acting on a nonsingleton minimal
+weakly compact convex set C, any d ∈ S and any nonempty relatively norm-open W ⊆ C. -/
 theorem minimal_loops [CompleteSpace X] [Semigroup S] (hLR : LeftReversible S)
     {T : NonexpansiveAction S C} (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (hmin : MinimalInvariant T) (hnt : C.Nontrivial) (d : S) {W O : Set X} (hO : IsOpen O)
@@ -91,8 +91,8 @@ theorem minimal_loops [CompleteSpace X] [Semigroup S] (hLR : LeftReversible S)
   minimal_loops_of_one (T := adjoinIdentity T) (withOne_leftReversible hLR) (fun _ _ => rfl) hw hc
     (minimal_adjoinIdentity hmin) hnt (d : WithOne S) hO hWO hW
 
-/-- Wiersz 819: po dołączeniu jedynki T_d = id_C i W = C, więc samo C zawiera takie pętle
-oparte w każdym swoim punkcie, nie ma NS_*, a V(C) nie ma (*). -/
+/-- After adjoining an identity, take T_d = id_C and W = C. Then C itself
+contains such loops based at every point, C lacks NS_* and V(C) fails (*). -/
 theorem minimal_loops_self [CompleteSpace X] [Semigroup S] (hLR : LeftReversible S)
     {T : NonexpansiveAction S C} (hw : WeaklyCompact C) (hc : Convex ℝ C)
     (hmin : MinimalInvariant T) (hnt : C.Nontrivial) :

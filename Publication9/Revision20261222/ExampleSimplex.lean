@@ -3,9 +3,9 @@ module
 public import Publication9.Revision20261222.ExampleCurve
 public import Publication9.Revision20261222.NormalRetraction
 
-/-! Sympleks H w c₀ z początku przykładu 4.10 w redakcji Main.tex z 25 XII 2026.
-Przestrzeń c₀ spełnia (*) według `hasStar_cZero`, a H nie ma normalnej struktury.
-Współrzędne numerujemy od zera. -/
+/-! The simplex H in c₀ at the start of Example 4.10. The
+space c₀ satisfies (*) by hasStar_cZero, whereas H
+lacks normal structure. Coordinates start at zero. -/
 
 @[expose] public section
 noncomputable section
@@ -22,7 +22,7 @@ theorem exampleHZero_dist_le {x y : C₀(ℕ, ℝ)} (hx : x ∈ exampleHZero) (h
   rw [abs_le]
   constructor <;> linarith [hx.1 n, hy.1 n, subWeights_le_one hx n, subWeights_le_one hy n]
 
-/-- Oszacowanie ‖y − eₙ‖ ≥ 1 − yₙ. -/
+/-- The bound ‖y − eₙ‖ ≥ 1 − yₙ. -/
 theorem one_sub_le_dist_cZeroUnit (y : C₀(ℕ, ℝ)) (n : ℕ) : 1 - y n ≤ dist y (cZeroUnit n) := by
   have h : |y n - cZeroUnit n n| ≤ ‖y - cZeroUnit n‖ := cZero_abs_le (y - cZeroUnit n) n
   rw [cZeroUnit_apply, ite_eq_left rfl] at h
@@ -40,7 +40,7 @@ theorem isLUB_dist_exampleHZero {y : C₀(ℕ, ℝ)} (hy : y ∈ exampleHZero) :
     exact le_of_tendsto' ht fun n => (one_sub_le_dist_cZeroUnit y n).trans
       (hb (mem_image_of_mem _ (mem_nullSimplex_self _ n)))
 
-/-- diam H = 1 w c₀. -/
+/-- The diameter of H in c₀ is one. -/
 theorem diam_exampleHZero : Metric.diam exampleHZero = 1 := by
   refine le_antisymm (Metric.diam_le_of_forall_dist_le zero_le_one
     fun x hx y hy => exampleHZero_dist_le hx hy) ?_
@@ -49,12 +49,12 @@ theorem diam_exampleHZero : Metric.diam exampleHZero = 1 := by
   exact Metric.dist_le_diam_of_mem weaklyCompact_exampleHZero.isBounded
     (zero_mem_nullSimplex _) hx
 
-/-- Każdy punkt H jest diametralny w c₀. -/
+/-- Every point of H is diametral in c₀. -/
 theorem isDiametral_exampleHZero {y : C₀(ℕ, ℝ)} (hy : y ∈ exampleHZero) :
     IsDiametral exampleHZero y :=
   ⟨hy, diam_exampleHZero ▸ isLUB_dist_exampleHZero hy⟩
 
-/-- H nie ma normalnej struktury, choć c₀ spełnia (*). -/
+/-- H lacks normal structure although c₀ satisfies (*). -/
 theorem not_hasNormalStructure_exampleHZero : ¬ HasNormalStructure exampleHZero := by
   intro h
   obtain ⟨y, hy, hn⟩ := h _ Subset.rfl weaklyCompact_exampleHZero.isClosed
