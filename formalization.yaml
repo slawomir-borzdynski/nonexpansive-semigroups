@@ -1,0 +1,174 @@
+version: v0.4
+
+project:
+  name: "Normal structure, the Radon–Nikodým property and common fixed points for nonexpansive semigroups"
+  description: >-
+    A left reversible semigroup acting nonexpansively on a nonempty weakly compact convex
+    subset of a real Banach space has a common fixed point if the space has the Radon–Nikodým
+    property or Szlenk index at most ω. A nonexpansive retraction onto the common fixed points
+    preserves every closed convex invariant subset. The retraction also exists for every
+    equivalent norm on c₀ and on ℓ₁(c₀). More generally, each piece of a countable cover
+    may admit its own action map factoring nonexpansively through a finite product of weakly
+    compact convex sets with the maximum norm, with the second map affine. It suffices that
+    each factor have normal structure relative to the tree condition of Definition 2.2.
+    We give a criterion using weakly convergent diametral sequences, prove that the tree
+    condition passes to ℓₚ-sums for 1 ≤ p < ∞ and extend the Goebel–Karlovitz lemma to
+    asymptotically equivariant nets. We characterize dentability by variation of piecewise
+    affine curves and construct nowhere differentiable Lipschitz loops based at every point
+    of a nontrivial minimal set for a left reversible action.
+  authors: ["Sławomir Borzdyński"]
+  responsible_maintainers: ["Sławomir Borzdyński"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.FA]
+  msc2020: [47H10, 20M30, 43A07, 46B22]
+
+sources:
+  - title: "Normal structure, the Radon–Nikodým property and common fixed points for nonexpansive semigroups"
+    contributors:
+      - name: "Sławomir Borzdyński"
+        role: "Contributor, research direction and development of proofs with AI"
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.09652v1"
+    location: "Hexagon 2612.09652, manuscript of 27 December 2026, Sections 2–5."
+    note: >-
+      The nine comparison statements use the numbering of this manuscript. Its Lean links
+      refer to the unchanged proof modules at commit 7b86907878842615b3fcfd73c4bf350f2fc5bd84.
+  - title: "Bruck's (1974) common fixed point problem solved in reflexive Banach spaces"
+    contributors:
+      - name: "Dave Goel"
+        role: "Contributor"
+    id: "doi:10.5281/zenodo.25565869"
+    type: paper
+    relationship: independently-proves
+    location: "Version 3, Theorem 1.1, Section 7, Open Question 10.2 and Appendix B."
+    note: >-
+      The RNP case of the common fixed point and retraction theorem overlaps with Goel's
+      independent result. The c₀ result answers the first part of his Open Question 10.2.
+      His work on curves in minimal sets provides context for Section 5.
+  - title: "Fixed points of nonexpansive maps in reflexive Banach spaces"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/tree/main/preprints/Fixed-Points-of-Nonexpansive-Maps-in-Reflexive-Banach-Spaces-September-24-2026"
+    type: paper
+    relationship: adapts
+    location: "24 September 2026, Sections 4–5."
+    note: "The ordered trees and finite switching argument are adapted to semigroup actions."
+  - title: "Reading OpenAI's fixed-point argument in reflexive Banach spaces: Ordered trees, finite switching, and an RNP extension"
+    id: "https://exactmathematics.org/topics/fixed-points-reflexive-banach-spaces/fixed-points-reflexive-banach-spaces-v1.pdf"
+    type: paper
+    relationship: adapts
+    location: "Exact Mathematics with AI, version 1, 16 October 2026, Sections 4–7."
+    note: "The single-map RNP extension is a source for the use of dentability and increments."
+  - title: "A common fixed point theorem for a commuting family of nonexpansive mappings"
+    authors: ["R. E. Bruck, Jr."]
+    id: "doi:10.2140/pjm.1974.53.59"
+    type: paper
+    relationship: adapts
+    note: "The construction of the retraction adapts the method on page 66."
+  - title: "Existence of fixed points of nonexpansive mappings in a space without normal structure"
+    authors: ["L. A. Karlovitz"]
+    id: "doi:10.2140/pjm.1976.66.153"
+    type: paper
+    relationship: background
+    note: "Classical Goebel–Karlovitz lemma."
+  - title: "A fixed point free nonexpansive map"
+    authors: ["D. E. Alspach"]
+    type: paper
+    relationship: background
+    location: "Proc. Amer. Math. Soc. 82 (1981), 423–424."
+    note: "An external input for two examples outside the comparison."
+  - title: "Nowhere differentiable Lipschitz maps and the Radon–Nikodým property"
+    authors: ["S. Qian"]
+    id: "doi:10.1006/jmaa.1994.1271"
+    type: paper
+    relationship: background
+    note: "Related work on nowhere differentiable Lipschitz curves."
+
+related_formalizations:
+  - id: "https://github.com/openai/math"
+    relationship: adapts
+    note: >-
+      Four modules from OAI/Analysis/Nonexpansive were adapted for Lean 4.36.0.
+      Publication9/Vendor/OpenAI/provenance.json lists the original paths, Git blob
+      identifiers and changes. Their original Apache-2.0 licence is included.
+
+status:
+  scope: >-
+    Comparator checks the nine results listed in alignment. The other results, including the
+    finite absolute norm classification in Proposition 4.12, are outside this comparison.
+    RESULTS.md links to the larger proof development. The nine deliberate statement
+    placeholders in Challenge.lean are excluded from the proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Codex (OpenAI)", "Claude (Anthropic)"]
+      tool_setup: >-
+        Sławomir Borzdyński directed the research, contributed to the proofs and revised the
+        manuscript. Codex and Claude generated mathematical arguments, text and Lean proofs.
+        Codex prepared the comparison statements and the proof adapters for Palomar.
+
+fidelity:
+  divergences: >-
+    The maps are total ambient functions with the stated laws on the indicated subsets.
+    The profile theorem allows a nontrivial filter in place of a directed net.
+    The RNP uses vector measures of bounded variation. All types in the comparison live in
+    the first type universe. The loops have one-sided nondifferentiability at both endpoints.
+    Outside the comparison, the general absolute sums in Lemma 4.8 and Proposition 4.9 use
+    explicit coordinate hypotheses. The identification with the completion of finitely
+    supported families is not formalized for general absolute norms. Examples 4.10–4.11
+    take the set and map of Alspach's example as input.
+
+review:
+  status: self-assessed
+  notes: >-
+    The contributor checked and understood parts of an earlier manuscript, including the
+    distance profiles for equivariant sequences, increment splitting, weak selection,
+    the single-image RNP-relative retraction theorem, two-factor sums and the variation
+    criterion. The subsequent extensions and Lean code have not had a full human review.
+    Local checks include a Lean build and axiom audits. No independent peer review is claimed.
+
+alignment:
+  namespace: SemigroupFixedPoints
+  statements:
+    - source: "Theorem 4.3"
+      lean: SemigroupFixedPoints.local_products
+      module: Solution
+      status: proved
+    - source: "Factor criterion after Proposition 4.7"
+      lean: SemigroupFixedPoints.local_products_rnp_or_szlenk
+      module: Solution
+      status: proved
+    - source: "Corollary 4.4 and Proposition 4.7"
+      lean: SemigroupFixedPoints.rnp_or_szlenk
+      module: Solution
+      status: proved
+    - source: "Subspaces of c₀ after Proposition 4.7"
+      lean: SemigroupFixedPoints.subspaces_cZero
+      module: Solution
+      status: proved
+    - source: "Application of Lemma 4.8 to ℓ₁(c₀)"
+      lean: SemigroupFixedPoints.ellOne_cZero
+      module: Solution
+      status: proved
+    - source: "Lemma 4.8 for ℓₚ-sums"
+      lean: SemigroupFixedPoints.ellP
+      module: Solution
+      status: proved
+    - source: "Lemma 5.1"
+      lean: SemigroupFixedPoints.dentability_and_variation
+      module: Solution
+      status: proved
+    - source: "Corollary 5.3 for the minimal set"
+      lean: SemigroupFixedPoints.minimal_loops
+      module: Solution
+      status: proved
+    - source: "Lemma 3.1"
+      lean: SemigroupFixedPoints.goebel_karlovitz
+      module: Solution
+      status: proved

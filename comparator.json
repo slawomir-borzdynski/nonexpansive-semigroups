@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SemigroupFixedPoints.local_products",
+    "SemigroupFixedPoints.local_products_rnp_or_szlenk",
+    "SemigroupFixedPoints.rnp_or_szlenk",
+    "SemigroupFixedPoints.subspaces_cZero",
+    "SemigroupFixedPoints.ellOne_cZero",
+    "SemigroupFixedPoints.ellP",
+    "SemigroupFixedPoints.dentability_and_variation",
+    "SemigroupFixedPoints.minimal_loops",
+    "SemigroupFixedPoints.goebel_karlovitz"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
