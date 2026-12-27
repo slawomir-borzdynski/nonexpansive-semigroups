@@ -1,0 +1,18 @@
+name: Check Lean formalization with Palomar
+on:
+  push:
+    branches: [palomar-preflight-3a1036c]
+    paths: ['.github/workflows/palomar-preflight.yml']
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: 'slawomir-borzdynski/nonexpansive-semigroups'
+      commit: '3a1036c49a53a7d38525d64a604903cd6e40a613'
+      pipeline_commit: 'e6254aed82dfc3bace3b4a7109c2c29a1cca56e8'
+      request_id: 'p93a1036c49a'
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
