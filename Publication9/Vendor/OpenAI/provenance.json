@@ -1,0 +1,42 @@
+{
+  "source_repository": "https://github.com/openai/math",
+  "observed_date": "2026-12-03",
+  "observed_root_tree": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "upstream_toolchain": "leanprover/lean4:v4.34.1",
+  "target_toolchain": "leanprover/lean4:v4.36.0",
+  "changes": [
+    "Lean module/public import/public section headers",
+    "Relocated internal imports to Publication9.Vendor.OpenAI",
+    "Added source and license notices"
+  ],
+  "files": [
+    {
+      "file": "Model.lean",
+      "upstream_path": "lean/OAI/Analysis/Nonexpansive/Model.lean",
+      "upstream_git_blob": "fbcb0229d2e0c4f8c2ea68ba278a74737d97a358",
+      "upstream_sha256": "518f73018b8853c0ce2ee6dee618c37e803048ec93adea05250bae09d6a4a0da",
+      "local_sha256": "a325c9fb346c76ad713d11fb68b15db0bfb69d3897c76a224e6e1d8d03739747"
+    },
+    {
+      "file": "Basic.lean",
+      "upstream_path": "lean/OAI/Analysis/Nonexpansive/Basic.lean",
+      "upstream_git_blob": "827fb9d419092b3af7012979a7d359a6dd39d3a9",
+      "upstream_sha256": "d0711285fe696b2092c927b31ffff820f795f9ad60d8af451244b184ca96c980",
+      "local_sha256": "f7e5eedbc00fb3c34ec04bdad8a486df0d53be04ea93513626bf4d9d2d650f84"
+    },
+    {
+      "file": "WeakCompactness.lean",
+      "upstream_path": "lean/OAI/Analysis/Nonexpansive/WeakCompactness.lean",
+      "upstream_git_blob": "52c30ace25890aa7cd4b7a8a55d09e5e1b792390",
+      "upstream_sha256": "0cc39538f704d71bd98b712c00773fcf860d76f3ebb225e1fcd524453fc5b497",
+      "local_sha256": "5dc7f053021f32677fd2f9371504b408b1013c8cdff9d54b0433b2959b7c7286"
+    },
+    {
+      "file": "AdaptiveConvexPrefix.lean",
+      "upstream_path": "lean/OAI/Analysis/Nonexpansive/AdaptiveConvexPrefix.lean",
+      "upstream_git_blob": "8b43bb31679cbd5c0979c8d879af1f8449726e34",
+      "upstream_sha256": "64b8db848c4cf4e9006c9c3222104fcd37ef7fa02e2e82541034e16490b5894e",
+      "local_sha256": "040a1927caa35e37145742296d0c64f4a00145824dbf81c1ef58b051f21cda82"
+    }
+  ]
+}
